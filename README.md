@@ -1,7 +1,7 @@
 # HW3-ThreatModeling
 This project implements an Automated Threat Modeling system for a mid-size company's network infrastructure.
 
-# 1. Project Overview
+## 1. Project Overview
 
 The objective is to automatically analyze the network configuration, identify potential security threats, map vulnerabilities to established security frameworks, generate attack graphs, evaluate security risks and select appropriate mitigations.
 
@@ -18,7 +18,7 @@ The main objectives are:
   
 - Select and evaluate security mitigations under different budget constraints.
 
-# 2. Group Members and Contributions
+## 2. Group Members and Contributions
 
 The project was divided among four members to ensure individual contributions and responsibilities.
 
@@ -34,7 +34,7 @@ Member 4	Task 5	Mitigation Selection and Residual Risk Analysis
 
 Each member was responsible for the implementation, testing and outputs of their assigned tasks
 
-# 3. Final Deliverable
+## 3. Final Deliverable
 
 This repository contains the implementation, test files, datasets, documentation and outputs developed for the Automated Threat Modeling project.
 The final PDF report is submitted separately and includes the link to this GitHub repository.

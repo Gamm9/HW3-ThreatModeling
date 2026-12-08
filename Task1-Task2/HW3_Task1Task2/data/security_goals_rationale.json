@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "author": "Stefano (Task 1). G1-G3 come from network.json; P1-P5 are proposals to agree with Rebecca and Elena.",
+  "official": {
+    "G1": {
+      "assets": ["customer-pii", "payment-tokens"],
+      "business_value": "Customer personal data (GDPR) and payment tokens (PCI DSS scope) of an online retailer. A breach forces notification to the authority within 72 hours (GDPR art. 33), exposes the company to fines and card-scheme sanctions, and destroys customer trust in the shop.",
+      "property_rationale": "Confidentiality: the attacker objective is exfiltration (copying data out), not modification.",
+      "threshold_rationale": "root on H20 means full control of the host: copying raw database files, reading payment tokens, bypassing database access control and audit, persisting. It is a worst-case threshold: customer data is already readable with user-level access (the mysql account, or a database login obtained through T9 or CVE-2012-2122). We keep root as in network.json and propose P1 (user) as a sensitivity check.",
+      "attacker_view": "Highest-value data for monetisation (PII resale, card fraud with payment tokens)."
+    },
+    "G2": {
+      "assets": ["ad-database", "password-hashes"],
+      "business_value": "Active Directory is the identity and authorisation root: every domain account, group policy and domain-joined system depends on it, including H14 (T7) and the jump host H26 (T8).",
+      "property_rationale": "Integrity: the attacker objective is to change who can do what (create or reset accounts, add admins, push policies), which then compromises every other goal.",
+      "threshold_rationale": "Administrator (root) on the domain controller is the minimum privilege that allows writing the directory and dumping all hashes. A normal domain user can already read most of the directory, so user-level access would not violate integrity.",
+      "attacker_view": "Force multiplier: domain admin opens the file server, the jump host and, through the jump host, the backup and database servers."
+    },
+    "G3": {
+      "assets": ["ledger", "payroll"],
+      "business_value": "General ledger (confidential financial results) and payroll (salaries and bank data of employees, personal data under GDPR).",
+      "property_rationale": "Confidentiality: the attacker objective is reading the records.",
+      "threshold_rationale": "user (the postgres account) is enough: the database files are owned by that account, so reading them needs no root. Here the threshold equals the minimum privilege that violates the property. Note the asymmetry with G1 (root) for an equivalent confidentiality objective on a database server.",
+      "attacker_view": "Sensitive but less directly monetisable than G1; valuable for extortion and fraud."
+    }
+  },
+  "proposed": [
+    {
+      "id": "P1",
+      "host": "H20",
+      "privilege": "user",
+      "property": "confidentiality",
+      "description": "G1 at the minimum privilege that already leaks customer PII (sensitivity check for G1)",
+      "evidence": ["T9 (db-credentials-in-config, grants user)", "T2 (ssh-key, grants user)", "CVE-2012-2122 (database authentication bypass)"],
+      "status": "proposed - not used by AG unless the group agrees"
+    },
+    {
+      "id": "P2",
+      "host": "H18",
+      "privilege": "user",
+      "property": "confidentiality",
+      "description": "Backup copies of customer, finance and HR databases held by the backup server",
+      "evidence": ["F5, F6, F7 (H18 pulls db-backup from H20, H21, H22)", "T1 (ssh-key H26 -> H18)"],
+      "status": "proposed - not used by AG unless the group agrees"
+    },
+    {
+      "id": "P3",
+      "host": "H16",
+      "privilege": "user",
+      "property": "integrity",
+      "description": "Integrity of source code and CI pipelines (supply chain into the application server)",
+      "evidence": ["data asset source-code", "T4 (ci-deploy-key H16 -> H17)", "T5 (runner-token H25 -> H16)"],
+      "status": "proposed - not used by AG unless the group agrees"
+    },
+    {
+      "id": "P4",
+      "host": "H19",
+      "privilege": "user",
+      "property": "integrity",
+      "description": "Integrity of central audit logs (accountability, forensic evidence)",
+      "evidence": ["data asset audit-logs", "FW19 (server-lan -> H19:5044)"],
+      "status": "proposed - not used by AG unless the group agrees"
+    },
+    {
+      "id": "P5",
+      "host": "H01",
+      "privilege": "none",
+      "property": "availability",
+      "description": "Availability of the public web shop (revenue). No JSON goal covers availability; tracked through STRIDE D threats, not through the attack graph.",
+      "evidence": ["FW01 (internet -> H01:80,443)", "F1 (orders)", "criticality 4"],
+      "status": "proposed - qualitative only"
+    }
+  ]
+}

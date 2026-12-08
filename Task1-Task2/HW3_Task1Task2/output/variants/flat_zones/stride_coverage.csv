@@ -1,0 +1,74 @@
+element_id,element_type,element_name,S,T,R,I,D,E,threats
+EE:ext-customer,external_entity,ext-customer,H,n/a,H,n/a,n/a,n/a,2
+EE:ext-employee,external_entity,ext-employee,S,n/a,S,n/a,n/a,n/a,2
+EE:ext-partner,external_entity,ext-partner,S,n/a,H,n/a,n/a,n/a,2
+P:H01,process,H01 web-shop,-,-,H,S,H,C,4
+P:H02,process,H02 dns,-,-,-,-,H,-,1
+P:H03,process,H03 mail-gw,S,-,-,-,H,C,3
+P:H04,process,H04 vpn-gw,-,-,H,S,H,C,4
+P:H05,process,H05 ftp-partners,-,-,-,-,-,C,1
+P:H06,process,H06 reverse-proxy,-,-,-,-,H,-,1
+P:H07,process,H07 ws-reception,-,-,-,-,-,S,1
+P:H08,process,H08 ws-finance,-,-,-,-,S,S,2
+P:H09,process,H09 ws-engineer,-,-,-,-,-,C,1
+P:H10,process,H10 ws-hr,S,-,-,-,-,S,2
+P:H11,process,H11 ws-admin,-,-,H,-,-,C,2
+P:H12,process,H12 printer-floor2,S,-,S,-,-,-,2
+P:H13,process,H13 dc01,CS,-,-,-,S,CS,5
+P:H14,process,H14 fileserver,S,-,-,-,-,SS,3
+P:H15,process,H15 wiki,-,-,-,-,-,S,1
+P:H16,process,H16 gitlab,C,C,-,-,-,S,3
+P:H17,process,H17 app-server,C,-,-,-,-,S,2
+P:H18,process,H18 backup,S,-,-,-,-,S,2
+P:H19,process,H19 log-server,-,-,C,-,-,C,2
+P:H20,process,H20 db-customers,HSSS,-,H,-,-,SS,7
+P:H21,process,H21 db-finance,HS,-,H,-,-,S,4
+P:H22,process,H22 db-hr,H,-,-,-,-,-,1
+P:H23,process,H23 dev-ws1,-,-,-,-,-,S,1
+P:H24,process,H24 test-cms,-,-,-,-,-,S,1
+P:H25,process,H25 ci-runner,-,C,-,-,-,C,2
+P:H26,process,H26 jump-host,SS,-,H,S,-,S,5
+P:H27,process,H27 monitoring,-,-,-,S,-,-,1
+DS:H01:catalogue,data_store,catalogue on H01,n/a,C,-,-,C,n/a,2
+DS:H01:orders-cache,data_store,orders-cache on H01,n/a,C,-,S,-,n/a,2
+DS:H02:zone-files,data_store,zone-files on H02,n/a,-,-,-,-,n/a,0
+DS:H03:mailboxes,data_store,mailboxes on H03,n/a,-,-,S,-,n/a,1
+DS:H04:vpn-credentials,data_store,vpn-credentials on H04,n/a,-,-,S,-,n/a,1
+DS:H05:partner-files,data_store,partner-files on H05,n/a,-,-,C,-,n/a,1
+DS:H07:user-files,data_store,user-files on H07,n/a,-,-,S,-,n/a,1
+DS:H08:user-files,data_store,user-files on H08,n/a,-,-,S,-,n/a,1
+DS:H09:user-files,data_store,user-files on H09,n/a,-,-,C,-,n/a,1
+DS:H10:user-files,data_store,user-files on H10,n/a,-,-,S,-,n/a,1
+DS:H11:user-files,data_store,user-files on H11,n/a,-,-,C,-,n/a,1
+DS:H11:domain-admin-credentials-cached,data_store,domain-admin-credentials-cached on H11,n/a,-,-,C,-,n/a,1
+DS:H12:user-files,data_store,user-files on H12,n/a,-,-,S,-,n/a,1
+DS:H13:ad-database,data_store,ad-database on H13,n/a,S,-,S,S,n/a,3
+DS:H13:password-hashes,data_store,password-hashes on H13,n/a,S,-,S,-,n/a,2
+DS:H14:shared-documents,data_store,shared-documents on H14,n/a,-,-,S,S,n/a,2
+DS:H15:internal-docs,data_store,internal-docs on H15,n/a,-,-,S,-,n/a,1
+DS:H16:source-code,data_store,source-code on H16,n/a,S,-,S,-,n/a,2
+DS:H16:deploy-keys,data_store,deploy-keys on H16,n/a,-,-,S,-,n/a,1
+DS:H17:session-data,data_store,session-data on H17,n/a,S,-,S,-,n/a,2
+DS:H17:db-credentials,data_store,db-credentials on H17,n/a,-,-,S,-,n/a,1
+DS:H18:db-backups,data_store,db-backups on H18,n/a,S,-,S,S,n/a,3
+DS:H19:audit-logs,data_store,audit-logs on H19,n/a,C,C,C,C,n/a,4
+DS:H20:customer-pii,data_store,customer-pii on H20,n/a,-,-,S,S,n/a,2
+DS:H20:payment-tokens,data_store,payment-tokens on H20,n/a,S,-,S,S,n/a,3
+DS:H21:ledger,data_store,ledger on H21,n/a,S,-,S,S,n/a,3
+DS:H21:payroll,data_store,payroll on H21,n/a,S,-,S,-,n/a,2
+DS:H22:hr-records,data_store,hr-records on H22,n/a,-,-,H,-,n/a,1
+DS:H23:source-checkouts,data_store,source-checkouts on H23,n/a,-,-,S,-,n/a,1
+DS:H24:test-data,data_store,test-data on H24,n/a,-,-,-,-,n/a,0
+DS:H25:deploy-keys,data_store,deploy-keys on H25,n/a,-,-,C,-,n/a,1
+DS:H26:ssh-keys,data_store,ssh-keys on H26,n/a,-,-,S,-,n/a,1
+DS:H27:dashboards,data_store,dashboards on H27,n/a,-,-,-,-,n/a,0
+DF:F1,data_flow,F1 ext-customer->H01,n/a,-,n/a,-,-,n/a,0
+DF:F2,data_flow,F2 H01->H17,n/a,S,n/a,S,-,n/a,2
+DF:F3,data_flow,F3 H17->H20,n/a,H,n/a,H,-,n/a,2
+DF:F4,data_flow,F4 H17->H21,n/a,H,n/a,H,-,n/a,2
+DF:F5,data_flow,F5 H18->H20,n/a,-,n/a,-,-,n/a,0
+DF:F6,data_flow,F6 H18->H21,n/a,-,n/a,-,-,n/a,0
+DF:F7,data_flow,F7 H18->H22,n/a,-,n/a,-,-,n/a,0
+DF:F8,data_flow,F8 ext-partner->H05,n/a,S,n/a,S,-,n/a,2
+DF:F9,data_flow,F9 ext-employee->H04,n/a,-,n/a,-,-,n/a,0
+DF:F10,data_flow,F10 H19->H27,n/a,S,n/a,S,-,n/a,2

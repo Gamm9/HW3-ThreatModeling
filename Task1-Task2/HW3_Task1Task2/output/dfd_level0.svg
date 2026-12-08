@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DFD Level 0 (context diagram) - ACME Retail Ltd. Drawn by hand (coordinates placed manually,
+     same geometry as dfd_level0.drawio). Not generated from network.json. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880"
+     font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1757ac"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1400" height="880" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="40" y="52" font-size="26" font-weight="bold" fill="#191919">ACME Retail Ltd - DFD Level 0 (context diagram)</text>
+  <text x="40" y="80" font-size="14" fill="#666666">Drawn by hand in draw.io (source: output/dfd_level0.drawio). Only the external interactions declared in network.json: F1, F8, F9.</text>
+
+  <!-- Internet: external, untrusted -->
+  <rect x="40" y="115" width="320" height="600" rx="14" fill="#f9f9f9" stroke="#dc3c3d" stroke-width="2.2" stroke-dasharray="10 6"/>
+  <text x="58" y="145" font-size="17" font-weight="bold" fill="#191919">Internet</text>
+  <text x="58" y="166" font-size="12.5" fill="#666666">external, untrusted (trusted=false)</text>
+
+  <!-- ACME perimeter: trust boundary -->
+  <rect x="620" y="115" width="740" height="600" rx="14" fill="#eef4fb" stroke="#dc3c3d" stroke-width="2.2" stroke-dasharray="10 6"/>
+  <text x="640" y="145" font-size="17" font-weight="bold" fill="#191919">Trust boundary: ACME Retail Ltd perimeter</text>
+  <text x="640" y="166" font-size="12.5" fill="#666666">every external flow crosses it (internet -&gt; dmz)</text>
+
+  <!-- external entities -->
+  <rect x="80" y="205" width="230" height="74" fill="#ffffff" stroke="#191919" stroke-width="2.4"/>
+  <text x="195" y="238" font-size="18" font-weight="bold" fill="#191919" text-anchor="middle">ext-customer</text>
+  <text x="195" y="260" font-size="12.5" fill="#666666" text-anchor="middle">online shop customer</text>
+
+  <rect x="80" y="378" width="230" height="74" fill="#ffffff" stroke="#191919" stroke-width="2.4"/>
+  <text x="195" y="411" font-size="18" font-weight="bold" fill="#191919" text-anchor="middle">ext-employee</text>
+  <text x="195" y="433" font-size="12.5" fill="#666666" text-anchor="middle">remote employee (VPN)</text>
+
+  <rect x="80" y="551" width="230" height="74" fill="#ffffff" stroke="#191919" stroke-width="2.4"/>
+  <text x="195" y="584" font-size="18" font-weight="bold" fill="#191919" text-anchor="middle">ext-partner</text>
+  <text x="195" y="606" font-size="12.5" fill="#666666" text-anchor="middle">business partner</text>
+
+  <!-- the system as a single process -->
+  <circle cx="990" cy="415" r="165" fill="#ffffff" stroke="#191919" stroke-width="2.6"/>
+  <line x1="845" y1="335" x2="1135" y2="335" stroke="#191919" stroke-width="1.2"/>
+  <text x="990" y="318" font-size="20" font-weight="bold" fill="#191919" text-anchor="middle">0</text>
+  <text x="990" y="380" font-size="23" font-weight="bold" fill="#191919" text-anchor="middle">ACME Retail Ltd</text>
+  <text x="990" y="408" font-size="17" fill="#191919" text-anchor="middle">e-commerce and corporate network</text>
+  <text x="990" y="446" font-size="14" fill="#666666" text-anchor="middle">27 hosts in 6 zones</text>
+  <text x="990" y="468" font-size="13" fill="#666666" text-anchor="middle">dmz, corp-lan, server-lan,</text>
+  <text x="990" y="488" font-size="13" fill="#666666" text-anchor="middle">db-zone, dev-lan, mgmt</text>
+  <text x="990" y="522" font-size="12" fill="#666666" text-anchor="middle">detailed in DFD Level 1</text>
+
+  <!-- data flows (declared in network.json) -->
+  <path d="M 310 242 L 832 368" fill="none" stroke="#1757ac" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M 310 415 L 825 415" fill="none" stroke="#1757ac" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M 310 588 L 832 462" fill="none" stroke="#1757ac" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- flow labels -->
+  <rect x="392" y="222" width="216" height="62" rx="6" fill="#ffffff" stroke="#1757ac" stroke-width="1"/>
+  <text x="500" y="243" font-size="15" font-weight="bold" fill="#1757ac" text-anchor="middle">F1  HTTPS</text>
+  <text x="500" y="261" font-size="13" fill="#1757ac" text-anchor="middle">orders</text>
+  <text x="500" y="277" font-size="11" fill="#666666" text-anchor="middle">received by H01 web-shop :443</text>
+
+  <rect x="392" y="363" width="216" height="62" rx="6" fill="#ffffff" stroke="#1757ac" stroke-width="1"/>
+  <text x="500" y="384" font-size="15" font-weight="bold" fill="#1757ac" text-anchor="middle">F9  HTTPS</text>
+  <text x="500" y="402" font-size="13" fill="#1757ac" text-anchor="middle">vpn-session</text>
+  <text x="500" y="418" font-size="11" fill="#666666" text-anchor="middle">received by H04 vpn-gw :443</text>
+
+  <rect x="392" y="548" width="216" height="62" rx="6" fill="#ffffff" stroke="#1757ac" stroke-width="1"/>
+  <text x="500" y="569" font-size="15" font-weight="bold" fill="#1757ac" text-anchor="middle">F8  FTP</text>
+  <text x="500" y="587" font-size="13" fill="#1757ac" text-anchor="middle">partner-files</text>
+  <text x="500" y="603" font-size="11" fill="#666666" text-anchor="middle">received by H05 ftp-partners :21</text>
+
+  <!-- note inside the boundary -->
+  <text x="640" y="662" font-size="12.5" fill="#666666">Replies inside these sessions (order confirmation, VPN traffic, FTP listings) are not drawn as</text>
+  <text x="640" y="680" font-size="12.5" fill="#666666">separate flows: network.json declares no return flows, so none is invented.</text>
+  <text x="640" y="698" font-size="12.5" fill="#666666">Internal flows F2-F7 and F10 appear only in the Level 1 diagram.</text>
+
+  <!-- legend -->
+  <rect x="40" y="740" width="1320" height="112" rx="10" fill="#ffffff" stroke="#c2c2c2" stroke-width="1"/>
+  <text x="60" y="768" font-size="15" font-weight="bold" fill="#191919">Legend</text>
+  <rect x="60" y="788" width="70" height="40" fill="#ffffff" stroke="#191919" stroke-width="2.4"/>
+  <text x="142" y="813" font-size="13.5" fill="#191919">external entity</text>
+  <circle cx="335" cy="808" r="22" fill="#ffffff" stroke="#191919" stroke-width="2.4"/>
+  <text x="367" y="813" font-size="13.5" fill="#191919">process (whole system)</text>
+  <path d="M 560 808 L 650 808" stroke="#1757ac" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="662" y="813" font-size="13.5" fill="#191919">data flow: id, protocol, data</text>
+  <rect x="890" y="788" width="70" height="40" rx="6" fill="#eef4fb" stroke="#dc3c3d" stroke-width="2.2" stroke-dasharray="8 5"/>
+  <text x="972" y="805" font-size="13.5" fill="#191919">trust boundary</text>
+  <text x="972" y="823" font-size="12" fill="#666666">(red dashed frame)</text>
+  <text x="1140" y="805" font-size="12" fill="#666666">Notation: Yourdon/DeMarco,</text>
+  <text x="1140" y="823" font-size="12" fill="#666666">as in Shostack (2014)</text>
+</svg>

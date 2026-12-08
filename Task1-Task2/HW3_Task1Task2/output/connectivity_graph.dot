@@ -1,0 +1,30 @@
+digraph FW {
+  graph [splines=true, overlap=false, outputorder=edgesfirst, pad=0.5, sep="+12", fontname="Helvetica", label=<<FONT POINT-SIZE="20"><B>Firewall rule graph, zone level (FW01-FW28)</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#666666">permissions, not data flows; default deny for everything else (A2); arrow colour = trust of the source zone: red internet, orange untrusted DMZ, blue trusted user zones, grey trusted infrastructure</FONT>>, labelloc=t];
+  node [fontname="Helvetica", fontsize=13, shape=box, style="rounded,filled,dashed", color="#dc3c3d", penwidth=2.2, width=2.6, height=1.0, fixedsize=false, margin="0.25,0.12"];
+  edge [fontname="Helvetica", fontsize=10, penwidth=1.8, arrowsize=0.9];
+  "internet" [pos="0,346!", fillcolor="#f9f9f9", label=<<B>Internet</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">internet - external, untrusted - no hosts</FONT>>];
+  "dmz" [pos="346,346!", fillcolor="#fdeceb", label=<<B>DMZ</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">dmz - untrusted - H01-H06</FONT>>];
+  "corp-lan" [pos="346,0!", fillcolor="#eef4fb", label=<<B>Corporate LAN</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">corp-lan - trusted - H07-H12</FONT>>];
+  "server-lan" [pos="763,346!", fillcolor="#eef4fb", label=<<B>Server LAN</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">server-lan - trusted - H13-H19</FONT><BR/><FONT POINT-SIZE="10" COLOR="#191919"><B>FW19</B> intra-zone *&#8594;H19 :5044</FONT>>];
+  "dev-lan" [pos="763,-65!", fillcolor="#eef4fb", label=<<B>Development LAN</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">dev-lan - trusted - H23-H25</FONT>>];
+  "db-zone" [pos="1166,346!", fillcolor="#eef4fb", label=<<B>Database zone</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">db-zone - trusted - H20-H22</FONT>>];
+  "mgmt" [pos="1166,0!", fillcolor="#eef4fb", label=<<B>Management</B><BR/><FONT POINT-SIZE="10" COLOR="#666666">mgmt - trusted - H26-H27</FONT>>];
+  "internet" -> "dmz" [color="#dc3c3d", label=<<B>FW01</B> *&#8594;H01 :80,443<BR/><B>FW02</B> *&#8594;H03 :25,443<BR/><B>FW03</B> *&#8594;H04 :443<BR/><B>FW04</B> *&#8594;H02 :53<BR/><B>FW05</B> *&#8594;H05 :21<BR/><B>FW06</B> *&#8594;H06 :80>];
+  "dmz" -> "server-lan" [color="#f18a59", label=<<B>FW07</B> H01&#8594;H17 :8080<BR/><B>FW08</B> H03&#8594;H13 :389,445<BR/><B>FW09</B> H06&#8594;H15 :8090>];
+  "dmz" -> "db-zone" [color="#f18a59", label=<<B>FW10</B> H01&#8594;H20 :3306>];
+  "dmz" -> "corp-lan" [color="#f18a59", label=<<B>FW11</B> H04&#8594;* :445,3389,22>];
+  "corp-lan" -> "server-lan" [color="#257de0", label=<<B>FW12</B> *&#8594;* :445,389,443,8080,8090>];
+  "corp-lan" -> "dmz" [color="#257de0", label=<<B>FW13</B> *&#8594;* :80,443>];
+  "corp-lan" -> "internet" [color="#257de0", label=<<B>FW14</B> *&#8594;* :80,443>];
+  "corp-lan" -> "mgmt" [color="#257de0", label=<<B>FW15</B> *&#8594;* :22>];
+  "server-lan" -> "db-zone" [color="#666666", label=<<B>FW16</B> H17&#8594;H20 :3306<BR/><B>FW17</B> H17&#8594;H21 :5432<BR/><B>FW18</B> H18&#8594;* :22>];
+  "server-lan" -> "mgmt" [color="#666666", label=<<B>FW20</B> *&#8594;H27 :3000>];
+  "dev-lan" -> "server-lan" [color="#257de0", label=<<B>FW21</B> *&#8594;H16 :443,22>];
+  "dev-lan" -> "dmz" [color="#257de0", label=<<B>FW22</B> *&#8594;* :80>];
+  "dev-lan" -> "internet" [color="#257de0", label=<<B>FW23</B> *&#8594;* :80,443>];
+  "mgmt" -> "server-lan" [color="#666666", label=<<B>FW24</B> *&#8594;* :22,443>];
+  "mgmt" -> "db-zone" [color="#666666", label=<<B>FW25</B> *&#8594;* :22,5432,3306>];
+  "mgmt" -> "corp-lan" [color="#666666", label=<<B>FW26</B> *&#8594;* :22,3389,445>];
+  "mgmt" -> "dev-lan" [color="#666666", label=<<B>FW27</B> *&#8594;* :22>];
+  "server-lan" -> "corp-lan" [color="#666666", label=<<B>FW28</B> H13&#8594;* :3389>];
+}

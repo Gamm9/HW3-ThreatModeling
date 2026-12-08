@@ -1,0 +1,57 @@
+# Test run - 2026-12-04T16:58Z
+# python 3.13.18, networkx 3.7, matplotlib 3.11.2, pytest 9.1.1, dot - graphviz version 2.43.0 (0)
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: hw3-threat-modeling
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 47 items
+
+test/test_loader.py::test_original_loads_with_expected_counts PASSED     [  2%]
+test/test_loader.py::test_original_file_is_not_modified PASSED           [  4%]
+test/test_loader.py::test_services_ports_criticality_and_assets_preserved PASSED [  6%]
+test/test_loader.py::test_malformed_json_rejected PASSED                 [  8%]
+test/test_loader.py::test_missing_section_rejected PASSED                [ 10%]
+test/test_loader.py::test_unknown_host_in_firewall_rule_rejected PASSED  [ 12%]
+test/test_loader.py::test_host_in_wrong_zone_rejected PASSED             [ 14%]
+test/test_loader.py::test_duplicate_host_id_rejected PASSED              [ 17%]
+test/test_loader.py::test_invalid_ports_rejected[service-70000-outside 0..65535] PASSED [ 19%]
+test/test_loader.py::test_invalid_ports_rejected[rule-0-port 0 denotes a local service] PASSED [ 21%]
+test/test_loader.py::test_invalid_ports_rejected[rule-443-is not an integer] PASSED [ 23%]
+test/test_loader.py::test_invalid_privilege_rejected PASSED              [ 25%]
+test/test_loader.py::test_vulnerability_on_unknown_service_rejected PASSED [ 27%]
+test/test_loader.py::test_bad_cve_identifier_rejected PASSED             [ 29%]
+test/test_loader.py::test_data_flow_unknown_endpoint_rejected PASSED     [ 31%]
+test/test_loader.py::test_trust_relation_unknown_host_rejected PASSED    [ 34%]
+test/test_loader.py::test_mitigation_reference_checked PASSED            [ 36%]
+test/test_loader.py::test_total_cost_checked PASSED                      [ 38%]
+test/test_loader.py::test_cli_rejects_bad_input_with_exit_code_2 PASSED  [ 40%]
+test/test_loader.py::test_graph_contains_all_elements PASSED             [ 42%]
+test/test_loader.py::test_flows_trusts_and_permissions_are_distinct_directed_edges PASSED [ 44%]
+test/test_loader.py::test_wildcards_expanded PASSED                      [ 46%]
+test/test_loader.py::test_local_ports_never_become_remote_access PASSED  [ 48%]
+test/test_loader.py::test_rules_are_not_bidirectional PASSED             [ 51%]
+test/test_loader.py::test_permission_is_not_exposure PASSED              [ 53%]
+test/test_loader.py::test_intra_zone_policy_and_variant PASSED           [ 55%]
+test/test_loader.py::test_inconsistencies_are_reported_not_fixed_silently PASSED [ 57%]
+test/test_loader.py::test_strict_mode_adds_no_service PASSED             [ 59%]
+test/test_loader.py::test_trust_boundaries_visible PASSED                [ 61%]
+test/test_loader.py::test_security_goals_recognisable PASSED             [ 63%]
+test/test_loader.py::test_exports_are_importable PASSED                  [ 65%]
+test/test_stride.py::test_every_threat_points_to_a_real_element PASSED   [ 68%]
+test/test_stride.py::test_ids_unique_and_stable PASSED                   [ 70%]
+test/test_stride.py::test_categories_respect_element_type PASSED         [ 72%]
+test/test_stride.py::test_no_element_gets_all_six_categories PASSED      [ 74%]
+test/test_stride.py::test_required_columns_filled PASSED                 [ 76%]
+test/test_stride.py::test_misconfigurations_considered_without_overclaiming PASSED [ 78%]
+test/test_stride.py::test_local_cves_stay_local PASSED                   [ 80%]
+test/test_stride.py::test_every_host_cve_association_is_handled PASSED   [ 82%]
+test/test_stride.py::test_unreachable_services_are_conditional_until_zones_are_flat PASSED [ 85%]
+test/test_stride.py::test_network_preconditions_checked PASSED           [ 87%]
+test/test_stride.py::test_encrypted_flows_have_no_transport_threats PASSED [ 89%]
+test/test_stride.py::test_goal_hosts_have_supported_threats PASSED       [ 91%]
+test/test_stride.py::test_top5_shortlist PASSED                          [ 93%]
+test/test_stride.py::test_strict_mode_downgrades_ssh_trusts PASSED       [ 95%]
+test/test_stride.py::test_missing_knowledge_entry_is_an_error PASSED     [ 97%]
+test/test_stride.py::test_cve_versions_consistent_with_declared_software PASSED [100%]
+
+============================== 47 passed in 0.42s ==============================

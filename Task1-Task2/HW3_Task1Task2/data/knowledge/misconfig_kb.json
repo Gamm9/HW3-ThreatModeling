@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "description": "Non-CVE weaknesses of network.json. Weakness classes (CWE) and attack patterns (CAPEC) are suggestions for Task 3, which owns the formal mapping.",
+  "misconfigurations": {
+    "MC1": {
+      "weakness": "default administrator credentials",
+      "cwe": "CWE-1392 Use of Default Credentials",
+      "capec": "CAPEC-70 Try Common or Default Usernames and Passwords",
+      "effects": ["default_credentials"],
+      "stride": ["S", "R"],
+      "text": {
+        "S": "The printer web UI still accepts the vendor's default administrator credentials, which are public: anyone who reaches it logs in as administrator.",
+        "R": "Default credentials are shared knowledge, so changes made through the printer web UI cannot be attributed to a person."
+      }
+    },
+    "MC2": {
+      "weakness": "SSH password authentication without lockout",
+      "cwe": "CWE-307 Improper Restriction of Excessive Authentication Attempts",
+      "capec": "CAPEC-49 Password Brute Forcing",
+      "effects": ["weak_authentication"],
+      "stride": ["S"],
+      "amplified_by": ["CVE-2018-15473"],
+      "text": {
+        "S": "The jump host accepts SSH passwords with no lockout: unlimited online guessing until a valid password for an account such as 'ops' is found."
+      }
+    }
+  }
+}

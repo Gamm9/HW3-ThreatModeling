@@ -1,0 +1,84 @@
+element_id,stride,rule_id,reason
+P:H05,D,P-D2,"H05 is reachable from the Internet on [21], but its criticality is 1 (< 2): an outage has negligible business impact."
+P:H07,D,P-D1,"CVE-2017-0144 can crash H07, but its criticality is 1 (< 2): no relevant availability impact."
+P:H09,E,P-E1,"CVE-2021-4034 is on H09:polkit, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+P:H11,E,P-E1,"CVE-2021-3156 is on H11:sudo, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+P:H13,R,P-R2,H13 (criticality 5) can ship logs to the central collector (H19:5044).
+P:H16,R,P-R2,H16 (criticality 4) can ship logs to the central collector (H19:5044).
+P:H17,R,P-R2,H17 (criticality 4) can ship logs to the central collector (H19:5044).
+P:H18,E,P-E1,"CVE-2022-0847 is on H18:kernel, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+P:H18,R,P-R2,H18 (criticality 4) can ship logs to the central collector (H19:5044).
+P:H20,E,P-E1,"CVE-2016-5195 is on H20:kernel, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+P:H21,E,P-E1,"CVE-2021-4034 is on H21:polkit, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+P:H25,E,P-E1,"CVE-2021-3156 is on H25:sudo, a local service (port 0): remote exploitation is not applicable; modelled as local privilege escalation (P-E2)."
+DS:H01:catalogue,I,DS-I1,"catalogue: confidentiality sensitivity is low (asset_kb), below the rule threshold."
+DS:H01:orders-cache,D,DS-D1,"orders-cache: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H02:zone-files,I,DS-I1,"zone-files: confidentiality sensitivity is low (asset_kb), below the rule threshold."
+DS:H02:zone-files,T,DS-T1,"No evidenced vector gives access to H02 (no exposed weakness, trust relation or scenario)."
+DS:H02:zone-files,D,DS-D1,"No evidenced vector gives access to H02 (no exposed weakness, trust relation or scenario)."
+DS:H03:mailboxes,T,DS-T1,"mailboxes: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H03:mailboxes,D,DS-D1,"mailboxes: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H04:vpn-credentials,T,DS-T1,"vpn-credentials: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H04:vpn-credentials,D,DS-D1,"vpn-credentials: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H05:partner-files,T,DS-T1,"partner-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H05:partner-files,D,DS-D1,"partner-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H07:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H07:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H08:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H08:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H09:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H09:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H10:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H10:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H11:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H11:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H11:domain-admin-credentials-cached,T,DS-T1,"domain-admin-credentials-cached: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H11:domain-admin-credentials-cached,D,DS-D1,"domain-admin-credentials-cached: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H12:user-files,T,DS-T1,"user-files: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H12:user-files,D,DS-D1,"user-files: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H13:password-hashes,D,DS-D1,"password-hashes: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H14:shared-documents,T,DS-T1,"shared-documents: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H15:internal-docs,T,DS-T1,"internal-docs: integrity sensitivity is low (asset_kb), below the rule threshold."
+DS:H15:internal-docs,D,DS-D1,"internal-docs: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H16:source-code,D,DS-D1,"source-code: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H16:deploy-keys,T,DS-T1,"deploy-keys: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H16:deploy-keys,D,DS-D1,"deploy-keys: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H17:session-data,D,DS-D1,"session-data: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H17:db-credentials,T,DS-T1,"db-credentials: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H17:db-credentials,D,DS-D1,"db-credentials: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H20:customer-pii,T,DS-T1,"customer-pii: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H21:payroll,D,DS-D1,"payroll: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H22:hr-records,T,DS-T1,"hr-records: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H22:hr-records,D,DS-D1,"hr-records: availability sensitivity is medium (asset_kb), below the rule threshold."
+DS:H23:source-checkouts,T,DS-T1,"source-checkouts: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H23:source-checkouts,D,DS-D1,"source-checkouts: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H24:test-data,I,DS-I1,"test-data: confidentiality sensitivity is low (asset_kb), below the rule threshold."
+DS:H24:test-data,T,DS-T1,"test-data: integrity sensitivity is low (asset_kb), below the rule threshold."
+DS:H24:test-data,D,DS-D1,"test-data: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H25:deploy-keys,T,DS-T1,"deploy-keys: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H25:deploy-keys,D,DS-D1,"deploy-keys: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H26:ssh-keys,T,DS-T1,"ssh-keys: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H26:ssh-keys,D,DS-D1,"ssh-keys: availability sensitivity is low (asset_kb), below the rule threshold."
+DS:H27:dashboards,I,DS-I1,"dashboards: confidentiality sensitivity is low (asset_kb), below the rule threshold."
+DS:H27:dashboards,T,DS-T1,"dashboards: integrity sensitivity is medium (asset_kb), below the rule threshold."
+DS:H27:dashboards,D,DS-D1,"dashboards: availability sensitivity is medium (asset_kb), below the rule threshold."
+DF:F1,T,DF-T1,HTTPS encrypts and integrity-protects the channel; threats to F1 are endpoint threats.
+DF:F1,I,DF-I1,HTTPS encrypts and integrity-protects the channel; threats to F1 are endpoint threats.
+DF:F1,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F2,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F3,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F4,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F5,T,DF-T1,SSH encrypts and integrity-protects the channel; threats to F5 are endpoint threats.
+DF:F5,I,DF-I1,SSH encrypts and integrity-protects the channel; threats to F5 are endpoint threats.
+DF:F5,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F6,T,DF-T1,SSH encrypts and integrity-protects the channel; threats to F6 are endpoint threats.
+DF:F6,I,DF-I1,SSH encrypts and integrity-protects the channel; threats to F6 are endpoint threats.
+DF:F6,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F7,T,DF-T1,SSH encrypts and integrity-protects the channel; threats to F7 are endpoint threats.
+DF:F7,I,DF-I1,SSH encrypts and integrity-protects the channel; threats to F7 are endpoint threats.
+DF:F7,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F8,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F9,T,DF-T1,HTTPS encrypts and integrity-protects the channel; threats to F9 are endpoint threats.
+DF:F9,I,DF-I1,HTTPS encrypts and integrity-protects the channel; threats to F9 are endpoint threats.
+DF:F9,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.
+DF:F10,D,DF-D,No evidence of flow-specific disruption; availability is covered by the endpoint processes.

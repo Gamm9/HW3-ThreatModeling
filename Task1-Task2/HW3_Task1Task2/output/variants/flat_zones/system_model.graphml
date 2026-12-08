@@ -1,0 +1,5091 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d30" for="edge" attr.name="requires" attr.type="string"/>
+<key id="d29" for="edge" attr.name="grants" attr.type="string"/>
+<key id="d28" for="edge" attr.name="type" attr.type="string"/>
+<key id="d27" for="edge" attr.name="boundary" attr.type="string"/>
+<key id="d26" for="edge" attr.name="data" attr.type="string"/>
+<key id="d25" for="edge" attr.name="protocol" attr.type="string"/>
+<key id="d24" for="edge" attr.name="id" attr.type="string"/>
+<key id="d23" for="edge" attr.name="basis" attr.type="string"/>
+<key id="d22" for="edge" attr.name="rules" attr.type="string"/>
+<key id="d21" for="edge" attr.name="port" attr.type="long"/>
+<key id="d20" for="edge" attr.name="kind" attr.type="string"/>
+<key id="d19" for="node" attr.name="asset" attr.type="string"/>
+<key id="d18" for="node" attr.name="misconfigurations" attr.type="string"/>
+<key id="d17" for="node" attr.name="cves" attr.type="string"/>
+<key id="d16" for="node" attr.name="inferred" attr.type="boolean"/>
+<key id="d15" for="node" attr.name="scope" attr.type="string"/>
+<key id="d14" for="node" attr.name="port" attr.type="long"/>
+<key id="d13" for="node" attr.name="version" attr.type="string"/>
+<key id="d12" for="node" attr.name="product" attr.type="string"/>
+<key id="d11" for="node" attr.name="host" attr.type="string"/>
+<key id="d10" for="node" attr.name="accounts" attr.type="string"/>
+<key id="d9" for="node" attr.name="criticality" attr.type="long"/>
+<key id="d8" for="node" attr.name="role" attr.type="string"/>
+<key id="d7" for="node" attr.name="os" attr.type="string"/>
+<key id="d6" for="node" attr.name="name" attr.type="string"/>
+<key id="d5" for="node" attr.name="zone" attr.type="string"/>
+<key id="d4" for="node" attr.name="trust_rank" attr.type="long"/>
+<key id="d3" for="node" attr.name="trusted" attr.type="boolean"/>
+<key id="d2" for="node" attr.name="kind" attr.type="string"/>
+<key id="d1" for="graph" attr.name="model_version" attr.type="string"/>
+<key id="d0" for="graph" attr.name="name" attr.type="string"/>
+<graph edgedefault="directed"><data key="d0">ACME Retail Ltd - hw network</data>
+<data key="d1">network.json v1.0 + assumptions v1.0 (A1 applied)</data>
+<node id="zone:internet">
+  <data key="d2">zone</data>
+  <data key="d3">False</data>
+  <data key="d4">0</data>
+</node>
+<node id="zone:dmz">
+  <data key="d2">zone</data>
+  <data key="d3">False</data>
+  <data key="d4">1</data>
+</node>
+<node id="zone:corp-lan">
+  <data key="d2">zone</data>
+  <data key="d3">True</data>
+  <data key="d4">2</data>
+</node>
+<node id="zone:server-lan">
+  <data key="d2">zone</data>
+  <data key="d3">True</data>
+  <data key="d4">3</data>
+</node>
+<node id="zone:dev-lan">
+  <data key="d2">zone</data>
+  <data key="d3">True</data>
+  <data key="d4">2</data>
+</node>
+<node id="zone:db-zone">
+  <data key="d2">zone</data>
+  <data key="d3">True</data>
+  <data key="d4">3</data>
+</node>
+<node id="zone:mgmt">
+  <data key="d2">zone</data>
+  <data key="d3">True</data>
+  <data key="d4">3</data>
+</node>
+<node id="INTERNET">
+  <data key="d2">internet</data>
+  <data key="d5">internet</data>
+</node>
+<node id="ext-customer">
+  <data key="d2">external_entity</data>
+  <data key="d5">internet</data>
+</node>
+<node id="ext-partner">
+  <data key="d2">external_entity</data>
+  <data key="d5">internet</data>
+</node>
+<node id="ext-employee">
+  <data key="d2">external_entity</data>
+  <data key="d5">internet</data>
+</node>
+<node id="H01">
+  <data key="d2">host</data>
+  <data key="d6">web-shop</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Public e-commerce front end</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "www-data", "privilege": "user"}]</data>
+</node>
+<node id="H01:http">
+  <data key="d2">service</data>
+  <data key="d11">H01</data>
+  <data key="d6">http</data>
+  <data key="d12">Apache httpd</data>
+  <data key="d13">2.4.49</data>
+  <data key="d14">80</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H01:https">
+  <data key="d2">service</data>
+  <data key="d11">H01</data>
+  <data key="d6">https</data>
+  <data key="d12">Apache httpd</data>
+  <data key="d13">2.4.49</data>
+  <data key="d14">443</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-41773"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H01:catalogue">
+  <data key="d2">data_store</data>
+  <data key="d11">H01</data>
+  <data key="d19">catalogue</data>
+</node>
+<node id="DS:H01:orders-cache">
+  <data key="d2">data_store</data>
+  <data key="d11">H01</data>
+  <data key="d19">orders-cache</data>
+</node>
+<node id="H02">
+  <data key="d2">host</data>
+  <data key="d6">dns</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Debian 11</data>
+  <data key="d8">Public DNS</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "bind", "privilege": "user"}]</data>
+</node>
+<node id="H02:dns">
+  <data key="d2">service</data>
+  <data key="d11">H02</data>
+  <data key="d6">dns</data>
+  <data key="d12">BIND</data>
+  <data key="d13">9.16.1</data>
+  <data key="d14">53</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H02:zone-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H02</data>
+  <data key="d19">zone-files</data>
+</node>
+<node id="H03">
+  <data key="d2">host</data>
+  <data key="d6">mail-gw</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Windows Server 2016</data>
+  <data key="d8">Mail gateway</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "SYSTEM", "privilege": "root"}]</data>
+</node>
+<node id="H03:smtp">
+  <data key="d2">service</data>
+  <data key="d11">H03</data>
+  <data key="d6">smtp</data>
+  <data key="d12">Microsoft Exchange Server</data>
+  <data key="d13">2016 CU18</data>
+  <data key="d14">25</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H03:https">
+  <data key="d2">service</data>
+  <data key="d11">H03</data>
+  <data key="d6">https</data>
+  <data key="d12">Microsoft Exchange Server</data>
+  <data key="d13">2016 CU18</data>
+  <data key="d14">443</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-26855"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H03:mailboxes">
+  <data key="d2">data_store</data>
+  <data key="d11">H03</data>
+  <data key="d19">mailboxes</data>
+</node>
+<node id="H04">
+  <data key="d2">host</data>
+  <data key="d6">vpn-gw</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Pulse Secure appliance</data>
+  <data key="d8">Remote-access VPN</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "admin", "privilege": "root"}]</data>
+</node>
+<node id="H04:https">
+  <data key="d2">service</data>
+  <data key="d11">H04</data>
+  <data key="d6">https</data>
+  <data key="d12">Pulse Connect Secure</data>
+  <data key="d13">9.0R3</data>
+  <data key="d14">443</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2019-11510"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H04:vpn-credentials">
+  <data key="d2">data_store</data>
+  <data key="d11">H04</data>
+  <data key="d19">vpn-credentials</data>
+</node>
+<node id="H05">
+  <data key="d2">host</data>
+  <data key="d6">ftp-partners</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Ubuntu 18.04</data>
+  <data key="d8">Partner file exchange</data>
+  <data key="d9">1</data>
+  <data key="d10">[{"user": "ftp", "privilege": "user"}]</data>
+</node>
+<node id="H05:ftp">
+  <data key="d2">service</data>
+  <data key="d11">H05</data>
+  <data key="d6">ftp</data>
+  <data key="d12">vsftpd</data>
+  <data key="d13">2.3.4</data>
+  <data key="d14">21</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2011-2523"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H05:partner-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H05</data>
+  <data key="d19">partner-files</data>
+</node>
+<node id="H06">
+  <data key="d2">host</data>
+  <data key="d6">reverse-proxy</data>
+  <data key="d5">dmz</data>
+  <data key="d7">Debian 11</data>
+  <data key="d8">Reverse proxy for intranet apps</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "www", "privilege": "user"}]</data>
+</node>
+<node id="H06:http">
+  <data key="d2">service</data>
+  <data key="d11">H06</data>
+  <data key="d6">http</data>
+  <data key="d12">nginx</data>
+  <data key="d13">1.22.1</data>
+  <data key="d14">80</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H07">
+  <data key="d2">host</data>
+  <data key="d6">ws-reception</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Windows 7</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">1</data>
+  <data key="d10">[{"user": "user", "privilege": "user"}]</data>
+</node>
+<node id="H07:smb">
+  <data key="d2">service</data>
+  <data key="d11">H07</data>
+  <data key="d6">smb</data>
+  <data key="d12">SMBv1</data>
+  <data key="d13">1.0</data>
+  <data key="d14">445</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2017-0144"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H07:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H07</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="H08">
+  <data key="d2">host</data>
+  <data key="d6">ws-finance</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Windows 7</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "user", "privilege": "user"}]</data>
+</node>
+<node id="H08:rdp">
+  <data key="d2">service</data>
+  <data key="d11">H08</data>
+  <data key="d6">rdp</data>
+  <data key="d12">Microsoft RDP</data>
+  <data key="d13">6.1</data>
+  <data key="d14">3389</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2019-0708"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H08:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H08</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="H09">
+  <data key="d2">host</data>
+  <data key="d6">ws-engineer</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">1</data>
+  <data key="d10">[{"user": "user", "privilege": "user"}]</data>
+</node>
+<node id="H09:polkit">
+  <data key="d2">service</data>
+  <data key="d11">H09</data>
+  <data key="d6">polkit</data>
+  <data key="d12">polkit</data>
+  <data key="d13">0.105</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-4034"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H09:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H09</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="H10">
+  <data key="d2">host</data>
+  <data key="d6">ws-hr</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Windows 10 1909</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "user", "privilege": "user"}]</data>
+</node>
+<node id="H10:spooler">
+  <data key="d2">service</data>
+  <data key="d11">H10</data>
+  <data key="d6">spooler</data>
+  <data key="d12">Print Spooler</data>
+  <data key="d13">10.0.18363</data>
+  <data key="d14">445</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-34527"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H10:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H10</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="H11">
+  <data key="d2">host</data>
+  <data key="d6">ws-admin</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "sysadmin", "privilege": "user"}]</data>
+</node>
+<node id="H11:sudo">
+  <data key="d2">service</data>
+  <data key="d11">H11</data>
+  <data key="d6">sudo</data>
+  <data key="d12">sudo</data>
+  <data key="d13">1.8.31</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-3156"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H11:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H11</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH</data>
+  <data key="d13">8.2p1</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H11:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H11</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="DS:H11:domain-admin-credentials-cached">
+  <data key="d2">data_store</data>
+  <data key="d11">H11</data>
+  <data key="d19">domain-admin-credentials-cached</data>
+</node>
+<node id="H12">
+  <data key="d2">host</data>
+  <data key="d6">printer-floor2</data>
+  <data key="d5">corp-lan</data>
+  <data key="d7">Embedded</data>
+  <data key="d8">Corporate endpoint</data>
+  <data key="d9">1</data>
+  <data key="d10">[{"user": "user", "privilege": "user"}]</data>
+</node>
+<node id="H12:http">
+  <data key="d2">service</data>
+  <data key="d11">H12</data>
+  <data key="d6">http</data>
+  <data key="d12">Embedded web UI</data>
+  <data key="d13">1.0</data>
+  <data key="d14">80</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">["MC1"]</data>
+</node>
+<node id="DS:H12:user-files">
+  <data key="d2">data_store</data>
+  <data key="d11">H12</data>
+  <data key="d19">user-files</data>
+</node>
+<node id="H13">
+  <data key="d2">host</data>
+  <data key="d6">dc01</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Windows Server 2016</data>
+  <data key="d8">Domain controller</data>
+  <data key="d9">5</data>
+  <data key="d10">[{"user": "Administrator", "privilege": "root"}]</data>
+</node>
+<node id="H13:ldap">
+  <data key="d2">service</data>
+  <data key="d11">H13</data>
+  <data key="d6">ldap</data>
+  <data key="d12">Active Directory</data>
+  <data key="d13">2016</data>
+  <data key="d14">389</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H13:smb">
+  <data key="d2">service</data>
+  <data key="d11">H13</data>
+  <data key="d6">smb</data>
+  <data key="d12">Active Directory</data>
+  <data key="d13">2016</data>
+  <data key="d14">445</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H13:netlogon">
+  <data key="d2">service</data>
+  <data key="d11">H13</data>
+  <data key="d6">netlogon</data>
+  <data key="d12">Netlogon</data>
+  <data key="d13">2016</data>
+  <data key="d14">445</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2020-1472"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H13:ad-database">
+  <data key="d2">data_store</data>
+  <data key="d11">H13</data>
+  <data key="d19">ad-database</data>
+</node>
+<node id="DS:H13:password-hashes">
+  <data key="d2">data_store</data>
+  <data key="d11">H13</data>
+  <data key="d19">password-hashes</data>
+</node>
+<node id="H14">
+  <data key="d2">host</data>
+  <data key="d6">fileserver</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 16.04</data>
+  <data key="d8">File server</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "smbuser", "privilege": "user"}]</data>
+</node>
+<node id="H14:smb">
+  <data key="d2">service</data>
+  <data key="d11">H14</data>
+  <data key="d6">smb</data>
+  <data key="d12">Samba</data>
+  <data key="d13">4.5.9</data>
+  <data key="d14">445</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2017-7494"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H14:shared-documents">
+  <data key="d2">data_store</data>
+  <data key="d11">H14</data>
+  <data key="d19">shared-documents</data>
+</node>
+<node id="H15">
+  <data key="d2">host</data>
+  <data key="d6">wiki</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Intranet wiki</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "confluence", "privilege": "user"}]</data>
+</node>
+<node id="H15:http">
+  <data key="d2">service</data>
+  <data key="d11">H15</data>
+  <data key="d6">http</data>
+  <data key="d12">Atlassian Confluence</data>
+  <data key="d13">7.18.0</data>
+  <data key="d14">8090</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2022-26134"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H15:internal-docs">
+  <data key="d2">data_store</data>
+  <data key="d11">H15</data>
+  <data key="d19">internal-docs</data>
+</node>
+<node id="H16">
+  <data key="d2">host</data>
+  <data key="d6">gitlab</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Source code and CI</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "git", "privilege": "user"}]</data>
+</node>
+<node id="H16:https">
+  <data key="d2">service</data>
+  <data key="d11">H16</data>
+  <data key="d6">https</data>
+  <data key="d12">GitLab CE</data>
+  <data key="d13">13.9.3</data>
+  <data key="d14">443</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-22205"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H16:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H16</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH</data>
+  <data key="d13">8.2p1</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H16:source-code">
+  <data key="d2">data_store</data>
+  <data key="d11">H16</data>
+  <data key="d19">source-code</data>
+</node>
+<node id="DS:H16:deploy-keys">
+  <data key="d2">data_store</data>
+  <data key="d11">H16</data>
+  <data key="d19">deploy-keys</data>
+</node>
+<node id="H17">
+  <data key="d2">host</data>
+  <data key="d6">app-server</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 18.04</data>
+  <data key="d8">Business application backend</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "tomcat", "privilege": "user"}]</data>
+</node>
+<node id="H17:http">
+  <data key="d2">service</data>
+  <data key="d11">H17</data>
+  <data key="d6">http</data>
+  <data key="d12">Apache Struts</data>
+  <data key="d13">2.3.31</data>
+  <data key="d14">8080</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2017-5638"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H17:session-data">
+  <data key="d2">data_store</data>
+  <data key="d11">H17</data>
+  <data key="d19">session-data</data>
+</node>
+<node id="DS:H17:db-credentials">
+  <data key="d2">data_store</data>
+  <data key="d11">H17</data>
+  <data key="d19">db-credentials</data>
+</node>
+<node id="H18">
+  <data key="d2">host</data>
+  <data key="d6">backup</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 20.04 (kernel 5.10.0)</data>
+  <data key="d8">Backup server</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "backup", "privilege": "user"}]</data>
+</node>
+<node id="H18:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H18</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH</data>
+  <data key="d13">8.2p1</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H18:kernel">
+  <data key="d2">service</data>
+  <data key="d11">H18</data>
+  <data key="d6">kernel</data>
+  <data key="d12">Linux kernel</data>
+  <data key="d13">5.10.0</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2022-0847"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H18:db-backups">
+  <data key="d2">data_store</data>
+  <data key="d11">H18</data>
+  <data key="d19">db-backups</data>
+</node>
+<node id="H19">
+  <data key="d2">host</data>
+  <data key="d6">log-server</data>
+  <data key="d5">server-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Central logging</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "logstash", "privilege": "user"}]</data>
+</node>
+<node id="H19:logstash">
+  <data key="d2">service</data>
+  <data key="d11">H19</data>
+  <data key="d6">logstash</data>
+  <data key="d12">Apache Log4j2 (Logstash)</data>
+  <data key="d13">2.14.1</data>
+  <data key="d14">5044</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-44228"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H19:audit-logs">
+  <data key="d2">data_store</data>
+  <data key="d11">H19</data>
+  <data key="d19">audit-logs</data>
+</node>
+<node id="H20">
+  <data key="d2">host</data>
+  <data key="d6">db-customers</data>
+  <data key="d5">db-zone</data>
+  <data key="d7">Ubuntu 14.04 (kernel 3.13)</data>
+  <data key="d8">Customer database</data>
+  <data key="d9">5</data>
+  <data key="d10">[{"user": "mysql", "privilege": "user"}]</data>
+</node>
+<node id="H20:mysql">
+  <data key="d2">service</data>
+  <data key="d11">H20</data>
+  <data key="d6">mysql</data>
+  <data key="d12">MySQL</data>
+  <data key="d13">5.5.22</data>
+  <data key="d14">3306</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2012-2122"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H20:kernel">
+  <data key="d2">service</data>
+  <data key="d11">H20</data>
+  <data key="d6">kernel</data>
+  <data key="d12">Linux kernel</data>
+  <data key="d13">3.13</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2016-5195"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H20:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H20</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH (inferred)</data>
+  <data key="d13">unknown</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">True</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H20:customer-pii">
+  <data key="d2">data_store</data>
+  <data key="d11">H20</data>
+  <data key="d19">customer-pii</data>
+</node>
+<node id="DS:H20:payment-tokens">
+  <data key="d2">data_store</data>
+  <data key="d11">H20</data>
+  <data key="d19">payment-tokens</data>
+</node>
+<node id="H21">
+  <data key="d2">host</data>
+  <data key="d6">db-finance</data>
+  <data key="d5">db-zone</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Finance database</data>
+  <data key="d9">5</data>
+  <data key="d10">[{"user": "postgres", "privilege": "user"}]</data>
+</node>
+<node id="H21:postgres">
+  <data key="d2">service</data>
+  <data key="d11">H21</data>
+  <data key="d6">postgres</data>
+  <data key="d12">PostgreSQL</data>
+  <data key="d13">12.9</data>
+  <data key="d14">5432</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H21:polkit">
+  <data key="d2">service</data>
+  <data key="d11">H21</data>
+  <data key="d6">polkit</data>
+  <data key="d12">polkit</data>
+  <data key="d13">0.105</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-4034"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H21:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H21</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH (inferred)</data>
+  <data key="d13">unknown</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">True</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H21:ledger">
+  <data key="d2">data_store</data>
+  <data key="d11">H21</data>
+  <data key="d19">ledger</data>
+</node>
+<node id="DS:H21:payroll">
+  <data key="d2">data_store</data>
+  <data key="d11">H21</data>
+  <data key="d19">payroll</data>
+</node>
+<node id="H22">
+  <data key="d2">host</data>
+  <data key="d6">db-hr</data>
+  <data key="d5">db-zone</data>
+  <data key="d7">Debian 12</data>
+  <data key="d8">HR database (fully patched)</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "postgres", "privilege": "user"}]</data>
+</node>
+<node id="H22:postgres">
+  <data key="d2">service</data>
+  <data key="d11">H22</data>
+  <data key="d6">postgres</data>
+  <data key="d12">PostgreSQL</data>
+  <data key="d13">15.4</data>
+  <data key="d14">5432</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H22:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H22</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH (inferred)</data>
+  <data key="d13">unknown</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">True</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H22:hr-records">
+  <data key="d2">data_store</data>
+  <data key="d11">H22</data>
+  <data key="d19">hr-records</data>
+</node>
+<node id="H23">
+  <data key="d2">host</data>
+  <data key="d6">dev-ws1</data>
+  <data key="d5">dev-lan</data>
+  <data key="d7">Ubuntu 22.04</data>
+  <data key="d8">Developer workstation</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "dev1", "privilege": "user"}]</data>
+</node>
+<node id="H23:http">
+  <data key="d2">service</data>
+  <data key="d11">H23</data>
+  <data key="d6">http</data>
+  <data key="d12">Spring Framework on Tomcat</data>
+  <data key="d13">5.3.17</data>
+  <data key="d14">8080</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2022-22965"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H23:source-checkouts">
+  <data key="d2">data_store</data>
+  <data key="d11">H23</data>
+  <data key="d19">source-checkouts</data>
+</node>
+<node id="H24">
+  <data key="d2">host</data>
+  <data key="d6">test-cms</data>
+  <data key="d5">dev-lan</data>
+  <data key="d7">Ubuntu 18.04</data>
+  <data key="d8">Test CMS</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "www-data", "privilege": "user"}]</data>
+</node>
+<node id="H24:http">
+  <data key="d2">service</data>
+  <data key="d11">H24</data>
+  <data key="d6">http</data>
+  <data key="d12">Drupal</data>
+  <data key="d13">8.4.5</data>
+  <data key="d14">80</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2018-7600"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H24:test-data">
+  <data key="d2">data_store</data>
+  <data key="d11">H24</data>
+  <data key="d19">test-data</data>
+</node>
+<node id="H25">
+  <data key="d2">host</data>
+  <data key="d6">ci-runner</data>
+  <data key="d5">dev-lan</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">CI runner</data>
+  <data key="d9">3</data>
+  <data key="d10">[{"user": "runner", "privilege": "user"}]</data>
+</node>
+<node id="H25:sudo">
+  <data key="d2">service</data>
+  <data key="d11">H25</data>
+  <data key="d6">sudo</data>
+  <data key="d12">sudo</data>
+  <data key="d13">1.8.31</data>
+  <data key="d14">0</data>
+  <data key="d15">local</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-3156"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="H25:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H25</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH</data>
+  <data key="d13">8.2p1</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">[]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H25:deploy-keys">
+  <data key="d2">data_store</data>
+  <data key="d11">H25</data>
+  <data key="d19">deploy-keys</data>
+</node>
+<node id="H26">
+  <data key="d2">host</data>
+  <data key="d6">jump-host</data>
+  <data key="d5">mgmt</data>
+  <data key="d7">Ubuntu 18.04</data>
+  <data key="d8">Administrative jump host</data>
+  <data key="d9">4</data>
+  <data key="d10">[{"user": "ops", "privilege": "user"}]</data>
+</node>
+<node id="H26:ssh">
+  <data key="d2">service</data>
+  <data key="d11">H26</data>
+  <data key="d6">ssh</data>
+  <data key="d12">OpenSSH</data>
+  <data key="d13">7.7</data>
+  <data key="d14">22</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2018-15473"]</data>
+  <data key="d18">["MC2"]</data>
+</node>
+<node id="DS:H26:ssh-keys">
+  <data key="d2">data_store</data>
+  <data key="d11">H26</data>
+  <data key="d19">ssh-keys</data>
+</node>
+<node id="H27">
+  <data key="d2">host</data>
+  <data key="d6">monitoring</data>
+  <data key="d5">mgmt</data>
+  <data key="d7">Ubuntu 20.04</data>
+  <data key="d8">Monitoring</data>
+  <data key="d9">2</data>
+  <data key="d10">[{"user": "grafana", "privilege": "user"}]</data>
+</node>
+<node id="H27:http">
+  <data key="d2">service</data>
+  <data key="d11">H27</data>
+  <data key="d6">http</data>
+  <data key="d12">Grafana</data>
+  <data key="d13">8.3.0</data>
+  <data key="d14">3000</data>
+  <data key="d15">network</data>
+  <data key="d16">False</data>
+  <data key="d17">["CVE-2021-43798"]</data>
+  <data key="d18">[]</data>
+</node>
+<node id="DS:H27:dashboards">
+  <data key="d2">data_store</data>
+  <data key="d11">H27</data>
+  <data key="d19">dashboards</data>
+</node>
+<edge source="INTERNET" target="zone:internet" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="INTERNET" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW01"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW01"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["FW04"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["FW02"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW02"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW03"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["FW05"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="INTERNET" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW06"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="ext-customer" target="zone:internet" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="ext-customer" target="H01" id="F1">
+  <data key="d20">data_flow</data>
+  <data key="d24">F1</data>
+  <data key="d25">HTTPS</data>
+  <data key="d26">orders</data>
+  <data key="d27">internet-&gt;dmz</data>
+</edge>
+<edge source="ext-partner" target="zone:internet" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="ext-partner" target="H05" id="F8">
+  <data key="d20">data_flow</data>
+  <data key="d24">F8</data>
+  <data key="d25">FTP</data>
+  <data key="d26">partner-files</data>
+  <data key="d27">internet-&gt;dmz</data>
+</edge>
+<edge source="ext-employee" target="zone:internet" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="ext-employee" target="H04" id="F9">
+  <data key="d20">data_flow</data>
+  <data key="d24">F9</data>
+  <data key="d25">HTTPS</data>
+  <data key="d26">vpn-session</data>
+  <data key="d27">internet-&gt;dmz</data>
+</edge>
+<edge source="H01" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H01" target="H01:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H01" target="H01:https" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H01" target="DS:H01:catalogue" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H01" target="DS:H01:orders-cache" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H01" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H01" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW07"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H01" target="H17" id="F2">
+  <data key="d20">data_flow</data>
+  <data key="d24">F2</data>
+  <data key="d25">HTTP</data>
+  <data key="d26">order-requests</data>
+  <data key="d27">dmz-&gt;server-lan</data>
+</edge>
+<edge source="H01" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW10"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H02" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H02" target="H02:dns" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H02" target="DS:H02:zone-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H02" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H02" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H03" target="H03:smtp" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H03" target="H03:https" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H03" target="DS:H03:mailboxes" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H03" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H03" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW08"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H03" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW08"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H04" target="H04:https" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H04" target="DS:H04:vpn-credentials" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H04" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H04" target="H07" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H07" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H08" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H08" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H09" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H09" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H09" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H10" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H10" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H11" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H11" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H12" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H12" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H04" target="H12" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW11"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H05" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H05" target="H05:ftp" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H05" target="DS:H05:partner-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H05" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H05" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="zone:dmz" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H06" target="H06:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H06" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H02" id="fw:53">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">53</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H03" id="fw:25">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">25</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H05" id="fw:21">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">21</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H06" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW09"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H07" target="H07:smb" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H07" target="DS:H07:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H07" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H07" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H07" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H07" target="H12" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H07" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H07" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H08" target="H08:rdp" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H08" target="DS:H08:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H08" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H08" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H08" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H08" target="H12" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H08" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H08" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H09" target="H09:polkit" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H09" target="DS:H09:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H09" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H09" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H09" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H09" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H09" target="H12" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H09" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H09" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H10" target="H10:spooler" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H10" target="DS:H10:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H10" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H10" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H10" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H10" target="H12" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H10" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H10" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H11" target="H11:sudo" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H11" target="H11:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H11" target="DS:H11:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H11" target="DS:H11:domain-admin-credentials-cached" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H11" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H11" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H11" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H11" target="H12" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H11" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H13" id="T6">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T6</data>
+  <data key="d28">cached-domain-admin-credentials</data>
+  <data key="d29">root</data>
+  <data key="d30">root on source</data>
+</edge>
+<edge source="H11" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H11" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="zone:corp-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H12" target="H12:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H12" target="DS:H12:user-files" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H12" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW14"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H01" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H02" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H03" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H04" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H05" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H06" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW13"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H12" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H12" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H12" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H12" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H13" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H13" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H14" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H14" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H14" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H15" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H15" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H15" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H16" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H16" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H16" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H16" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H17" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H17" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H17" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H18" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H18" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H18" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H18" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H19" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H19" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H19" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H19" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["FW12"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H12" target="H27" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW15"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H13" target="H13:ldap" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H13" target="H13:smb" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H13" target="H13:netlogon" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H13" target="DS:H13:ad-database" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H13" target="DS:H13:password-hashes" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H13" target="H07" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H09" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H10" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H11" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H12" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW28"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H14" id="T7">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T7</data>
+  <data key="d28">domain-admin</data>
+  <data key="d29">root</data>
+  <data key="d30">root on source</data>
+</edge>
+<edge source="H13" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H13" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H13" target="H26" id="T8">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T8</data>
+  <data key="d28">domain-admin</data>
+  <data key="d29">root</data>
+  <data key="d30">root on source</data>
+</edge>
+<edge source="H14" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H14" target="H14:smb" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H14" target="DS:H14:shared-documents" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H14" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H14" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H14" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H15" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H15" target="H15:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H15" target="DS:H15:internal-docs" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H15" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H15" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H15" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H16" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H16" target="H16:https" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H16" target="H16:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H16" target="DS:H16:source-code" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H16" target="DS:H16:deploy-keys" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H16" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H17" id="T4">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T4</data>
+  <data key="d28">ci-deploy-key</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H16" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H16" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H16" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H17" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H17" target="H17:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H17" target="DS:H17:session-data" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H17" target="DS:H17:db-credentials" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H17" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H17" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H17" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW16"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H17" target="H20" id="T9">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T9</data>
+  <data key="d28">db-credentials-in-config</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H17" target="H20" id="F3">
+  <data key="d20">data_flow</data>
+  <data key="d24">F3</data>
+  <data key="d25">MySQL</data>
+  <data key="d26">customer-records</data>
+  <data key="d27">server-lan-&gt;db-zone</data>
+</edge>
+<edge source="H17" target="H21" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW17"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H17" target="H21" id="F4">
+  <data key="d20">data_flow</data>
+  <data key="d24">F4</data>
+  <data key="d25">PostgreSQL</data>
+  <data key="d26">invoices</data>
+  <data key="d27">server-lan-&gt;db-zone</data>
+</edge>
+<edge source="H17" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H18" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H18" target="H18:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H18" target="H18:kernel" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H18" target="DS:H18:db-backups" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H18" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H18" target="H19" id="fw:5044">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5044</data>
+  <data key="d22">["FW19"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H18" target="H20" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW18"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H18" target="H20" id="F5">
+  <data key="d20">data_flow</data>
+  <data key="d24">F5</data>
+  <data key="d25">SSH</data>
+  <data key="d26">db-backup</data>
+  <data key="d27">server-lan-&gt;db-zone</data>
+</edge>
+<edge source="H18" target="H21" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW18"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H18" target="H21" id="T3">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T3</data>
+  <data key="d28">backup-agent-credentials</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H18" target="H21" id="F6">
+  <data key="d20">data_flow</data>
+  <data key="d24">F6</data>
+  <data key="d25">SSH</data>
+  <data key="d26">db-backup</data>
+  <data key="d27">server-lan-&gt;db-zone</data>
+</edge>
+<edge source="H18" target="H22" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW18"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H18" target="H22" id="F7">
+  <data key="d20">data_flow</data>
+  <data key="d24">F7</data>
+  <data key="d25">SSH</data>
+  <data key="d26">db-backup</data>
+  <data key="d27">server-lan-&gt;db-zone</data>
+</edge>
+<edge source="H18" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H19" target="zone:server-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H19" target="H19:logstash" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H19" target="DS:H19:audit-logs" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H19" target="H13" id="fw:389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">389</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H13" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H14" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H15" id="fw:8090">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8090</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H17" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H19" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["FW20"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H19" target="H27" id="F10">
+  <data key="d20">data_flow</data>
+  <data key="d24">F10</data>
+  <data key="d25">HTTP</data>
+  <data key="d26">metrics</data>
+  <data key="d27">server-lan-&gt;mgmt</data>
+</edge>
+<edge source="H20" target="zone:db-zone" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H20" target="H20:mysql" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H20" target="H20:kernel" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H20" target="H20:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H20" target="DS:H20:customer-pii" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H20" target="DS:H20:payment-tokens" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H20" target="H21" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H20" target="H21" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H20" target="H22" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H20" target="H22" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H21" target="zone:db-zone" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H21" target="H21:postgres" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H21" target="H21:polkit" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H21" target="H21:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H21" target="DS:H21:ledger" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H21" target="DS:H21:payroll" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H21" target="H20" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H21" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H21" target="H22" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H21" target="H22" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H22" target="zone:db-zone" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H22" target="H22:postgres" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H22" target="H22:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H22" target="DS:H22:hr-records" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H22" target="H20" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H22" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H22" target="H21" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H22" target="H21" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H23" target="zone:dev-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H23" target="H23:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H23" target="DS:H23:source-checkouts" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H23" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H23" target="H24" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H23" target="H25" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H24" target="zone:dev-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H24" target="H24:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H24" target="DS:H24:test-data" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H24" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H24" target="H23" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H24" target="H25" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H25" target="zone:dev-lan" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H25" target="H25:sudo" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H25" target="H25:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H25" target="DS:H25:deploy-keys" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H25" target="INTERNET" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="INTERNET" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW23"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H01" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H02" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H03" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H04" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H05" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H06" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["FW22"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW21"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H25" target="H16" id="T5">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T5</data>
+  <data key="d28">runner-token</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H25" target="H23" id="fw:8080">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">8080</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H25" target="H24" id="fw:80">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">80</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H26" target="zone:mgmt" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H26" target="H26:ssh" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H26" target="DS:H26:ssh-keys" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H26" target="H07" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H07" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H08" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H08" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H09" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H09" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H09" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H10" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H10" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H11" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H11" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H12" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H12" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H12" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H13" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H14" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H15" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H17" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H18" id="T1">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T1</data>
+  <data key="d28">ssh-key</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H26" target="H19" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H20" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H20" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H20" id="T2">
+  <data key="d20">trust_relation</data>
+  <data key="d24">T2</data>
+  <data key="d28">ssh-key</data>
+  <data key="d29">user</data>
+  <data key="d30">user on source</data>
+</edge>
+<edge source="H26" target="H21" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H21" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H21" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H22" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H22" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H22" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H23" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H24" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H25" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H26" target="H27" id="fw:3000">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3000</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+<edge source="H27" target="zone:mgmt" id="in_zone">
+  <data key="d20">in_zone</data>
+</edge>
+<edge source="H27" target="H27:http" id="runs">
+  <data key="d20">runs</data>
+</edge>
+<edge source="H27" target="DS:H27:dashboards" id="stores">
+  <data key="d20">stores</data>
+</edge>
+<edge source="H27" target="H07" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H07" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H07" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H08" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H08" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H08" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H09" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H09" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H09" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H10" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H10" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H10" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H11" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H11" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H11" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H12" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H12" id="fw:445">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">445</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H12" id="fw:3389">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3389</data>
+  <data key="d22">["FW26"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H13" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H13" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H14" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H14" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H15" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H15" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H16" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H16" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H17" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H17" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H18" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H18" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H19" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H19" id="fw:443">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">443</data>
+  <data key="d22">["FW24"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H20" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H20" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H20" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H21" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H21" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H21" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H22" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H22" id="fw:3306">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">3306</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H22" id="fw:5432">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">5432</data>
+  <data key="d22">["FW25"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H23" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H24" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H25" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["FW27"]</data>
+  <data key="d23">rule</data>
+</edge>
+<edge source="H27" target="H26" id="fw:22">
+  <data key="d20">firewall_permission</data>
+  <data key="d21">22</data>
+  <data key="d22">["IZ"]</data>
+  <data key="d23">intra-zone variant</data>
+</edge>
+</graph></graphml>

@@ -1,0 +1,90 @@
+{
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 not applied (strict))",
+  "policy": {
+    "intra_zone": "deny",
+    "strict": true
+  },
+  "threats": 129,
+  "by_category": {
+    "S": 21,
+    "T": 18,
+    "R": 12,
+    "I": 38,
+    "D": 15,
+    "E": 25
+  },
+  "by_status": {
+    "supported": 66,
+    "conditional": 41,
+    "hypothetical": 22
+  },
+  "by_category_status": {
+    "S": {
+      "supported": 11,
+      "conditional": 6,
+      "hypothetical": 4
+    },
+    "T": {
+      "supported": 9,
+      "conditional": 7,
+      "hypothetical": 2
+    },
+    "R": {
+      "supported": 1,
+      "conditional": 3,
+      "hypothetical": 8
+    },
+    "I": {
+      "supported": 25,
+      "conditional": 10,
+      "hypothetical": 3
+    },
+    "D": {
+      "supported": 7,
+      "conditional": 3,
+      "hypothetical": 5
+    },
+    "E": {
+      "supported": 13,
+      "conditional": 12,
+      "hypothetical": 0
+    }
+  },
+  "by_element_type": {
+    "external_entity": 6,
+    "process": 64,
+    "data_store": 49,
+    "data_flow": 10
+  },
+  "by_triage_class": {
+    "A": 14,
+    "B": 35,
+    "C": 38,
+    "D": 42
+  },
+  "by_boundary_crossed": {
+    "none": 32,
+    "internet->dmz": 27,
+    "dmz->server-lan": 16,
+    "server-lan->db-zone": 15,
+    "dmz->db-zone": 7,
+    "dmz->corp-lan": 6,
+    "corp-lan->server-lan": 5,
+    "server-lan->mgmt": 5,
+    "corp-lan->server-lan; dev-lan->server-lan": 4,
+    "mgmt->server-lan": 4,
+    "corp-lan->mgmt": 3,
+    "internet->corp-lan": 2,
+    "dev-lan->server-lan": 2,
+    "mgmt->db-zone": 1
+  },
+  "excluded_candidates": 83,
+  "without_candidate_mitigation": 46,
+  "top5": [
+    "TH-H13-E-CVE-2020-1472",
+    "TH-H03-S-CVE-2021-26855",
+    "TH-H17-E-CVE-2017-5638",
+    "TH-H26-S-MC2",
+    "TH-H20-E-CVE-2012-2122"
+  ]
+}

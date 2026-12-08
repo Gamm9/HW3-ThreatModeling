@@ -1,0 +1,26 @@
+rule_id,element_type,stride,condition,evidence_source
+P-S1,process,S,"A misconfiguration weakens authentication of a reachable service (default credentials, password login without lockout).",misconfigurations + misconfig_kb
+P-S2,process,S,A CVE on a service bypasses authentication (effect auth_bypass or ssrf).,vulnerabilities + cve_kb + reachability
+P-S3,process,S,A trust relation lets whoever controls the source (with the required privilege) log into the target as a legitimate principal.,trust_relations
+P-S4,process,S,The host is the entry point of an attacker scenario with user privilege (phished user). Scenario premise: not ranked.,attacker_scenarios
+P-S5,process,S,"An authenticated data flow (SSH, MySQL, PostgreSQL) implies stored credentials that no trust relation declares (hypothetical).",data_flows minus trust_relations
+P-T1,process,T,"The host holds a deployment credential (ci-deploy-key, runner-token) and can push tampered code or jobs to another system.",trust_relations + protocol_kb
+P-R1,process,R,A misconfiguration makes actions non-attributable (shared default credentials).,misconfig_kb
+P-R2,process,R,Criticality >= 4 and no firewall path to the central log collector (hypothetical: logging is undocumented).,firewall_rules + log-server role
+P-R3,process,R,The central log collector has a code-execution vector: audit trails of other hosts can be erased.,vulnerabilities + log-server role
+P-I1,process,I,"A CVE on a reachable service discloses files, credentials or account names.","cve_kb effects file_read, credential_disclosure, user_enum"
+P-D1,process,D,A CVE has a documented availability side effect and criticality >= 2.,cve_kb effect dos_side_effect
+P-D2,process,D,The host is reachable from the Internet and criticality >= 2 (hypothetical: DoS protection undocumented).,reachability from INTERNET
+P-E1,process,E,A CVE on a network service gives code execution or privileges remotely.,"cve_kb effects rce, backdoor, remote_privilege, admin_takeover + reachability"
+P-E2,process,E,A local CVE (port 0 service) gives root to a local user; supported only if another evidenced vector gives the local foothold.,cve_kb effect lpe
+P-E3,process,E,A trust relation grants root on the target.,trust_relations.grants = root
+DS-I1,data_store,I,Asset confidentiality >= medium and the host has a read vector.,asset_kb.C + host vectors
+DS-T1,data_store,T,Asset integrity = high and the host has a write vector (user or root).,asset_kb.I + host vectors
+DS-D1,data_store,D,Asset availability = high and the host has a write vector.,asset_kb.A + host vectors
+DS-R1,data_store,R,The store is an audit log and the host has a write vector.,asset_kb.class = logs
+DF-T1,data_flow,T,"The flow crosses a trust boundary without transport integrity protection (supported for HTTP/FTP, hypothetical where TLS is optional and undocumented).",protocol_kb
+DF-I1,data_flow,I,The flow crosses a trust boundary without transport confidentiality.,protocol_kb
+EE-S1,external_entity,S,The entity authenticates over a cleartext protocol.,protocol_kb.credentials_in_clear
+EE-S2,external_entity,S,A CVE on the host the entity talks to discloses the entity's credentials or sessions.,cve_kb effect credential_disclosure
+EE-S3,external_entity,S,Entity authentication is not documented (hypothetical).,-
+EE-R1,external_entity,R,"The entity submits transactions or files: denial is possible if evidence of origin is not kept (hypothetical), or certain when its credentials can be stolen.",data_flows + EE-S2

@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "description": "Transport protection of the protocols used by the declared data flows. 'none' = no confidentiality or integrity by design; 'optional' = TLS possible but not documented in network.json; 'built-in' = encrypted and integrity-protected channel.",
+  "protocols": {
+    "HTTP":       {"protection": "none",     "credentials_in_clear": false, "authenticated": false, "note": "plain HTTP"},
+    "FTP":        {"protection": "none",     "credentials_in_clear": true,  "authenticated": true,  "note": "FTP sends user name, password and files in clear"},
+    "MySQL":      {"protection": "optional", "credentials_in_clear": false, "authenticated": true,  "note": "MySQL 5.5 does not enable TLS by default; TLS use not documented"},
+    "PostgreSQL": {"protection": "optional", "credentials_in_clear": false, "authenticated": true,  "note": "PostgreSQL TLS (sslmode) not documented"},
+    "SSH":        {"protection": "built-in", "credentials_in_clear": false, "authenticated": true,  "note": "encrypted and integrity-protected"},
+    "HTTPS":      {"protection": "built-in", "credentials_in_clear": false, "authenticated": false, "note": "TLS"}
+  },
+  "deployment_trust_types": ["ci-deploy-key", "runner-token"]
+}

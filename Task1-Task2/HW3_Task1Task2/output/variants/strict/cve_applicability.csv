@@ -1,0 +1,25 @@
+host_id,cve,service_id,product,version,check,result
+H01,CVE-2021-41773,H01:https,Apache httpd,2.4.49,"'Apache httpd' ~ 'Apache httpd', version 2.4.49 in [2.4.49, 2.4.50)",consistent
+H03,CVE-2021-26855,H03:https,Microsoft Exchange Server,2016 CU18,'Microsoft Exchange Server 2016 CU18' matches 'Microsoft Exchange Server 2016 CU18',consistent
+H04,CVE-2019-11510,H04:https,Pulse Connect Secure,9.0R3,"'Pulse Connect Secure' ~ 'Pulse Connect Secure', version 9.0R3 in [9.0, 9.0.3.4)",consistent
+H05,CVE-2011-2523,H05:ftp,vsftpd,2.3.4,"'vsftpd' ~ 'vsftpd', version 2.3.4 in [2.3.4, 2.3.5)",consistent
+H07,CVE-2017-0144,H07:smb,SMBv1,1.0,host OS 'Windows 7' contains 'Windows 7',consistent
+H08,CVE-2019-0708,H08:rdp,Microsoft RDP,6.1,host OS 'Windows 7' contains 'Windows 7',consistent
+H09,CVE-2021-4034,H09:polkit,polkit,0.105,"'polkit' ~ 'polkit', version 0.105 in [0.0, 0.120)",consistent
+H10,CVE-2021-34527,H10:spooler,Print Spooler,10.0.18363,host OS 'Windows 10 1909' contains 'Windows 10',consistent
+H11,CVE-2021-3156,H11:sudo,sudo,1.8.31,"'sudo' ~ 'sudo', version 1.8.31 in [1.8.2, 1.9.5.2)",consistent
+H13,CVE-2020-1472,H13:netlogon,Netlogon,2016,"'Netlogon' ~ 'Netlogon', version 2016 in [2016, 2017)",consistent
+H14,CVE-2017-7494,H14:smb,Samba,4.5.9,"'Samba' ~ 'Samba', version 4.5.9 in [4.5.0, 4.5.10)",consistent
+H15,CVE-2022-26134,H15:http,Atlassian Confluence,7.18.0,"'Atlassian Confluence' ~ 'Atlassian Confluence', version 7.18.0 in [7.18.0, 7.18.1)",consistent
+H16,CVE-2021-22205,H16:https,GitLab CE,13.9.3,"'GitLab CE' ~ 'GitLab', version 13.9.3 in [13.9.0, 13.9.6)",consistent
+H17,CVE-2017-5638,H17:http,Apache Struts,2.3.31,"'Apache Struts' ~ 'Apache Struts', version 2.3.31 in [2.3.5, 2.3.32)",consistent
+H18,CVE-2022-0847,H18:kernel,Linux kernel,5.10.0,"'Linux kernel' ~ 'Linux kernel', version 5.10.0 in [5.8, 5.10.102)",consistent
+H19,CVE-2021-44228,H19:logstash,Apache Log4j2 (Logstash),2.14.1,"'Apache Log4j2 (Logstash)' ~ 'Log4j', version 2.14.1 in [2.0, 2.15.0)",consistent
+H20,CVE-2012-2122,H20:mysql,MySQL,5.5.22,"'MySQL' ~ 'MySQL', version 5.5.22 in [5.5.0, 5.5.24)",consistent
+H20,CVE-2016-5195,H20:kernel,Linux kernel,3.13,"'Linux kernel' ~ 'Linux kernel', version 3.13 in [2.6.22, 4.8.3)",consistent
+H21,CVE-2021-4034,H21:polkit,polkit,0.105,"'polkit' ~ 'polkit', version 0.105 in [0.0, 0.120)",consistent
+H23,CVE-2022-22965,H23:http,Spring Framework on Tomcat,5.3.17,"'Spring Framework on Tomcat' ~ 'Spring Framework', version 5.3.17 in [5.3.0, 5.3.18)",consistent
+H24,CVE-2018-7600,H24:http,Drupal,8.4.5,"'Drupal' ~ 'Drupal', version 8.4.5 in [8.4.0, 8.4.6)",consistent
+H25,CVE-2021-3156,H25:sudo,sudo,1.8.31,"'sudo' ~ 'sudo', version 1.8.31 in [1.8.2, 1.9.5.2)",consistent
+H26,CVE-2018-15473,H26:ssh,OpenSSH,7.7,"'OpenSSH' ~ 'OpenSSH', version 7.7 in [0.0, 7.8)",consistent
+H27,CVE-2021-43798,H27:http,Grafana,8.3.0,"'Grafana' ~ 'Grafana', version 8.3.0 in [8.0.0, 8.3.1)",consistent

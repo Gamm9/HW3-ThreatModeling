@@ -1,0 +1,696 @@
+{
+  "version": "1.0",
+  "description": "Effect dictionary for the 22 CVEs of network.json, used by STRIDE.py to decide which STRIDE categories a vulnerability supports. Built from the NVD descriptions and vendor advisories listed in 'refs'. Effects: rce, backdoor, remote_privilege, auth_bypass, ssrf, file_read, credential_disclosure, admin_takeover, user_enum, lpe, dos_side_effect. 'privilege' = host privilege obtained by rce/backdoor/remote_privilege/lpe. 'conditional' = effects that need a non-default condition. 'requirements' = extra network needs checked against the reachability model. 'affected' = product/OS and version ranges [from, to) used for the applicability check.",
+  "cves": {
+    "CVE-2021-41773": {
+      "name": "Apache httpd 2.4.49 path traversal",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "file_read",
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {
+        "rce": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json"
+      },
+      "requirements": {},
+      "text": {
+        "I": "Path traversal (CVE-2021-41773) lets an unauthenticated client read files outside the document root that are not protected by 'Require all denied' (configuration files, application data, cached orders).",
+        "E": "CVE-2021-41773 becomes remote code execution when CGI is enabled on the traversed path: the same request then runs commands as the web-server account (www-data) on the public web shop."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Apache httpd",
+        "ranges": [
+          [
+            "2.4.49",
+            "2.4.50"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+      ]
+    },
+    "CVE-2021-26855": {
+      "name": "Microsoft Exchange ProxyLogon SSRF",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "ssrf",
+        "auth_bypass",
+        "rce"
+      ],
+      "privilege": "root",
+      "conditional": {
+        "rce": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it"
+      },
+      "requirements": {},
+      "text": {
+        "S": "ProxyLogon (CVE-2021-26855) is a pre-authentication SSRF: the Exchange back end treats the attacker's requests as coming from the Exchange server itself, so authentication is bypassed.",
+        "E": "ProxyLogon chained with the post-authentication file-write flaw of the same chain (CVE-2021-27065) writes a web shell and runs code as SYSTEM on the mail gateway."
+      },
+      "affected": {
+        "match": "product_version",
+        "product": "Microsoft Exchange Server",
+        "version_contains": "2016 CU18"
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-26855",
+        "https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2021/CVE-2021-26855.html"
+      ]
+    },
+    "CVE-2019-11510": {
+      "name": "Pulse Connect Secure pre-auth arbitrary file read",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "file_read",
+        "credential_disclosure",
+        "admin_takeover"
+      ],
+      "privilege": "root",
+      "conditional": {
+        "admin_takeover": "administrator access needs an active admin session token or a crackable admin hash among the files read"
+      },
+      "requirements": {},
+      "text": {
+        "I": "Pre-authentication arbitrary file read (CVE-2019-11510) on the VPN appliance exposes cached plaintext user credentials and session data.",
+        "E": "Admin session tokens or hashes read through CVE-2019-11510 give administrator control of the VPN gateway."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Pulse Connect Secure",
+        "ranges": [
+          [
+            "8.2",
+            "8.2.12.1"
+          ],
+          [
+            "8.3",
+            "8.3.7.1"
+          ],
+          [
+            "9.0",
+            "9.0.3.4"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-11510"
+      ]
+    },
+    "CVE-2011-2523": {
+      "name": "vsftpd 2.3.4 backdoor",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "backdoor"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {
+        "inbound_port": 6200
+      },
+      "text": {
+        "E": "The trojaned vsftpd 2.3.4 (CVE-2011-2523) opens a root shell on 6200/tcp when a user name ending in ':)' is sent to the FTP service."
+      },
+      "affected": {
+        "match": "product",
+        "product": "vsftpd",
+        "ranges": [
+          [
+            "2.3.4",
+            "2.3.5"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2011-2523"
+      ]
+    },
+    "CVE-2017-0144": {
+      "name": "EternalBlue (MS17-010) SMBv1 remote code execution",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce",
+        "dos_side_effect"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "EternalBlue (CVE-2017-0144) gives unauthenticated remote code execution as SYSTEM through SMBv1.",
+        "D": "Failed or repeated EternalBlue attempts crash the target (blue screen), interrupting the workstation."
+      },
+      "affected": {
+        "match": "os",
+        "os": "Windows 7"
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-0144"
+      ]
+    },
+    "CVE-2019-0708": {
+      "name": "BlueKeep RDP pre-auth remote code execution",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce",
+        "dos_side_effect"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "BlueKeep (CVE-2019-0708) gives unauthenticated remote code execution as SYSTEM through Remote Desktop Services.",
+        "D": "Public BlueKeep exploits are unstable and frequently crash the target (blue screen), stopping the finance workstation."
+      },
+      "affected": {
+        "match": "os",
+        "os": "Windows 7"
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-0708"
+      ]
+    },
+    "CVE-2021-4034": {
+      "name": "PwnKit (polkit pkexec) local privilege escalation",
+      "attack_vector": "local",
+      "authentication": "local user",
+      "effects": [
+        "lpe"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "PwnKit (CVE-2021-4034) lets any local user run pkexec to obtain root."
+      },
+      "affected": {
+        "match": "product",
+        "product": "polkit",
+        "ranges": [
+          [
+            "0.0",
+            "0.120"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-4034"
+      ]
+    },
+    "CVE-2021-34527": {
+      "name": "PrintNightmare (Windows Print Spooler)",
+      "attack_vector": "network",
+      "authentication": "domain user (remote) or local user",
+      "effects": [
+        "rce",
+        "lpe"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "PrintNightmare (CVE-2021-34527): any authenticated user, locally or over SMB/RPC, makes the Print Spooler load a driver DLL and runs code as SYSTEM."
+      },
+      "affected": {
+        "match": "os",
+        "os": "Windows 10"
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-34527",
+        "https://www.kb.cert.org/vuls/id/383432"
+      ]
+    },
+    "CVE-2021-3156": {
+      "name": "Baron Samedit (sudo heap overflow) local privilege escalation",
+      "attack_vector": "local",
+      "authentication": "local user",
+      "effects": [
+        "lpe"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Baron Samedit (CVE-2021-3156) lets any local user, even one not in sudoers, obtain root through 'sudoedit -s'."
+      },
+      "affected": {
+        "match": "product",
+        "product": "sudo",
+        "ranges": [
+          [
+            "1.8.2",
+            "1.9.5.2"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-3156"
+      ]
+    },
+    "CVE-2020-1472": {
+      "name": "Zerologon (Netlogon secure channel)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "auth_bypass",
+        "remote_privilege",
+        "dos_side_effect"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "S": "Zerologon (CVE-2020-1472): an unauthenticated attacker who reaches Netlogon impersonates any domain computer, the domain controller included, after about 256 attempts.",
+        "E": "Zerologon resets the domain controller's machine-account password, then dumps all domain hashes (DCSync): domain administrator from zero privileges.",
+        "D": "The exploit empties the DC machine-account password in Active Directory; until it is restored, replication and authentication break for the whole domain."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Netlogon",
+        "ranges": [
+          [
+            "2016",
+            "2017"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2020-1472",
+        "https://www.crowdstrike.com/en-us/blog/cve-2020-1472-zerologon-security-advisory/"
+      ]
+    },
+    "CVE-2017-7494": {
+      "name": "SambaCry (Samba shared-library load)",
+      "attack_vector": "network",
+      "authentication": "domain user with write access to a share",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "SambaCry (CVE-2017-7494): a client that can write to a share uploads a shared library and makes smbd load it, running code as root on the file server."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Samba",
+        "ranges": [
+          [
+            "3.5.0",
+            "4.4.14"
+          ],
+          [
+            "4.5.0",
+            "4.5.10"
+          ],
+          [
+            "4.6.0",
+            "4.6.4"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-7494",
+        "https://www.samba.org/samba/security/CVE-2017-7494.html"
+      ]
+    },
+    "CVE-2022-26134": {
+      "name": "Atlassian Confluence OGNL injection",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Confluence OGNL injection (CVE-2022-26134) gives unauthenticated remote code execution as the confluence account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Atlassian Confluence",
+        "ranges": [
+          [
+            "1.3.0",
+            "7.4.17"
+          ],
+          [
+            "7.13.0",
+            "7.13.7"
+          ],
+          [
+            "7.14.0",
+            "7.14.3"
+          ],
+          [
+            "7.15.0",
+            "7.15.2"
+          ],
+          [
+            "7.16.0",
+            "7.16.4"
+          ],
+          [
+            "7.17.0",
+            "7.17.4"
+          ],
+          [
+            "7.18.0",
+            "7.18.1"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-26134"
+      ]
+    },
+    "CVE-2021-22205": {
+      "name": "GitLab ExifTool image-parser remote code execution",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "GitLab passes uploaded images to ExifTool without validation (CVE-2021-22205): unauthenticated remote command execution as the git account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "GitLab",
+        "ranges": [
+          [
+            "11.9.0",
+            "13.8.8"
+          ],
+          [
+            "13.9.0",
+            "13.9.6"
+          ],
+          [
+            "13.10.0",
+            "13.10.3"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-22205"
+      ]
+    },
+    "CVE-2017-5638": {
+      "name": "Apache Struts 2 Jakarta multipart OGNL injection (S2-045)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "A crafted Content-Type header (CVE-2017-5638, S2-045) runs OGNL expressions: unauthenticated remote command execution as the tomcat account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Apache Struts",
+        "ranges": [
+          [
+            "2.3.5",
+            "2.3.32"
+          ],
+          [
+            "2.5.0",
+            "2.5.10.1"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-5638"
+      ]
+    },
+    "CVE-2022-0847": {
+      "name": "Dirty Pipe (Linux kernel) local privilege escalation",
+      "attack_vector": "local",
+      "authentication": "local user",
+      "effects": [
+        "lpe"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Dirty Pipe (CVE-2022-0847) lets an unprivileged local user overwrite read-only files in the page cache and become root."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Linux kernel",
+        "ranges": [
+          [
+            "5.8",
+            "5.10.102"
+          ],
+          [
+            "5.11",
+            "5.15.25"
+          ],
+          [
+            "5.16",
+            "5.16.11"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-0847"
+      ]
+    },
+    "CVE-2021-44228": {
+      "name": "Log4Shell (Apache Log4j2 JNDI lookup)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {
+        "egress_callback": true
+      },
+      "text": {
+        "E": "Log4Shell (CVE-2021-44228): a ${jndi:ldap://...} string in any logged field makes Log4j fetch and run attacker code as the logstash account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Log4j",
+        "ranges": [
+          [
+            "2.0",
+            "2.15.0"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+      ]
+    },
+    "CVE-2012-2122": {
+      "name": "MySQL authentication bypass (memcmp return value)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "auth_bypass",
+        "remote_privilege"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "S": "CVE-2012-2122: on affected builds, repeating a login with any wrong password succeeds about once in 256 attempts, so the attacker authenticates as any MySQL account, root included.",
+        "E": "The bypass gives database-superuser rights: full read/write on every schema of the customer database and file access as the mysql account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "MySQL",
+        "ranges": [
+          [
+            "5.1.0",
+            "5.1.63"
+          ],
+          [
+            "5.5.0",
+            "5.5.24"
+          ],
+          [
+            "5.6.0",
+            "5.6.6"
+          ]
+        ]
+      },
+      "refs": [
+        "https://bugs.mysql.com/bug.php?id=64884",
+        "https://www.rapid7.com/blog/post/2012/06/11/cve-2012-2122-a-tragically-comedic-security-flaw-in-mysql/"
+      ]
+    },
+    "CVE-2016-5195": {
+      "name": "Dirty COW (Linux kernel) local privilege escalation",
+      "attack_vector": "local",
+      "authentication": "local user",
+      "effects": [
+        "lpe"
+      ],
+      "privilege": "root",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Dirty COW (CVE-2016-5195), a copy-on-write race in kernels before 4.8.3, lets a local user write to read-only mappings and become root."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Linux kernel",
+        "ranges": [
+          [
+            "2.6.22",
+            "4.8.3"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2016-5195"
+      ]
+    },
+    "CVE-2022-22965": {
+      "name": "Spring4Shell (Spring Framework data binding)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Spring4Shell (CVE-2022-22965): data binding on JDK 9+ with a WAR deployment on Tomcat lets an unauthenticated client write a JSP web shell and run code as the application account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Spring Framework",
+        "ranges": [
+          [
+            "5.2.0",
+            "5.2.20"
+          ],
+          [
+            "5.3.0",
+            "5.3.18"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-22965",
+        "https://spring.io/security/cve-2022-22965"
+      ]
+    },
+    "CVE-2018-7600": {
+      "name": "Drupalgeddon2 (Drupal Form API)",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "rce"
+      ],
+      "privilege": "user",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "E": "Drupalgeddon2 (CVE-2018-7600) gives unauthenticated remote code execution through Form API render arrays, as the web-server account."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Drupal",
+        "ranges": [
+          [
+            "7.0",
+            "7.58"
+          ],
+          [
+            "8.0.0",
+            "8.3.9"
+          ],
+          [
+            "8.4.0",
+            "8.4.6"
+          ],
+          [
+            "8.5.0",
+            "8.5.1"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-7600"
+      ]
+    },
+    "CVE-2018-15473": {
+      "name": "OpenSSH username enumeration",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "user_enum"
+      ],
+      "privilege": "none",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "I": "OpenSSH up to 7.7 answers differently for valid and invalid user names (CVE-2018-15473): an attacker can list the valid accounts of the jump host."
+      },
+      "affected": {
+        "match": "product",
+        "product": "OpenSSH",
+        "ranges": [
+          [
+            "0.0",
+            "7.8"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-15473"
+      ]
+    },
+    "CVE-2021-43798": {
+      "name": "Grafana plugin path traversal",
+      "attack_vector": "network",
+      "authentication": "none",
+      "effects": [
+        "file_read"
+      ],
+      "privilege": "none",
+      "conditional": {},
+      "requirements": {},
+      "text": {
+        "I": "Grafana 8.0.0-beta1 to 8.3.0 (CVE-2021-43798) lets an unauthenticated client read local files through /public/plugins/<id>/../, including grafana.ini and grafana.db with data-source secrets."
+      },
+      "affected": {
+        "match": "product",
+        "product": "Grafana",
+        "ranges": [
+          [
+            "8.0.0",
+            "8.3.1"
+          ]
+        ]
+      },
+      "refs": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2021-43798"
+      ]
+    }
+  }
+}

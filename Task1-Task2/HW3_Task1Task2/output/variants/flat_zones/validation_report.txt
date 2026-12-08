@@ -1,0 +1,48 @@
+LOADER validation report - network.json (sha256 036fef52bd4c3698...)
+Model version : network.json v1.0 + assumptions v1.0 (A1 applied)
+Policy        : default deny, intra-zone allow, strict=False
+
+Structure, identifiers, references: OK (stages 1-3 passed)
+  zones 7 (6 business + external), hosts 27, services 40 (34 network, 6 local, 3 inferred)
+  data stores 33, host-CVE associations 24, unique CVEs 22, misconfigurations 2
+  firewall rules 28, trust relations 9, data flows 10, external entities 3
+  attacker scenarios 2, goals 3, mitigations 18 (total cost 246700)
+  permissions host->host 594, egress 18, exposed (source, service) pairs 294
+
+Model changes (assumption overlay):
+  A1-H20: add ssh/22 on H20 (evidence F5, T2, FW18, FW25)
+  A1-H21: add ssh/22 on H21 (evidence F6, T3, FW18, FW25)
+  A1-H22: add ssh/22 on H22 (evidence F7, FW18, FW25)
+
+Findings:
+  W01 [warning] FLOW_SERVICE_MISSING: F5 uses SSH to H20, but H20 declares no 'ssh' service in network.json (service added by assumption A1).
+  W02 [warning] FLOW_SERVICE_MISSING: F6 uses SSH to H21, but H21 declares no 'ssh' service in network.json (service added by assumption A1).
+  W03 [warning] FLOW_SERVICE_MISSING: F7 uses SSH to H22, but H22 declares no 'ssh' service in network.json (service added by assumption A1).
+  W04 [info] TRUST_REQUIRES_DEFAULT: T1 has no 'requires' field: assumed 'user on source' (A5).
+  W05 [warning] TRUST_CHANNEL_MISSING: T2 (ssh-key) needs SSH on H20, which network.json does not declare (service added by assumption A1).
+  W06 [info] TRUST_REQUIRES_DEFAULT: T2 has no 'requires' field: assumed 'user on source' (A5).
+  W07 [warning] TRUST_CHANNEL_MISSING: T3 (backup-agent-credentials) needs SSH on H21, which network.json does not declare (service added by assumption A1).
+  W08 [info] TRUST_REQUIRES_DEFAULT: T3 has no 'requires' field: assumed 'user on source' (A5).
+  W09 [warning] TRUST_CHANNEL_UNKNOWN: T4 (ci-deploy-key, H16 -> H17): H17 exposes no service through which this credential could be used.
+  W10 [info] TRUST_REQUIRES_DEFAULT: T4 has no 'requires' field: assumed 'user on source' (A5).
+  W11 [info] TRUST_REQUIRES_DEFAULT: T5 has no 'requires' field: assumed 'user on source' (A5).
+  W12 [warning] TRUST_NO_DIRECT_PATH: T8: no firewall rule lets H13 reach H26 on 22; the credential is usable only from corp-lan:H07,H08,H09,H10,H11,H12, mgmt:H27.
+  W13 [info] SAME_SOFTWARE_PARTIAL_CVE: H01: 'Apache httpd 2.4.49' runs on http:80, https:443 but CVE-2021-41773 is attached only to https. Kept as declared.
+  W14 [info] SAME_SOFTWARE_PARTIAL_CVE: H03: 'Microsoft Exchange Server 2016 CU18' runs on smtp:25, https:443 but CVE-2021-26855 is attached only to https. Kept as declared.
+  W15 [info] SHARED_PORT: H13: services smb, netlogon share port 445 (one transport endpoint, several RPC interfaces).
+  W16 [warning] PERMISSION_WITHOUT_FLOW: FW08 lets untrusted dmz (H03) reach server-lan (H13) on 389/445, but no declared data flow uses this permission.
+  W17 [warning] PERMISSION_WITHOUT_FLOW: FW09 lets untrusted dmz (H06) reach server-lan (H15) on 8090, but no declared data flow uses this permission.
+  W18 [warning] PERMISSION_WITHOUT_FLOW: FW10 lets untrusted dmz (H01) reach db-zone (H20) on 3306, but no declared data flow uses this permission.
+  W19 [warning] PERMISSION_WITHOUT_FLOW: FW11 lets untrusted dmz (H04) reach corp-lan (*) on 445/3389/22, but no declared data flow uses this permission.
+  W20 [info] PERMISSION_NO_SERVICE: 313 of 594 host-level permissions point to a port where the destination declares no service (network permission does not mean exposure).
+  W21 [info] NO_NETWORK_SERVICE: H09 declare(s) only local services (port 0): not reachable over the network.
+  W22 [info] NO_EGRESS: No outbound Internet access from: dmz, server-lan, db-zone, mgmt. Egress is allowed only from corp-lan, dev-lan.
+  W23 [warning] IMPLICIT_CREDENTIAL: F4 (H17 -> H21, PostgreSQL) implies that H17 stores credentials for H21, but no trust relation declares it.
+  W24 [warning] IMPLICIT_CREDENTIAL: F5 (H18 -> H20, SSH) implies that H18 stores credentials for H20, but no trust relation declares it.
+  W25 [warning] IMPLICIT_CREDENTIAL: F7 (H18 -> H22, SSH) implies that H18 stores credentials for H22, but no trust relation declares it.
+  W26 [info] MITIGATION_REMOVES_RULE: M10 ('Block direct DMZ to DB flow (H01 to H20), route via application tier') removes every permission of FW10 (dmz:H01 -> db-zone:H20).
+  W27 [warning] MITIGATION_SCOPE: M12 ('Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)') also removes T9 (H17->H20, db-credentials-in-config), T4 (H16->H17, ci-deploy-key); hosts H16, H17, H20 are not mentioned in its name.
+  W28 [info] MITIGATION_REMOVES_RULE: M13 ('Restrict VPN pool: block H04 to corp-lan except required ports') removes every permission of FW11 (dmz:H04 -> corp-lan:*).
+  W29 [info] EXTERNAL_ENTITY: ext-customer appears only in data flows (F1); modelled as an external entity in zone 'internet' (A3).
+  W30 [info] EXTERNAL_ENTITY: ext-partner appears only in data flows (F8); modelled as an external entity in zone 'internet' (A3).
+  W31 [info] EXTERNAL_ENTITY: ext-employee appears only in data flows (F9); modelled as an external entity in zone 'internet' (A3).

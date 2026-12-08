@@ -1,0 +1,13 @@
+{
+  "selected": "M07;M09;M17",
+  "cost_eur": 18500,
+  "removed_host_cve_pairs": 3,
+  "removed_permissions": 0,
+  "removed_exposed_service_pairs": 0,
+  "removed_trusts": 0,
+  "fixed_misconfigurations": 1,
+  "time_factor": 1.0,
+  "time_scope": "",
+  "detect_only": "",
+  "risk_status": "not_estimated"
+}

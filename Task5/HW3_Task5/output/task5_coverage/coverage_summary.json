@@ -1,0 +1,48 @@
+{
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 applied)",
+  "source_threat_table_sha256": "1f35d664885778ab74437059375b7664d598c6ecf9740c9a69001b100ac6e494",
+  "source_network_sha256": "036fef52bd4c3698ee6466313aabeb67df8dca6472b805845f1ed5ffec190ca7",
+  "baseline_reproduced": true,
+  "mode": "all_catalogue_sensitivity_not_budget_plan",
+  "selected": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18"
+  ],
+  "cost_eur": 246700,
+  "budget_eur": null,
+  "baseline_status_counts": {
+    "hypothetical": 22,
+    "supported": 74,
+    "conditional": 33
+  },
+  "after_status_counts": {
+    "hypothetical": 25,
+    "supported": 18,
+    "conditional": 33
+  },
+  "changes": {
+    "same_status": 51,
+    "not_reelicited": 54,
+    "status_changed": 24,
+    "new": 1
+  },
+  "supported_remaining_excluding_scenario_premise": 17,
+  "risk_status": "not_estimated",
+  "limitations": "Task 2 rule re-elicitation only; counts are not path risk, absence is not proof of elimination; M14 and M18 have no modeled STRIDE effect."
+}

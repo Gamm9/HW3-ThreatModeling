@@ -1,0 +1,5 @@
+coverage_class,supported,conditional,hypothetical,total
+unqualified_candidate,45,22,0,67
+partial_only,6,0,0,6
+detection_only,0,2,8,10
+no_candidate,23,9,14,46

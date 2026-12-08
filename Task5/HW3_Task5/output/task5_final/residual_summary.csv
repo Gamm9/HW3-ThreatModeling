@@ -1,0 +1,9 @@
+plan,supported_before,conditional_before,hypothetical_before,supported_after,conditional_after,hypothetical_after,supported_excluding_premise,remaining_supported_without_selected_unqualified,new_records
+with_conditional_30_greedy,74,33,22,44,56,22,43,39,0
+with_conditional_30_exact,74,33,22,40,56,22,39,40,0
+with_conditional_60_greedy,74,33,22,44,56,22,43,39,0
+with_conditional_60_exact,74,33,22,40,56,22,39,40,0
+supported_only_30_greedy,74,33,22,42,60,22,41,42,0
+supported_only_30_exact,74,33,22,42,60,22,41,42,0
+supported_only_60_greedy,74,33,22,42,60,22,41,42,0
+supported_only_60_exact,74,33,22,42,60,22,41,42,0

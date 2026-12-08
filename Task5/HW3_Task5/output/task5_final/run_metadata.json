@@ -1,0 +1,26 @@
+{
+  "network_sha256": "036fef52bd4c3698ee6466313aabeb67df8dca6472b805845f1ed5ffec190ca7",
+  "graph_sha256": "2003135d8cea6ff0a3ad1f03e16a0385d2b7685fd6f9a623f2b20dfabb11bb89",
+  "mitigation_map_sha256": "f7b8eeefa3de42b92f92f21067d35d9c9983d5b191df9c942902801aa0080baf",
+  "threat_table_sha256": "1f35d664885778ab74437059375b7664d598c6ecf9740c9a69001b100ac6e494",
+  "horizon_hours": 24.0,
+  "T_REF_hours": 8,
+  "impact": 5,
+  "objective": "sum of six scenario-goal maximum path risks, equal weights",
+  "budgets": {
+    "30": 74010,
+    "60": 148020
+  },
+  "highest_cvss_score": 10.0,
+  "highest_cvss_cves": [
+    "CVE-2019-11510",
+    "CVE-2020-1472",
+    "CVE-2021-22205",
+    "CVE-2021-44228"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "networkx": "3.6.1",
+  "integration_cases": 52,
+  "elapsed_seconds": 2.974202336000019
+}

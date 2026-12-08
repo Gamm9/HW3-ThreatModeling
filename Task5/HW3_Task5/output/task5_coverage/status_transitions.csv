@@ -1,0 +1,9 @@
+before,after,count
+absent,hypothetical,1
+conditional,conditional,11
+conditional,not_reelicited,22
+hypothetical,hypothetical,22
+supported,conditional,22
+supported,hypothetical,2
+supported,not_reelicited,32
+supported,supported,18

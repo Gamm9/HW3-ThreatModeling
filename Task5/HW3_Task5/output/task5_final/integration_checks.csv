@@ -1,0 +1,53 @@
+policy,case,ids,result,method
+with_conditional,with_conditional_30_greedy,M07;M09;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+with_conditional,with_conditional_30_exact,M01;M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+with_conditional,with_conditional_60_greedy,M07;M09;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+with_conditional,with_conditional_60_exact,M01;M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+with_conditional,single,M01,PASS,direct AG and structural overlay
+with_conditional,single,M02,PASS,direct AG and structural overlay
+with_conditional,single,M03,PASS,direct AG and structural overlay
+with_conditional,single,M04,PASS,direct AG and structural overlay
+with_conditional,single,M05,PASS,direct AG and structural overlay
+with_conditional,single,M06,PASS,direct AG and structural overlay
+with_conditional,single,M07,PASS,direct AG and structural overlay
+with_conditional,single,M08,PASS,direct AG and structural overlay
+with_conditional,single,M09,PASS,direct AG and structural overlay
+with_conditional,single,M10,PASS,direct AG and structural overlay
+with_conditional,single,M11,PASS,direct AG and structural overlay
+with_conditional,single,M12,PASS,direct AG and structural overlay
+with_conditional,single,M13,PASS,direct AG and structural overlay
+with_conditional,single,M14,PASS,direct AG and structural overlay
+with_conditional,single,M15,PASS,direct AG and structural overlay
+with_conditional,single,M16,PASS,direct AG and structural overlay
+with_conditional,single,M17,PASS,direct AG and structural overlay
+with_conditional,single,M18,PASS,direct AG and structural overlay
+with_conditional,combination,M07;M09,PASS,direct AG and structural overlay
+with_conditional,combination,M10;M11;M12,PASS,direct AG and structural overlay
+with_conditional,combination,M14;M18,PASS,direct AG and structural overlay
+with_conditional,combination,M01;M02;M03;M04;M05;M06;M07;M08;M09;M10;M11;M12;M13;M14;M15;M16;M17;M18,PASS,direct AG and structural overlay
+supported_only,supported_only_30_greedy,M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+supported_only,supported_only_30_exact,M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+supported_only,supported_only_60_greedy,M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+supported_only,supported_only_60_exact,M06;M07;M17,PASS,"direct AG enumeration, Dijkstra agreement, structural overlay and fast path masks"
+supported_only,single,M01,PASS,direct AG and structural overlay
+supported_only,single,M02,PASS,direct AG and structural overlay
+supported_only,single,M03,PASS,direct AG and structural overlay
+supported_only,single,M04,PASS,direct AG and structural overlay
+supported_only,single,M05,PASS,direct AG and structural overlay
+supported_only,single,M06,PASS,direct AG and structural overlay
+supported_only,single,M07,PASS,direct AG and structural overlay
+supported_only,single,M08,PASS,direct AG and structural overlay
+supported_only,single,M09,PASS,direct AG and structural overlay
+supported_only,single,M10,PASS,direct AG and structural overlay
+supported_only,single,M11,PASS,direct AG and structural overlay
+supported_only,single,M12,PASS,direct AG and structural overlay
+supported_only,single,M13,PASS,direct AG and structural overlay
+supported_only,single,M14,PASS,direct AG and structural overlay
+supported_only,single,M15,PASS,direct AG and structural overlay
+supported_only,single,M16,PASS,direct AG and structural overlay
+supported_only,single,M17,PASS,direct AG and structural overlay
+supported_only,single,M18,PASS,direct AG and structural overlay
+supported_only,combination,M07;M09,PASS,direct AG and structural overlay
+supported_only,combination,M10;M11;M12,PASS,direct AG and structural overlay
+supported_only,combination,M14;M18,PASS,direct AG and structural overlay
+supported_only,combination,M01;M02;M03;M04;M05;M06;M07;M08;M09;M10;M11;M12;M13;M14;M15;M16;M17;M18,PASS,direct AG and structural overlay

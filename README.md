@@ -1,8 +1,7 @@
 # HW3-ThreatModeling
+This project implements an Automated Threat Modeling system for a mid-size company's network infrastructure.
 
 # 1. Project Overview
-
-This project implements an Automated Threat Modeling system for a mid-size company's network infrastructure.
 
 The objective is to automatically analyze the network configuration, identify potential security threats, map vulnerabilities to established security frameworks, generate attack graphs, evaluate security risks and select appropriate mitigations.
 

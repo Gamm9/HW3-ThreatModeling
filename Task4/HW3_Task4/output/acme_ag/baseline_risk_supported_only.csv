@@ -1,0 +1,13 @@
+scenario_id,goal_id,horizon_h,status,path_count,min_MTAO_h,likelihood,impact,target_risk,exact_target_risk,truncated,runtime_seconds,best_path_edges,policy
+S1,G1,24.0,unreachable,0,,0.0,5,0.0,0.0,False,0.00015,,supported_only
+S1,G2,24.0,unreachable,0,,0.0,5,0.0,0.0,False,0.000126,,supported_only
+S1,G3,24.0,unreachable,0,,0.0,5,0.0,0.0,False,0.000124,,supported_only
+S2,G1,24.0,reachable,22,48.630498533724335,0.3895247077817471,5,1.9476235389087355,1.9476235389087355,False,0.000612,EX:H10>H17:CVE-2017-5638:8080 > TR:T9 > LP:H20:CVE-2016-5195,supported_only
+S2,G2,24.0,reachable,3,8.0,0.950212931632136,5,4.75106465816068,4.75106465816068,False,0.000247,EX:H10>H13:CVE-2020-1472:445,supported_only
+S2,G3,24.0,reachable,3,35.935483870967744,0.4871970162039849,5,2.4359850810199246,2.4359850810199246,False,0.000481,MC:H10>H26:MC2:22 > TR:T1 > TR:T3,supported_only
+S1,G1,720.0,unreachable,0,,0.0,5,0.0,0.0,False,0.000124,,supported_only
+S1,G2,720.0,unreachable,0,,0.0,5,0.0,0.0,False,0.000115,,supported_only
+S1,G3,720.0,unreachable,0,,0.0,5,0.0,0.0,False,0.000116,,supported_only
+S2,G1,720.0,reachable,22,48.630498533724335,0.999999628428203,5,4.999998142141015,4.999998142141015,False,0.000552,EX:H10>H17:CVE-2017-5638:8080 > TR:T9 > LP:H20:CVE-2016-5195,supported_only
+S2,G2,720.0,reachable,3,8.0,1.0,5,5.0,5.0,False,0.000273,EX:H10>H13:CVE-2020-1472:445,supported_only
+S2,G3,720.0,reachable,3,35.935483870967744,0.9999999980115425,5,4.999999990057712,4.999999990057712,False,0.000468,MC:H10>H26:MC2:22 > TR:T1 > TR:T3,supported_only

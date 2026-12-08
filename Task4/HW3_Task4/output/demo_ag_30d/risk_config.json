@@ -1,0 +1,7 @@
+{
+  "model": "synthetic demo",
+  "horizon_hours": 720.0,
+  "cutoff": 8,
+  "max_paths_per_pair": 10000,
+  "method": "aggregate exponential approximation; not empirical"
+}

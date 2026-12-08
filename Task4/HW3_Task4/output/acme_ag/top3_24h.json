@@ -1,0 +1,39 @@
+[
+ {
+  "path_id": "S2-G2-00001",
+  "scenario_id": "S2",
+  "goal_id": "G2",
+  "MTAO": 8.0,
+  "likelihood": 0.950212931632136,
+  "risk": 4.75106465816068,
+  "edge_ids": [
+   "EX:H10>H13:CVE-2020-1472:445"
+  ]
+ },
+ {
+  "path_id": "S1-G2-00001",
+  "scenario_id": "S1",
+  "goal_id": "G2",
+  "MTAO": 16.0,
+  "likelihood": 0.7768698398515702,
+  "risk": 3.884349199257851,
+  "edge_ids": [
+   "EX:INTERNET>H03:CVE-2021-26855:443",
+   "SUB:H03",
+   "EX:H03>H13:CVE-2020-1472:445"
+  ]
+ },
+ {
+  "path_id": "S2-G2-00002",
+  "scenario_id": "S2",
+  "goal_id": "G2",
+  "MTAO": 16.0,
+  "likelihood": 0.7768698398515702,
+  "risk": 3.884349199257851,
+  "edge_ids": [
+   "EX:H10>H03:CVE-2021-26855:443",
+   "SUB:H03",
+   "EX:H03>H13:CVE-2020-1472:445"
+  ]
+ }
+]

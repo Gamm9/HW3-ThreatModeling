@@ -1,0 +1,3519 @@
+{
+  "schema_version": "1.0",
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 applied)",
+  "source": {
+    "file": "network.json",
+    "sha256": "036fef52bd4c3698ee6466313aabeb67df8dca6472b805845f1ed5ffec190ca7",
+    "metadata": {
+      "name": "ACME Retail Ltd - hw network",
+      "version": "1.0",
+      "hosts": 27,
+      "cvss_version": "3.1",
+      "note": "Educational scenario. CVE data are real public vulnerabilities assigned to fictional hosts."
+    }
+  },
+  "options": {
+    "strict": false,
+    "intra_zone": "deny",
+    "assumptions_applied": true,
+    "assumptions_path": "/home/claude/hw3-threat-modeling/data/assumptions.json",
+    "policy": {
+      "id": "A2",
+      "default_action": "deny",
+      "intra_zone": "deny",
+      "rule_semantics": "allow rules are unidirectional: they permit connection initiation from src to dst only",
+      "stateful_replies": "replies to a permitted connection are implicitly allowed and are not modelled as reachability",
+      "deny_rules": "if a deny rule is present it overrides any allow rule for the same (src, dst, port)",
+      "rationale": "network.json is an allow-list (all 28 rules are 'allow'). It contains an explicit intra-zone rule (server-lan * -> server-lan H19 : 5044), which would be redundant if intra-zone traffic were implicitly open, so zones are treated as filtered segments. The course guidance asks not to infer reachability without an access model. The opposite choice (flat zones) is computed as a sensitivity variant with --intra-zone allow."
+    }
+  },
+  "assumptions": {
+    "version": "1.0",
+    "applies_to": {
+      "file": "network.json",
+      "metadata_version": "1.0",
+      "sha256": "036fef52bd4c3698ee6466313aabeb67df8dca6472b805845f1ed5ffec190ca7"
+    },
+    "author": "Stefano (Task 1). Status: proposed to the group, to be confirmed by Rebecca (AG) and Elena (MITIGATE).",
+    "note": "The original data/network.json is never modified. LOADER applies this overlay in memory and records every change in output/system_model.json (model_changes). Run LOADER with --strict to disable the inferred services (A1).",
+    "policy": {
+      "id": "A2",
+      "default_action": "deny",
+      "intra_zone": "deny",
+      "rule_semantics": "allow rules are unidirectional: they permit connection initiation from src to dst only",
+      "stateful_replies": "replies to a permitted connection are implicitly allowed and are not modelled as reachability",
+      "deny_rules": "if a deny rule is present it overrides any allow rule for the same (src, dst, port)",
+      "rationale": "network.json is an allow-list (all 28 rules are 'allow'). It contains an explicit intra-zone rule (server-lan * -> server-lan H19 : 5044), which would be redundant if intra-zone traffic were implicitly open, so zones are treated as filtered segments. The course guidance asks not to infer reachability without an access model. The opposite choice (flat zones) is computed as a sensitivity variant with --intra-zone allow."
+    },
+    "external_entities": {
+      "id": "A3",
+      "zone": "internet",
+      "pseudo_host": "INTERNET",
+      "rationale": "ext-customer, ext-partner and ext-employee appear only in data_flows. They are modelled as external entities located in the untrusted internet zone. The internet zone has no hosts, so firewall rules with internet '*' are represented by one pseudo-node INTERNET."
+    },
+    "local_services": {
+      "id": "A4",
+      "rule": "a service with port 0 is local to its host (polkit, sudo, kernel): it is never network-reachable and its CVEs are local privilege escalations"
+    },
+    "trust_requires_default": {
+      "id": "A5",
+      "value": "user on source",
+      "rationale": "T1-T5 have no 'requires' field. Reading an SSH key, a runner token or a deploy key stored in the service account's home needs at least the privilege of that account, i.e. user."
+    },
+    "flow_direction": {
+      "id": "A6",
+      "rule": "src -> dst of a data flow is the connection-initiation direction, consistent with the firewall rules. For F5-F7 (H18 -> DB hosts, SSH, db-backup) the backup server pulls the dumps and stores them in its own data store db-backups."
+    },
+    "firewall_rule_ids": {
+      "id": "A7",
+      "rule": "firewall rules have no id in network.json: they are numbered FW01-FW28 in file order"
+    },
+    "interpretation_tables": {
+      "id": "A8",
+      "protocol_service": {
+        "HTTPS": "https",
+        "HTTP": "http",
+        "MySQL": "mysql",
+        "PostgreSQL": "postgres",
+        "SSH": "ssh",
+        "FTP": "ftp"
+      },
+      "protocol_default_port": {
+        "HTTPS": 443,
+        "HTTP": 80,
+        "MySQL": 3306,
+        "PostgreSQL": 5432,
+        "SSH": 22,
+        "FTP": 21
+      },
+      "trust_channel_services": {
+        "ssh-key": [
+          "ssh"
+        ],
+        "backup-agent-credentials": [
+          "ssh"
+        ],
+        "runner-token": [
+          "https"
+        ],
+        "ci-deploy-key": [],
+        "cached-domain-admin-credentials": [
+          "smb",
+          "ldap"
+        ],
+        "domain-admin": [
+          "smb",
+          "ssh",
+          "rdp"
+        ],
+        "db-credentials-in-config": [
+          "mysql",
+          "postgres"
+        ]
+      },
+      "rationale": "Used to check whether a declared flow or trust relation has a network channel. ci-deploy-key has no channel because H17 exposes no deployment service (only Struts on 8080)."
+    },
+    "application_forwarding": {
+      "id": "A9",
+      "rule": "application-layer forwarding (reverse proxy H06 -> H15:8090, web shop H01 -> H17:8080) is not network reachability. STRIDE treats Internet-originated requests relayed by a front end as a hypothesis written in the threat condition, not as a firewall permission."
+    },
+    "dfd_granularity": {
+      "id": "A10",
+      "rule": "one DFD process per host (its services are attributes), one data store per (host, data asset), one external entity per ext-* endpoint, one trust boundary per zone"
+    },
+    "inferred_services": [
+      {
+        "id": "A1-H20",
+        "host": "H20",
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22,
+        "evidence": [
+          "F5",
+          "T2",
+          "FW18",
+          "FW25"
+        ],
+        "rationale": "F5 (H18 -> H20, SSH, db-backup) and T2 (ssh-key H26 -> H20) both require an SSH daemon on H20, and FW18 (H18 -> db-zone:22) and FW25 (mgmt -> db-zone:22) explicitly open port 22. Only the services list omits it."
+      },
+      {
+        "id": "A1-H21",
+        "host": "H21",
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22,
+        "evidence": [
+          "F6",
+          "T3",
+          "FW18",
+          "FW25"
+        ],
+        "rationale": "F6 (H18 -> H21, SSH, db-backup) and T3 (backup-agent-credentials H18 -> H21) require SSH on H21; FW18 and FW25 open port 22 to db-zone."
+      },
+      {
+        "id": "A1-H22",
+        "host": "H22",
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22,
+        "evidence": [
+          "F7",
+          "FW18",
+          "FW25"
+        ],
+        "rationale": "F7 (H18 -> H22, SSH, db-backup) requires SSH on H22; FW18 and FW25 open port 22 to db-zone. No vulnerability is attached to the inferred service."
+      }
+    ]
+  },
+  "model_changes": [
+    {
+      "assumption": "A1-H20",
+      "type": "add_service",
+      "host": "H20",
+      "service": {
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22
+      },
+      "evidence": [
+        "F5",
+        "T2",
+        "FW18",
+        "FW25"
+      ],
+      "rationale": "F5 (H18 -> H20, SSH, db-backup) and T2 (ssh-key H26 -> H20) both require an SSH daemon on H20, and FW18 (H18 -> db-zone:22) and FW25 (mgmt -> db-zone:22) explicitly open port 22. Only the services list omits it."
+    },
+    {
+      "assumption": "A1-H21",
+      "type": "add_service",
+      "host": "H21",
+      "service": {
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22
+      },
+      "evidence": [
+        "F6",
+        "T3",
+        "FW18",
+        "FW25"
+      ],
+      "rationale": "F6 (H18 -> H21, SSH, db-backup) and T3 (backup-agent-credentials H18 -> H21) require SSH on H21; FW18 and FW25 open port 22 to db-zone."
+    },
+    {
+      "assumption": "A1-H22",
+      "type": "add_service",
+      "host": "H22",
+      "service": {
+        "name": "ssh",
+        "product": "OpenSSH (inferred)",
+        "version": "unknown",
+        "port": 22
+      },
+      "evidence": [
+        "F7",
+        "FW18",
+        "FW25"
+      ],
+      "rationale": "F7 (H18 -> H22, SSH, db-backup) requires SSH on H22; FW18 and FW25 open port 22 to db-zone. No vulnerability is attached to the inferred service."
+    }
+  ],
+  "counts": {
+    "zones": 7,
+    "business_zones": 6,
+    "hosts": 27,
+    "services": 40,
+    "services_network": 34,
+    "services_local": 6,
+    "services_inferred": 3,
+    "data_stores": 33,
+    "host_cve_associations": 24,
+    "unique_cves": 22,
+    "misconfigurations": 2,
+    "firewall_rules": 28,
+    "trust_relations": 9,
+    "data_flows": 10,
+    "external_entities": 3,
+    "attacker_scenarios": 2,
+    "goals": 3,
+    "mitigations": 18,
+    "total_mitigation_cost": 246700,
+    "host_permissions": 461,
+    "egress_permissions": 18,
+    "exposed_service_pairs": 155
+  },
+  "zones": [
+    {
+      "id": "internet",
+      "trusted": false,
+      "hosts": [],
+      "external": true,
+      "trust_rank": 0,
+      "trust_rank_reason": "external network (attacker scenario S1 entry)"
+    },
+    {
+      "id": "dmz",
+      "trusted": false,
+      "hosts": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06"
+      ],
+      "external": false,
+      "trust_rank": 1,
+      "trust_rank_reason": "trusted=false in network.json, directly reachable from the Internet"
+    },
+    {
+      "id": "corp-lan",
+      "trusted": true,
+      "hosts": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "external": false,
+      "trust_rank": 2,
+      "trust_rank_reason": "trusted, but user zone with outbound Internet access (phishing, drive-by)"
+    },
+    {
+      "id": "server-lan",
+      "trusted": true,
+      "hosts": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19"
+      ],
+      "external": false,
+      "trust_rank": 3,
+      "trust_rank_reason": "trusted infrastructure zone, no Internet access"
+    },
+    {
+      "id": "dev-lan",
+      "trusted": true,
+      "hosts": [
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "external": false,
+      "trust_rank": 2,
+      "trust_rank_reason": "trusted, but user zone with outbound Internet access (phishing, drive-by)"
+    },
+    {
+      "id": "db-zone",
+      "trusted": true,
+      "hosts": [
+        "H20",
+        "H21",
+        "H22"
+      ],
+      "external": false,
+      "trust_rank": 3,
+      "trust_rank_reason": "trusted infrastructure zone, no Internet access"
+    },
+    {
+      "id": "mgmt",
+      "trusted": true,
+      "hosts": [
+        "H26",
+        "H27"
+      ],
+      "external": false,
+      "trust_rank": 3,
+      "trust_rank_reason": "trusted infrastructure zone, no Internet access"
+    }
+  ],
+  "external_entities": [
+    {
+      "id": "ext-customer",
+      "zone": "internet",
+      "flows": [
+        "F1"
+      ]
+    },
+    {
+      "id": "ext-partner",
+      "zone": "internet",
+      "flows": [
+        "F8"
+      ]
+    },
+    {
+      "id": "ext-employee",
+      "zone": "internet",
+      "flows": [
+        "F9"
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "id": "H01",
+      "name": "web-shop",
+      "zone": "dmz",
+      "os": "Ubuntu 20.04",
+      "role": "Public e-commerce front end",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H01:http",
+          "name": "http",
+          "product": "Apache httpd",
+          "version": "2.4.49",
+          "port": 80,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H01:https",
+          "name": "https",
+          "product": "Apache httpd",
+          "version": "2.4.49",
+          "port": 443,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-41773"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-41773",
+          "service": "https",
+          "service_id": "H01:https",
+          "port": 443,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "www-data",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H01:catalogue",
+          "name": "catalogue"
+        },
+        {
+          "store_id": "DS:H01:orders-cache",
+          "name": "orders-cache"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "name": "dns",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Public DNS",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H02:dns",
+          "name": "dns",
+          "product": "BIND",
+          "version": "9.16.1",
+          "port": 53,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "bind",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H02:zone-files",
+          "name": "zone-files"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "name": "mail-gw",
+      "zone": "dmz",
+      "os": "Windows Server 2016",
+      "role": "Mail gateway",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H03:smtp",
+          "name": "smtp",
+          "product": "Microsoft Exchange Server",
+          "version": "2016 CU18",
+          "port": 25,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H03:https",
+          "name": "https",
+          "product": "Microsoft Exchange Server",
+          "version": "2016 CU18",
+          "port": 443,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-26855"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-26855",
+          "service": "https",
+          "service_id": "H03:https",
+          "port": 443,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "SYSTEM",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H03:mailboxes",
+          "name": "mailboxes"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "name": "vpn-gw",
+      "zone": "dmz",
+      "os": "Pulse Secure appliance",
+      "role": "Remote-access VPN",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H04:https",
+          "name": "https",
+          "product": "Pulse Connect Secure",
+          "version": "9.0R3",
+          "port": 443,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2019-11510"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-11510",
+          "service": "https",
+          "service_id": "H04:https",
+          "port": 443,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "admin",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H04:vpn-credentials",
+          "name": "vpn-credentials"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "name": "ftp-partners",
+      "zone": "dmz",
+      "os": "Ubuntu 18.04",
+      "role": "Partner file exchange",
+      "criticality": 1,
+      "services": [
+        {
+          "service_id": "H05:ftp",
+          "name": "ftp",
+          "product": "vsftpd",
+          "version": "2.3.4",
+          "port": 21,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2011-2523"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2011-2523",
+          "service": "ftp",
+          "service_id": "H05:ftp",
+          "port": 21,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "ftp",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H05:partner-files",
+          "name": "partner-files"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "name": "reverse-proxy",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Reverse proxy for intranet apps",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H06:http",
+          "name": "http",
+          "product": "nginx",
+          "version": "1.22.1",
+          "port": 80,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "www",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": []
+    },
+    {
+      "id": "H07",
+      "name": "ws-reception",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "services": [
+        {
+          "service_id": "H07:smb",
+          "name": "smb",
+          "product": "SMBv1",
+          "version": "1.0",
+          "port": 445,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2017-0144"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-0144",
+          "service": "smb",
+          "service_id": "H07:smb",
+          "port": 445,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H07:user-files",
+          "name": "user-files"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "name": "ws-finance",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H08:rdp",
+          "name": "rdp",
+          "product": "Microsoft RDP",
+          "version": "6.1",
+          "port": 3389,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2019-0708"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2019-0708",
+          "service": "rdp",
+          "service_id": "H08:rdp",
+          "port": 3389,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H08:user-files",
+          "name": "user-files"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "name": "ws-engineer",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "services": [
+        {
+          "service_id": "H09:polkit",
+          "name": "polkit",
+          "product": "polkit",
+          "version": "0.105",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-4034"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit",
+          "service_id": "H09:polkit",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H09:user-files",
+          "name": "user-files"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "name": "ws-hr",
+      "zone": "corp-lan",
+      "os": "Windows 10 1909",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H10:spooler",
+          "name": "spooler",
+          "product": "Print Spooler",
+          "version": "10.0.18363",
+          "port": 445,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-34527"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-34527",
+          "service": "spooler",
+          "service_id": "H10:spooler",
+          "port": 445,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H10:user-files",
+          "name": "user-files"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "name": "ws-admin",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H11:sudo",
+          "name": "sudo",
+          "product": "sudo",
+          "version": "1.8.31",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-3156"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H11:ssh",
+          "name": "ssh",
+          "product": "OpenSSH",
+          "version": "8.2p1",
+          "port": 22,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo",
+          "service_id": "H11:sudo",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "sysadmin",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H11:user-files",
+          "name": "user-files"
+        },
+        {
+          "store_id": "DS:H11:domain-admin-credentials-cached",
+          "name": "domain-admin-credentials-cached"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "name": "printer-floor2",
+      "zone": "corp-lan",
+      "os": "Embedded",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "services": [
+        {
+          "service_id": "H12:http",
+          "name": "http",
+          "product": "Embedded web UI",
+          "version": "1.0",
+          "port": 80,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": [
+            "MC1"
+          ]
+        }
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [
+        {
+          "id": "MC1",
+          "description": "Default administrator credentials on web UI",
+          "service": "http",
+          "service_id": "H12:http",
+          "port": 80,
+          "grants": "user"
+        }
+      ],
+      "accounts": [
+        {
+          "user": "user",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H12:user-files",
+          "name": "user-files"
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "name": "dc01",
+      "zone": "server-lan",
+      "os": "Windows Server 2016",
+      "role": "Domain controller",
+      "criticality": 5,
+      "services": [
+        {
+          "service_id": "H13:ldap",
+          "name": "ldap",
+          "product": "Active Directory",
+          "version": "2016",
+          "port": 389,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H13:smb",
+          "name": "smb",
+          "product": "Active Directory",
+          "version": "2016",
+          "port": 445,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H13:netlogon",
+          "name": "netlogon",
+          "product": "Netlogon",
+          "version": "2016",
+          "port": 445,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2020-1472"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2020-1472",
+          "service": "netlogon",
+          "service_id": "H13:netlogon",
+          "port": 445,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "Administrator",
+          "privilege": "root"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H13:ad-database",
+          "name": "ad-database"
+        },
+        {
+          "store_id": "DS:H13:password-hashes",
+          "name": "password-hashes"
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "name": "fileserver",
+      "zone": "server-lan",
+      "os": "Ubuntu 16.04",
+      "role": "File server",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H14:smb",
+          "name": "smb",
+          "product": "Samba",
+          "version": "4.5.9",
+          "port": 445,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2017-7494"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-7494",
+          "service": "smb",
+          "service_id": "H14:smb",
+          "port": 445,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "smbuser",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H14:shared-documents",
+          "name": "shared-documents"
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "name": "wiki",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Intranet wiki",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H15:http",
+          "name": "http",
+          "product": "Atlassian Confluence",
+          "version": "7.18.0",
+          "port": 8090,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2022-26134"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-26134",
+          "service": "http",
+          "service_id": "H15:http",
+          "port": 8090,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "confluence",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H15:internal-docs",
+          "name": "internal-docs"
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "name": "gitlab",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Source code and CI",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H16:https",
+          "name": "https",
+          "product": "GitLab CE",
+          "version": "13.9.3",
+          "port": 443,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-22205"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H16:ssh",
+          "name": "ssh",
+          "product": "OpenSSH",
+          "version": "8.2p1",
+          "port": 22,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-22205",
+          "service": "https",
+          "service_id": "H16:https",
+          "port": 443,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "git",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H16:source-code",
+          "name": "source-code"
+        },
+        {
+          "store_id": "DS:H16:deploy-keys",
+          "name": "deploy-keys"
+        }
+      ]
+    },
+    {
+      "id": "H17",
+      "name": "app-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Business application backend",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H17:http",
+          "name": "http",
+          "product": "Apache Struts",
+          "version": "2.3.31",
+          "port": 8080,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2017-5638"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2017-5638",
+          "service": "http",
+          "service_id": "H17:http",
+          "port": 8080,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "tomcat",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H17:session-data",
+          "name": "session-data"
+        },
+        {
+          "store_id": "DS:H17:db-credentials",
+          "name": "db-credentials"
+        }
+      ]
+    },
+    {
+      "id": "H18",
+      "name": "backup",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04 (kernel 5.10.0)",
+      "role": "Backup server",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H18:ssh",
+          "name": "ssh",
+          "product": "OpenSSH",
+          "version": "8.2p1",
+          "port": 22,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H18:kernel",
+          "name": "kernel",
+          "product": "Linux kernel",
+          "version": "5.10.0",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2022-0847"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-0847",
+          "service": "kernel",
+          "service_id": "H18:kernel",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "backup",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H18:db-backups",
+          "name": "db-backups"
+        }
+      ]
+    },
+    {
+      "id": "H19",
+      "name": "log-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Central logging",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H19:logstash",
+          "name": "logstash",
+          "product": "Apache Log4j2 (Logstash)",
+          "version": "2.14.1",
+          "port": 5044,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-44228"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-44228",
+          "service": "logstash",
+          "service_id": "H19:logstash",
+          "port": 5044,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "logstash",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H19:audit-logs",
+          "name": "audit-logs"
+        }
+      ]
+    },
+    {
+      "id": "H20",
+      "name": "db-customers",
+      "zone": "db-zone",
+      "os": "Ubuntu 14.04 (kernel 3.13)",
+      "role": "Customer database",
+      "criticality": 5,
+      "services": [
+        {
+          "service_id": "H20:mysql",
+          "name": "mysql",
+          "product": "MySQL",
+          "version": "5.5.22",
+          "port": 3306,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2012-2122"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H20:kernel",
+          "name": "kernel",
+          "product": "Linux kernel",
+          "version": "3.13",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2016-5195"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H20:ssh",
+          "name": "ssh",
+          "product": "OpenSSH (inferred)",
+          "version": "unknown",
+          "port": 22,
+          "scope": "network",
+          "inferred": true,
+          "assumption": "A1-H20",
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2012-2122",
+          "service": "mysql",
+          "service_id": "H20:mysql",
+          "port": 3306,
+          "scope": "network"
+        },
+        {
+          "cve": "CVE-2016-5195",
+          "service": "kernel",
+          "service_id": "H20:kernel",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "mysql",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H20:customer-pii",
+          "name": "customer-pii"
+        },
+        {
+          "store_id": "DS:H20:payment-tokens",
+          "name": "payment-tokens"
+        }
+      ]
+    },
+    {
+      "id": "H21",
+      "name": "db-finance",
+      "zone": "db-zone",
+      "os": "Ubuntu 20.04",
+      "role": "Finance database",
+      "criticality": 5,
+      "services": [
+        {
+          "service_id": "H21:postgres",
+          "name": "postgres",
+          "product": "PostgreSQL",
+          "version": "12.9",
+          "port": 5432,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H21:polkit",
+          "name": "polkit",
+          "product": "polkit",
+          "version": "0.105",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-4034"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H21:ssh",
+          "name": "ssh",
+          "product": "OpenSSH (inferred)",
+          "version": "unknown",
+          "port": 22,
+          "scope": "network",
+          "inferred": true,
+          "assumption": "A1-H21",
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-4034",
+          "service": "polkit",
+          "service_id": "H21:polkit",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "postgres",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H21:ledger",
+          "name": "ledger"
+        },
+        {
+          "store_id": "DS:H21:payroll",
+          "name": "payroll"
+        }
+      ]
+    },
+    {
+      "id": "H22",
+      "name": "db-hr",
+      "zone": "db-zone",
+      "os": "Debian 12",
+      "role": "HR database (fully patched)",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H22:postgres",
+          "name": "postgres",
+          "product": "PostgreSQL",
+          "version": "15.4",
+          "port": 5432,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H22:ssh",
+          "name": "ssh",
+          "product": "OpenSSH (inferred)",
+          "version": "unknown",
+          "port": 22,
+          "scope": "network",
+          "inferred": true,
+          "assumption": "A1-H22",
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "postgres",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H22:hr-records",
+          "name": "hr-records"
+        }
+      ]
+    },
+    {
+      "id": "H23",
+      "name": "dev-ws1",
+      "zone": "dev-lan",
+      "os": "Ubuntu 22.04",
+      "role": "Developer workstation",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H23:http",
+          "name": "http",
+          "product": "Spring Framework on Tomcat",
+          "version": "5.3.17",
+          "port": 8080,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2022-22965"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2022-22965",
+          "service": "http",
+          "service_id": "H23:http",
+          "port": 8080,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "dev1",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H23:source-checkouts",
+          "name": "source-checkouts"
+        }
+      ]
+    },
+    {
+      "id": "H24",
+      "name": "test-cms",
+      "zone": "dev-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Test CMS",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H24:http",
+          "name": "http",
+          "product": "Drupal",
+          "version": "8.4.5",
+          "port": 80,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2018-7600"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-7600",
+          "service": "http",
+          "service_id": "H24:http",
+          "port": 80,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "www-data",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H24:test-data",
+          "name": "test-data"
+        }
+      ]
+    },
+    {
+      "id": "H25",
+      "name": "ci-runner",
+      "zone": "dev-lan",
+      "os": "Ubuntu 20.04",
+      "role": "CI runner",
+      "criticality": 3,
+      "services": [
+        {
+          "service_id": "H25:sudo",
+          "name": "sudo",
+          "product": "sudo",
+          "version": "1.8.31",
+          "port": 0,
+          "scope": "local",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-3156"
+          ],
+          "misconfigurations": []
+        },
+        {
+          "service_id": "H25:ssh",
+          "name": "ssh",
+          "product": "OpenSSH",
+          "version": "8.2p1",
+          "port": 22,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-3156",
+          "service": "sudo",
+          "service_id": "H25:sudo",
+          "port": 0,
+          "scope": "local"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "runner",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H25:deploy-keys",
+          "name": "deploy-keys"
+        }
+      ]
+    },
+    {
+      "id": "H26",
+      "name": "jump-host",
+      "zone": "mgmt",
+      "os": "Ubuntu 18.04",
+      "role": "Administrative jump host",
+      "criticality": 4,
+      "services": [
+        {
+          "service_id": "H26:ssh",
+          "name": "ssh",
+          "product": "OpenSSH",
+          "version": "7.7",
+          "port": 22,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2018-15473"
+          ],
+          "misconfigurations": [
+            "MC2"
+          ]
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2018-15473",
+          "service": "ssh",
+          "service_id": "H26:ssh",
+          "port": 22,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [
+        {
+          "id": "MC2",
+          "description": "SSH password authentication enabled, no lockout",
+          "service": "ssh",
+          "service_id": "H26:ssh",
+          "port": 22,
+          "grants": "user"
+        }
+      ],
+      "accounts": [
+        {
+          "user": "ops",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H26:ssh-keys",
+          "name": "ssh-keys"
+        }
+      ]
+    },
+    {
+      "id": "H27",
+      "name": "monitoring",
+      "zone": "mgmt",
+      "os": "Ubuntu 20.04",
+      "role": "Monitoring",
+      "criticality": 2,
+      "services": [
+        {
+          "service_id": "H27:http",
+          "name": "http",
+          "product": "Grafana",
+          "version": "8.3.0",
+          "port": 3000,
+          "scope": "network",
+          "inferred": false,
+          "assumption": null,
+          "cves": [
+            "CVE-2021-43798"
+          ],
+          "misconfigurations": []
+        }
+      ],
+      "vulnerabilities": [
+        {
+          "cve": "CVE-2021-43798",
+          "service": "http",
+          "service_id": "H27:http",
+          "port": 3000,
+          "scope": "network"
+        }
+      ],
+      "misconfigurations": [],
+      "accounts": [
+        {
+          "user": "grafana",
+          "privilege": "user"
+        }
+      ],
+      "data_assets": [
+        {
+          "store_id": "DS:H27:dashboards",
+          "name": "dashboards"
+        }
+      ]
+    }
+  ],
+  "firewall_rules": [
+    {
+      "rule_id": "FW01",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H01",
+      "ports": [
+        80,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H01"
+      ],
+      "permissions": 2
+    },
+    {
+      "rule_id": "FW02",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H03",
+      "ports": [
+        25,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H03"
+      ],
+      "permissions": 2
+    },
+    {
+      "rule_id": "FW03",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H04",
+      "ports": [
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H04"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW04",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H02",
+      "ports": [
+        53
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H02"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW05",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H05",
+      "ports": [
+        21
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H05"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW06",
+      "src_zone": "internet",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "H06",
+      "ports": [
+        80
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "INTERNET"
+      ],
+      "expanded_destinations": [
+        "H06"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW07",
+      "src_zone": "dmz",
+      "src_host": "H01",
+      "dst_zone": "server-lan",
+      "dst_host": "H17",
+      "ports": [
+        8080
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H01"
+      ],
+      "expanded_destinations": [
+        "H17"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW08",
+      "src_zone": "dmz",
+      "src_host": "H03",
+      "dst_zone": "server-lan",
+      "dst_host": "H13",
+      "ports": [
+        389,
+        445
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H03"
+      ],
+      "expanded_destinations": [
+        "H13"
+      ],
+      "permissions": 2
+    },
+    {
+      "rule_id": "FW09",
+      "src_zone": "dmz",
+      "src_host": "H06",
+      "dst_zone": "server-lan",
+      "dst_host": "H15",
+      "ports": [
+        8090
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H06"
+      ],
+      "expanded_destinations": [
+        "H15"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW10",
+      "src_zone": "dmz",
+      "src_host": "H01",
+      "dst_zone": "db-zone",
+      "dst_host": "H20",
+      "ports": [
+        3306
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H01"
+      ],
+      "expanded_destinations": [
+        "H20"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW11",
+      "src_zone": "dmz",
+      "src_host": "H04",
+      "dst_zone": "corp-lan",
+      "dst_host": "*",
+      "ports": [
+        445,
+        3389,
+        22
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H04"
+      ],
+      "expanded_destinations": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "permissions": 18
+    },
+    {
+      "rule_id": "FW12",
+      "src_zone": "corp-lan",
+      "src_host": "*",
+      "dst_zone": "server-lan",
+      "dst_host": "*",
+      "ports": [
+        445,
+        389,
+        443,
+        8080,
+        8090
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "expanded_destinations": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19"
+      ],
+      "permissions": 210
+    },
+    {
+      "rule_id": "FW13",
+      "src_zone": "corp-lan",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "*",
+      "ports": [
+        80,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "expanded_destinations": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06"
+      ],
+      "permissions": 72
+    },
+    {
+      "rule_id": "FW14",
+      "src_zone": "corp-lan",
+      "src_host": "*",
+      "dst_zone": "internet",
+      "dst_host": "*",
+      "ports": [
+        80,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "expanded_destinations": [
+        "INTERNET"
+      ],
+      "permissions": 12
+    },
+    {
+      "rule_id": "FW15",
+      "src_zone": "corp-lan",
+      "src_host": "*",
+      "dst_zone": "mgmt",
+      "dst_host": "*",
+      "ports": [
+        22
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "expanded_destinations": [
+        "H26",
+        "H27"
+      ],
+      "permissions": 12
+    },
+    {
+      "rule_id": "FW16",
+      "src_zone": "server-lan",
+      "src_host": "H17",
+      "dst_zone": "db-zone",
+      "dst_host": "H20",
+      "ports": [
+        3306
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H17"
+      ],
+      "expanded_destinations": [
+        "H20"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW17",
+      "src_zone": "server-lan",
+      "src_host": "H17",
+      "dst_zone": "db-zone",
+      "dst_host": "H21",
+      "ports": [
+        5432
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H17"
+      ],
+      "expanded_destinations": [
+        "H21"
+      ],
+      "permissions": 1
+    },
+    {
+      "rule_id": "FW18",
+      "src_zone": "server-lan",
+      "src_host": "H18",
+      "dst_zone": "db-zone",
+      "dst_host": "*",
+      "ports": [
+        22
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H18"
+      ],
+      "expanded_destinations": [
+        "H20",
+        "H21",
+        "H22"
+      ],
+      "permissions": 3
+    },
+    {
+      "rule_id": "FW19",
+      "src_zone": "server-lan",
+      "src_host": "*",
+      "dst_zone": "server-lan",
+      "dst_host": "H19",
+      "ports": [
+        5044
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19"
+      ],
+      "expanded_destinations": [
+        "H19"
+      ],
+      "permissions": 6
+    },
+    {
+      "rule_id": "FW20",
+      "src_zone": "server-lan",
+      "src_host": "*",
+      "dst_zone": "mgmt",
+      "dst_host": "H27",
+      "ports": [
+        3000
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19"
+      ],
+      "expanded_destinations": [
+        "H27"
+      ],
+      "permissions": 7
+    },
+    {
+      "rule_id": "FW21",
+      "src_zone": "dev-lan",
+      "src_host": "*",
+      "dst_zone": "server-lan",
+      "dst_host": "H16",
+      "ports": [
+        443,
+        22
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "expanded_destinations": [
+        "H16"
+      ],
+      "permissions": 6
+    },
+    {
+      "rule_id": "FW22",
+      "src_zone": "dev-lan",
+      "src_host": "*",
+      "dst_zone": "dmz",
+      "dst_host": "*",
+      "ports": [
+        80
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "expanded_destinations": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06"
+      ],
+      "permissions": 18
+    },
+    {
+      "rule_id": "FW23",
+      "src_zone": "dev-lan",
+      "src_host": "*",
+      "dst_zone": "internet",
+      "dst_host": "*",
+      "ports": [
+        80,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "expanded_destinations": [
+        "INTERNET"
+      ],
+      "permissions": 6
+    },
+    {
+      "rule_id": "FW24",
+      "src_zone": "mgmt",
+      "src_host": "*",
+      "dst_zone": "server-lan",
+      "dst_host": "*",
+      "ports": [
+        22,
+        443
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H26",
+        "H27"
+      ],
+      "expanded_destinations": [
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19"
+      ],
+      "permissions": 28
+    },
+    {
+      "rule_id": "FW25",
+      "src_zone": "mgmt",
+      "src_host": "*",
+      "dst_zone": "db-zone",
+      "dst_host": "*",
+      "ports": [
+        22,
+        5432,
+        3306
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H26",
+        "H27"
+      ],
+      "expanded_destinations": [
+        "H20",
+        "H21",
+        "H22"
+      ],
+      "permissions": 18
+    },
+    {
+      "rule_id": "FW26",
+      "src_zone": "mgmt",
+      "src_host": "*",
+      "dst_zone": "corp-lan",
+      "dst_host": "*",
+      "ports": [
+        22,
+        3389,
+        445
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H26",
+        "H27"
+      ],
+      "expanded_destinations": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "permissions": 36
+    },
+    {
+      "rule_id": "FW27",
+      "src_zone": "mgmt",
+      "src_host": "*",
+      "dst_zone": "dev-lan",
+      "dst_host": "*",
+      "ports": [
+        22
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H26",
+        "H27"
+      ],
+      "expanded_destinations": [
+        "H23",
+        "H24",
+        "H25"
+      ],
+      "permissions": 6
+    },
+    {
+      "rule_id": "FW28",
+      "src_zone": "server-lan",
+      "src_host": "H13",
+      "dst_zone": "corp-lan",
+      "dst_host": "*",
+      "ports": [
+        3389
+      ],
+      "action": "allow",
+      "expanded_sources": [
+        "H13"
+      ],
+      "expanded_destinations": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ],
+      "permissions": 6
+    }
+  ],
+  "trust_relations": [
+    {
+      "id": "T1",
+      "from_host": "H26",
+      "to_host": "H18",
+      "type": "ssh-key",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": false,
+      "from_zone": "mgmt",
+      "to_zone": "server-lan",
+      "boundary": "mgmt->server-lan",
+      "channel_services": [
+        "H18:ssh"
+      ],
+      "channel_ports": [
+        22
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW24"
+      ],
+      "channel_reachable_from": [
+        "H26",
+        "H27"
+      ]
+    },
+    {
+      "id": "T2",
+      "from_host": "H26",
+      "to_host": "H20",
+      "type": "ssh-key",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": false,
+      "from_zone": "mgmt",
+      "to_zone": "db-zone",
+      "boundary": "mgmt->db-zone",
+      "channel_services": [
+        "H20:ssh"
+      ],
+      "channel_ports": [
+        22
+      ],
+      "channel_inferred": true,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW25"
+      ],
+      "channel_reachable_from": [
+        "H18",
+        "H26",
+        "H27"
+      ]
+    },
+    {
+      "id": "T3",
+      "from_host": "H18",
+      "to_host": "H21",
+      "type": "backup-agent-credentials",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": false,
+      "from_zone": "server-lan",
+      "to_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "channel_services": [
+        "H21:ssh"
+      ],
+      "channel_ports": [
+        22
+      ],
+      "channel_inferred": true,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW18"
+      ],
+      "channel_reachable_from": [
+        "H18",
+        "H26",
+        "H27"
+      ]
+    },
+    {
+      "id": "T4",
+      "from_host": "H16",
+      "to_host": "H17",
+      "type": "ci-deploy-key",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": false,
+      "from_zone": "server-lan",
+      "to_zone": "server-lan",
+      "boundary": "none",
+      "channel_services": [],
+      "channel_ports": [],
+      "channel_inferred": false,
+      "channel_known": false,
+      "direct_path": false,
+      "direct_rules": [],
+      "channel_reachable_from": []
+    },
+    {
+      "id": "T5",
+      "from_host": "H25",
+      "to_host": "H16",
+      "type": "runner-token",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": false,
+      "from_zone": "dev-lan",
+      "to_zone": "server-lan",
+      "boundary": "dev-lan->server-lan",
+      "channel_services": [
+        "H16:https"
+      ],
+      "channel_ports": [
+        443
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW21"
+      ],
+      "channel_reachable_from": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H23",
+        "H24",
+        "H25",
+        "H26",
+        "H27"
+      ]
+    },
+    {
+      "id": "T6",
+      "from_host": "H11",
+      "to_host": "H13",
+      "type": "cached-domain-admin-credentials",
+      "grants": "root",
+      "requires": "root on source",
+      "requires_privilege": "root",
+      "requires_explicit": true,
+      "from_zone": "corp-lan",
+      "to_zone": "server-lan",
+      "boundary": "corp-lan->server-lan",
+      "channel_services": [
+        "H13:smb",
+        "H13:ldap"
+      ],
+      "channel_ports": [
+        389,
+        445
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW12"
+      ],
+      "channel_reachable_from": [
+        "H03",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ]
+    },
+    {
+      "id": "T7",
+      "from_host": "H13",
+      "to_host": "H14",
+      "type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "requires_privilege": "root",
+      "requires_explicit": true,
+      "from_zone": "server-lan",
+      "to_zone": "server-lan",
+      "boundary": "none",
+      "channel_services": [
+        "H14:smb"
+      ],
+      "channel_ports": [
+        445
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": false,
+      "direct_rules": [],
+      "channel_reachable_from": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ]
+    },
+    {
+      "id": "T8",
+      "from_host": "H13",
+      "to_host": "H26",
+      "type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "requires_privilege": "root",
+      "requires_explicit": true,
+      "from_zone": "server-lan",
+      "to_zone": "mgmt",
+      "boundary": "server-lan->mgmt",
+      "channel_services": [
+        "H26:ssh"
+      ],
+      "channel_ports": [
+        22
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": false,
+      "direct_rules": [],
+      "channel_reachable_from": [
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12"
+      ]
+    },
+    {
+      "id": "T9",
+      "from_host": "H17",
+      "to_host": "H20",
+      "type": "db-credentials-in-config",
+      "grants": "user",
+      "requires": "user on source",
+      "requires_privilege": "user",
+      "requires_explicit": true,
+      "from_zone": "server-lan",
+      "to_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "channel_services": [
+        "H20:mysql"
+      ],
+      "channel_ports": [
+        3306
+      ],
+      "channel_inferred": false,
+      "channel_known": true,
+      "direct_path": true,
+      "direct_rules": [
+        "FW16"
+      ],
+      "channel_reachable_from": [
+        "H01",
+        "H17",
+        "H26",
+        "H27"
+      ]
+    }
+  ],
+  "data_flows": [
+    {
+      "id": "F1",
+      "src": "ext-customer",
+      "dst": "H01",
+      "protocol": "HTTPS",
+      "data": "orders",
+      "src_node": "INTERNET",
+      "dst_node": "H01",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "boundary": "internet->dmz",
+      "crosses_boundary": true,
+      "transition": "untrusted->untrusted",
+      "service_id": "H01:https",
+      "service_inferred": false,
+      "port": 443,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW01"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F2",
+      "src": "H01",
+      "dst": "H17",
+      "protocol": "HTTP",
+      "data": "order-requests",
+      "src_node": "H01",
+      "dst_node": "H17",
+      "src_zone": "dmz",
+      "dst_zone": "server-lan",
+      "boundary": "dmz->server-lan",
+      "crosses_boundary": true,
+      "transition": "untrusted->trusted",
+      "service_id": "H17:http",
+      "service_inferred": false,
+      "port": 8080,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW07"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F3",
+      "src": "H17",
+      "dst": "H20",
+      "protocol": "MySQL",
+      "data": "customer-records",
+      "src_node": "H17",
+      "dst_node": "H20",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H20:mysql",
+      "service_inferred": false,
+      "port": 3306,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW16"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F4",
+      "src": "H17",
+      "dst": "H21",
+      "protocol": "PostgreSQL",
+      "data": "invoices",
+      "src_node": "H17",
+      "dst_node": "H21",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H21:postgres",
+      "service_inferred": false,
+      "port": 5432,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW17"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F5",
+      "src": "H18",
+      "dst": "H20",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_node": "H18",
+      "dst_node": "H20",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H20:ssh",
+      "service_inferred": true,
+      "port": 22,
+      "service_declared": false,
+      "firewall_rules": [
+        "FW18"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F6",
+      "src": "H18",
+      "dst": "H21",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_node": "H18",
+      "dst_node": "H21",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H21:ssh",
+      "service_inferred": true,
+      "port": 22,
+      "service_declared": false,
+      "firewall_rules": [
+        "FW18"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F7",
+      "src": "H18",
+      "dst": "H22",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "src_node": "H18",
+      "dst_node": "H22",
+      "src_zone": "server-lan",
+      "dst_zone": "db-zone",
+      "boundary": "server-lan->db-zone",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H22:ssh",
+      "service_inferred": true,
+      "port": 22,
+      "service_declared": false,
+      "firewall_rules": [
+        "FW18"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F8",
+      "src": "ext-partner",
+      "dst": "H05",
+      "protocol": "FTP",
+      "data": "partner-files",
+      "src_node": "INTERNET",
+      "dst_node": "H05",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "boundary": "internet->dmz",
+      "crosses_boundary": true,
+      "transition": "untrusted->untrusted",
+      "service_id": "H05:ftp",
+      "service_inferred": false,
+      "port": 21,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW05"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F9",
+      "src": "ext-employee",
+      "dst": "H04",
+      "protocol": "HTTPS",
+      "data": "vpn-session",
+      "src_node": "INTERNET",
+      "dst_node": "H04",
+      "src_zone": "internet",
+      "dst_zone": "dmz",
+      "boundary": "internet->dmz",
+      "crosses_boundary": true,
+      "transition": "untrusted->untrusted",
+      "service_id": "H04:https",
+      "service_inferred": false,
+      "port": 443,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW03"
+      ],
+      "permitted": true
+    },
+    {
+      "id": "F10",
+      "src": "H19",
+      "dst": "H27",
+      "protocol": "HTTP",
+      "data": "metrics",
+      "src_node": "H19",
+      "dst_node": "H27",
+      "src_zone": "server-lan",
+      "dst_zone": "mgmt",
+      "boundary": "server-lan->mgmt",
+      "crosses_boundary": true,
+      "transition": "trusted->trusted",
+      "service_id": "H27:http",
+      "service_inferred": false,
+      "port": 3000,
+      "service_declared": true,
+      "firewall_rules": [
+        "FW20"
+      ],
+      "permitted": true
+    }
+  ],
+  "attacker_scenarios": [
+    {
+      "id": "S1",
+      "name": "External attacker",
+      "entry_zone": "internet",
+      "initial_privilege": "none",
+      "entry_nodes": [
+        "INTERNET"
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Phished insider (HR workstation)",
+      "entry_host": "H10",
+      "initial_privilege": "user",
+      "entry_nodes": [
+        "H10"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "G1",
+      "host": "H20",
+      "privilege": "root",
+      "property": "confidentiality",
+      "description": "Exfiltrate customer PII",
+      "host_name": "db-customers",
+      "zone": "db-zone",
+      "criticality": 5
+    },
+    {
+      "id": "G2",
+      "host": "H13",
+      "privilege": "root",
+      "property": "integrity",
+      "description": "Take over the domain",
+      "host_name": "dc01",
+      "zone": "server-lan",
+      "criticality": 5
+    },
+    {
+      "id": "G3",
+      "host": "H21",
+      "privilege": "user",
+      "property": "confidentiality",
+      "description": "Read payroll and ledger",
+      "host_name": "db-finance",
+      "zone": "db-zone",
+      "criticality": 5
+    }
+  ],
+  "mitigations": [
+    {
+      "id": "M01",
+      "name": "Patch Apache httpd on H01",
+      "cost": 4000,
+      "type": "patch",
+      "targets": [
+        [
+          "H01",
+          "CVE-2021-41773"
+        ]
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Patch Exchange on H03",
+      "cost": 9000,
+      "type": "patch",
+      "targets": [
+        [
+          "H03",
+          "CVE-2021-26855"
+        ]
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Patch Pulse Secure on H04",
+      "cost": 6000,
+      "type": "patch",
+      "targets": [
+        [
+          "H04",
+          "CVE-2019-11510"
+        ]
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Retire vsftpd, move to SFTP on H05",
+      "cost": 3000,
+      "type": "patch",
+      "targets": [
+        [
+          "H05",
+          "CVE-2011-2523"
+        ]
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Patch Windows 7 workstations (upgrade to Windows 10)",
+      "cost": 25000,
+      "type": "patch",
+      "targets": [
+        [
+          "H07",
+          "CVE-2017-0144"
+        ],
+        [
+          "H08",
+          "CVE-2019-0708"
+        ]
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "Patch Struts on H17",
+      "cost": 5000,
+      "type": "patch",
+      "targets": [
+        [
+          "H17",
+          "CVE-2017-5638"
+        ]
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Patch Zerologon and enforce secure channel on H13",
+      "cost": 3000,
+      "type": "patch",
+      "targets": [
+        [
+          "H13",
+          "CVE-2020-1472"
+        ]
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Patch Linux local privilege escalations (polkit, sudo) fleet-wide",
+      "cost": 8000,
+      "type": "patch",
+      "targets": [
+        [
+          "H09",
+          "CVE-2021-4034"
+        ],
+        [
+          "H11",
+          "CVE-2021-3156"
+        ],
+        [
+          "H21",
+          "CVE-2021-4034"
+        ],
+        [
+          "H25",
+          "CVE-2021-3156"
+        ]
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Upgrade MySQL and kernel on H20",
+      "cost": 15000,
+      "type": "patch",
+      "targets": [
+        [
+          "H20",
+          "CVE-2012-2122"
+        ],
+        [
+          "H20",
+          "CVE-2016-5195"
+        ]
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "Block direct DMZ to DB flow (H01 to H20), route via application tier",
+      "cost": 12000,
+      "type": "block_flow",
+      "flows": [
+        [
+          "H01",
+          "H20",
+          3306
+        ]
+      ],
+      "removed_permissions": 1
+    },
+    {
+      "id": "M11",
+      "name": "Segment corp-lan from server-lan (allow only AD and file services)",
+      "cost": 30000,
+      "type": "block_flow",
+      "flows": [
+        [
+          "corp-lan",
+          "server-lan",
+          8080
+        ],
+        [
+          "corp-lan",
+          "server-lan",
+          8090
+        ],
+        [
+          "corp-lan",
+          "server-lan",
+          443
+        ]
+      ],
+      "removed_permissions": 126
+    },
+    {
+      "id": "M12",
+      "name": "Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",
+      "cost": 10000,
+      "type": "remove_trust",
+      "trusts": [
+        "T6",
+        "T9",
+        "T4"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Restrict VPN pool: block H04 to corp-lan except required ports",
+      "cost": 7000,
+      "type": "block_flow",
+      "flows": [
+        [
+          "H04",
+          "corp-lan",
+          445
+        ],
+        [
+          "H04",
+          "corp-lan",
+          3389
+        ],
+        [
+          "H04",
+          "corp-lan",
+          22
+        ]
+      ],
+      "removed_permissions": 18
+    },
+    {
+      "id": "M14",
+      "name": "Deploy EDR on all servers (halves exploit success: x2 mean time to attack)",
+      "cost": 45000,
+      "type": "scale_time",
+      "factor": 2.0,
+      "scope": "all-hosts"
+    },
+    {
+      "id": "M15",
+      "name": "Patch Grafana and Confluence",
+      "cost": 4000,
+      "type": "patch",
+      "targets": [
+        [
+          "H27",
+          "CVE-2021-43798"
+        ],
+        [
+          "H15",
+          "CVE-2022-26134"
+        ]
+      ]
+    },
+    {
+      "id": "M16",
+      "name": "Rotate default printer password",
+      "cost": 200,
+      "type": "fix_misconfig",
+      "targets": [
+        "MC1"
+      ]
+    },
+    {
+      "id": "M17",
+      "name": "Disable SSH password login and enable lockout on H26",
+      "cost": 500,
+      "type": "fix_misconfig",
+      "targets": [
+        "MC2"
+      ]
+    },
+    {
+      "id": "M18",
+      "name": "Full network IDS (detection only, no effect on path feasibility)",
+      "cost": 60000,
+      "type": "detect_only"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W01",
+      "level": "warning",
+      "code": "FLOW_SERVICE_MISSING",
+      "message": "F5 uses SSH to H20, but H20 declares no 'ssh' service in network.json (service added by assumption A1).",
+      "refs": [
+        "F5",
+        "H20"
+      ]
+    },
+    {
+      "id": "W02",
+      "level": "warning",
+      "code": "FLOW_SERVICE_MISSING",
+      "message": "F6 uses SSH to H21, but H21 declares no 'ssh' service in network.json (service added by assumption A1).",
+      "refs": [
+        "F6",
+        "H21"
+      ]
+    },
+    {
+      "id": "W03",
+      "level": "warning",
+      "code": "FLOW_SERVICE_MISSING",
+      "message": "F7 uses SSH to H22, but H22 declares no 'ssh' service in network.json (service added by assumption A1).",
+      "refs": [
+        "F7",
+        "H22"
+      ]
+    },
+    {
+      "id": "W04",
+      "level": "info",
+      "code": "TRUST_REQUIRES_DEFAULT",
+      "message": "T1 has no 'requires' field: assumed 'user on source' (A5).",
+      "refs": [
+        "T1"
+      ]
+    },
+    {
+      "id": "W05",
+      "level": "warning",
+      "code": "TRUST_CHANNEL_MISSING",
+      "message": "T2 (ssh-key) needs SSH on H20, which network.json does not declare (service added by assumption A1).",
+      "refs": [
+        "T2"
+      ]
+    },
+    {
+      "id": "W06",
+      "level": "info",
+      "code": "TRUST_REQUIRES_DEFAULT",
+      "message": "T2 has no 'requires' field: assumed 'user on source' (A5).",
+      "refs": [
+        "T2"
+      ]
+    },
+    {
+      "id": "W07",
+      "level": "warning",
+      "code": "TRUST_CHANNEL_MISSING",
+      "message": "T3 (backup-agent-credentials) needs SSH on H21, which network.json does not declare (service added by assumption A1).",
+      "refs": [
+        "T3"
+      ]
+    },
+    {
+      "id": "W08",
+      "level": "info",
+      "code": "TRUST_REQUIRES_DEFAULT",
+      "message": "T3 has no 'requires' field: assumed 'user on source' (A5).",
+      "refs": [
+        "T3"
+      ]
+    },
+    {
+      "id": "W09",
+      "level": "warning",
+      "code": "TRUST_CHANNEL_UNKNOWN",
+      "message": "T4 (ci-deploy-key, H16 -> H17): H17 exposes no service through which this credential could be used.",
+      "refs": [
+        "T4"
+      ]
+    },
+    {
+      "id": "W10",
+      "level": "info",
+      "code": "TRUST_REQUIRES_DEFAULT",
+      "message": "T4 has no 'requires' field: assumed 'user on source' (A5).",
+      "refs": [
+        "T4"
+      ]
+    },
+    {
+      "id": "W11",
+      "level": "info",
+      "code": "TRUST_REQUIRES_DEFAULT",
+      "message": "T5 has no 'requires' field: assumed 'user on source' (A5).",
+      "refs": [
+        "T5"
+      ]
+    },
+    {
+      "id": "W12",
+      "level": "warning",
+      "code": "TRUST_NO_DIRECT_PATH",
+      "message": "T7: no firewall rule lets H13 reach H14 on 445; the credential is usable only from corp-lan:H07,H08,H09,H10,H11,H12.",
+      "refs": [
+        "T7"
+      ]
+    },
+    {
+      "id": "W13",
+      "level": "warning",
+      "code": "TRUST_NO_DIRECT_PATH",
+      "message": "T8: no firewall rule lets H13 reach H26 on 22; the credential is usable only from corp-lan:H07,H08,H09,H10,H11,H12.",
+      "refs": [
+        "T8"
+      ]
+    },
+    {
+      "id": "W14",
+      "level": "info",
+      "code": "SAME_SOFTWARE_PARTIAL_CVE",
+      "message": "H01: 'Apache httpd 2.4.49' runs on http:80, https:443 but CVE-2021-41773 is attached only to https. Kept as declared.",
+      "refs": [
+        "H01"
+      ]
+    },
+    {
+      "id": "W15",
+      "level": "info",
+      "code": "SAME_SOFTWARE_PARTIAL_CVE",
+      "message": "H03: 'Microsoft Exchange Server 2016 CU18' runs on smtp:25, https:443 but CVE-2021-26855 is attached only to https. Kept as declared.",
+      "refs": [
+        "H03"
+      ]
+    },
+    {
+      "id": "W16",
+      "level": "info",
+      "code": "SHARED_PORT",
+      "message": "H13: services smb, netlogon share port 445 (one transport endpoint, several RPC interfaces).",
+      "refs": [
+        "H13"
+      ]
+    },
+    {
+      "id": "W17",
+      "level": "warning",
+      "code": "PERMISSION_WITHOUT_FLOW",
+      "message": "FW08 lets untrusted dmz (H03) reach server-lan (H13) on 389/445, but no declared data flow uses this permission.",
+      "refs": [
+        "FW08"
+      ]
+    },
+    {
+      "id": "W18",
+      "level": "warning",
+      "code": "PERMISSION_WITHOUT_FLOW",
+      "message": "FW09 lets untrusted dmz (H06) reach server-lan (H15) on 8090, but no declared data flow uses this permission.",
+      "refs": [
+        "FW09"
+      ]
+    },
+    {
+      "id": "W19",
+      "level": "warning",
+      "code": "PERMISSION_WITHOUT_FLOW",
+      "message": "FW10 lets untrusted dmz (H01) reach db-zone (H20) on 3306, but no declared data flow uses this permission.",
+      "refs": [
+        "FW10"
+      ]
+    },
+    {
+      "id": "W20",
+      "level": "warning",
+      "code": "PERMISSION_WITHOUT_FLOW",
+      "message": "FW11 lets untrusted dmz (H04) reach corp-lan (*) on 445/3389/22, but no declared data flow uses this permission.",
+      "refs": [
+        "FW11"
+      ]
+    },
+    {
+      "id": "W21",
+      "level": "info",
+      "code": "PERMISSION_NO_SERVICE",
+      "message": "313 of 461 host-level permissions point to a port where the destination declares no service (network permission does not mean exposure).",
+      "refs": []
+    },
+    {
+      "id": "W22",
+      "level": "warning",
+      "code": "WEAKNESS_UNREACHABLE",
+      "message": "H12:http (MC1) is not reachable from any host under the 'deny' intra-zone policy.",
+      "refs": [
+        "H12",
+        "MC1"
+      ]
+    },
+    {
+      "id": "W23",
+      "level": "warning",
+      "code": "WEAKNESS_UNREACHABLE",
+      "message": "H23:http (CVE-2022-22965) is not reachable from any host under the 'deny' intra-zone policy.",
+      "refs": [
+        "H23",
+        "CVE-2022-22965"
+      ]
+    },
+    {
+      "id": "W24",
+      "level": "warning",
+      "code": "WEAKNESS_UNREACHABLE",
+      "message": "H24:http (CVE-2018-7600) is not reachable from any host under the 'deny' intra-zone policy.",
+      "refs": [
+        "H24",
+        "CVE-2018-7600"
+      ]
+    },
+    {
+      "id": "W25",
+      "level": "info",
+      "code": "NO_NETWORK_SERVICE",
+      "message": "H09 declare(s) only local services (port 0): not reachable over the network.",
+      "refs": [
+        "H09"
+      ]
+    },
+    {
+      "id": "W26",
+      "level": "info",
+      "code": "NO_EGRESS",
+      "message": "No outbound Internet access from: dmz, server-lan, db-zone, mgmt. Egress is allowed only from corp-lan, dev-lan.",
+      "refs": [
+        "dmz",
+        "server-lan",
+        "db-zone",
+        "mgmt"
+      ]
+    },
+    {
+      "id": "W27",
+      "level": "warning",
+      "code": "IMPLICIT_CREDENTIAL",
+      "message": "F4 (H17 -> H21, PostgreSQL) implies that H17 stores credentials for H21, but no trust relation declares it.",
+      "refs": [
+        "F4"
+      ]
+    },
+    {
+      "id": "W28",
+      "level": "warning",
+      "code": "IMPLICIT_CREDENTIAL",
+      "message": "F5 (H18 -> H20, SSH) implies that H18 stores credentials for H20, but no trust relation declares it.",
+      "refs": [
+        "F5"
+      ]
+    },
+    {
+      "id": "W29",
+      "level": "warning",
+      "code": "IMPLICIT_CREDENTIAL",
+      "message": "F7 (H18 -> H22, SSH) implies that H18 stores credentials for H22, but no trust relation declares it.",
+      "refs": [
+        "F7"
+      ]
+    },
+    {
+      "id": "W30",
+      "level": "info",
+      "code": "MITIGATION_REMOVES_RULE",
+      "message": "M10 ('Block direct DMZ to DB flow (H01 to H20), route via application tier') removes every permission of FW10 (dmz:H01 -> db-zone:H20).",
+      "refs": [
+        "M10",
+        "FW10"
+      ]
+    },
+    {
+      "id": "W31",
+      "level": "warning",
+      "code": "MITIGATION_SCOPE",
+      "message": "M12 ('Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)') also removes T9 (H17->H20, db-credentials-in-config), T4 (H16->H17, ci-deploy-key); hosts H16, H17, H20 are not mentioned in its name.",
+      "refs": [
+        "M12",
+        "T9",
+        "T4"
+      ]
+    },
+    {
+      "id": "W32",
+      "level": "info",
+      "code": "MITIGATION_REMOVES_RULE",
+      "message": "M13 ('Restrict VPN pool: block H04 to corp-lan except required ports') removes every permission of FW11 (dmz:H04 -> corp-lan:*).",
+      "refs": [
+        "M13",
+        "FW11"
+      ]
+    },
+    {
+      "id": "W33",
+      "level": "info",
+      "code": "EXTERNAL_ENTITY",
+      "message": "ext-customer appears only in data flows (F1); modelled as an external entity in zone 'internet' (A3).",
+      "refs": [
+        "ext-customer"
+      ]
+    },
+    {
+      "id": "W34",
+      "level": "info",
+      "code": "EXTERNAL_ENTITY",
+      "message": "ext-partner appears only in data flows (F8); modelled as an external entity in zone 'internet' (A3).",
+      "refs": [
+        "ext-partner"
+      ]
+    },
+    {
+      "id": "W35",
+      "level": "info",
+      "code": "EXTERNAL_ENTITY",
+      "message": "ext-employee appears only in data flows (F9); modelled as an external entity in zone 'internet' (A3).",
+      "refs": [
+        "ext-employee"
+      ]
+    }
+  ]
+}

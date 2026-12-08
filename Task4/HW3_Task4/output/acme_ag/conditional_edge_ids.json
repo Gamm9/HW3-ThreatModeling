@@ -1,0 +1,128 @@
+{
+ "EX:INTERNET>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "INTERNET",
+  "dst_host": "H01"
+ },
+ "EX:INTERNET>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "INTERNET",
+  "dst_host": "H03"
+ },
+ "EX:INTERNET>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "INTERNET",
+  "dst_host": "H04"
+ },
+ "EX:H07>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H07",
+  "dst_host": "H01"
+ },
+ "EX:H07>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H07",
+  "dst_host": "H03"
+ },
+ "EX:H07>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H07",
+  "dst_host": "H04"
+ },
+ "EX:H08>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H08",
+  "dst_host": "H01"
+ },
+ "EX:H08>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H08",
+  "dst_host": "H03"
+ },
+ "EX:H08>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H08",
+  "dst_host": "H04"
+ },
+ "EX:H09>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H09",
+  "dst_host": "H01"
+ },
+ "EX:H09>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H09",
+  "dst_host": "H03"
+ },
+ "EX:H09>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H09",
+  "dst_host": "H04"
+ },
+ "EX:H10>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H10",
+  "dst_host": "H01"
+ },
+ "EX:H10>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H10",
+  "dst_host": "H03"
+ },
+ "EX:H10>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H10",
+  "dst_host": "H04"
+ },
+ "EX:H11>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H11",
+  "dst_host": "H01"
+ },
+ "EX:H11>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H11",
+  "dst_host": "H03"
+ },
+ "EX:H11>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H11",
+  "dst_host": "H04"
+ },
+ "EX:H12>H01:CVE-2021-41773:443": {
+  "condition": "code execution only if mod_cgi/mod_cgid is enabled for an Alias-mapped path (not the default); not documented in network.json",
+  "cve": "CVE-2021-41773",
+  "src_host": "H12",
+  "dst_host": "H01"
+ },
+ "EX:H12>H03:CVE-2021-26855:443": {
+  "condition": "code execution needs a post-authentication companion flaw of the ProxyLogon chain (e.g. CVE-2021-27065); it is fixed by the same March 2021 security update, so it is very likely present on this unpatched Exchange 2016 CU18, but network.json does not list it",
+  "cve": "CVE-2021-26855",
+  "src_host": "H12",
+  "dst_host": "H03"
+ },
+ "EX:H12>H04:CVE-2019-11510:443": {
+  "condition": "administrator access needs an active admin session token or a crackable admin hash among the files read",
+  "cve": "CVE-2019-11510",
+  "src_host": "H12",
+  "dst_host": "H04"
+ }
+}

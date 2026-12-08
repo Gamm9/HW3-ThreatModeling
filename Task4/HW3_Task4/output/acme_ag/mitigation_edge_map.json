@@ -1,0 +1,248 @@
+{
+ "M01": {
+  "name": "Patch Apache httpd on H01",
+  "cost": 4000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H07>H01:CVE-2021-41773:443",
+   "EX:H08>H01:CVE-2021-41773:443",
+   "EX:H09>H01:CVE-2021-41773:443",
+   "EX:H10>H01:CVE-2021-41773:443",
+   "EX:H11>H01:CVE-2021-41773:443",
+   "EX:H12>H01:CVE-2021-41773:443",
+   "EX:INTERNET>H01:CVE-2021-41773:443"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M02": {
+  "name": "Patch Exchange on H03",
+  "cost": 9000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H07>H03:CVE-2021-26855:443",
+   "EX:H08>H03:CVE-2021-26855:443",
+   "EX:H09>H03:CVE-2021-26855:443",
+   "EX:H10>H03:CVE-2021-26855:443",
+   "EX:H11>H03:CVE-2021-26855:443",
+   "EX:H12>H03:CVE-2021-26855:443",
+   "EX:INTERNET>H03:CVE-2021-26855:443"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M03": {
+  "name": "Patch Pulse Secure on H04",
+  "cost": 6000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H07>H04:CVE-2019-11510:443",
+   "EX:H08>H04:CVE-2019-11510:443",
+   "EX:H09>H04:CVE-2019-11510:443",
+   "EX:H10>H04:CVE-2019-11510:443",
+   "EX:H11>H04:CVE-2019-11510:443",
+   "EX:H12>H04:CVE-2019-11510:443",
+   "EX:INTERNET>H04:CVE-2019-11510:443"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M04": {
+  "name": "Retire vsftpd, move to SFTP on H05",
+  "cost": 3000,
+  "type": "patch",
+  "disabled_edge_ids": [],
+  "time_factor": 1.0,
+  "note": "no edge of the reference graph is affected (target not on an enumerated step)"
+ },
+ "M05": {
+  "name": "Patch Windows 7 workstations (upgrade to Windows 10)",
+  "cost": 25000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H04>H07:CVE-2017-0144:445",
+   "EX:H04>H08:CVE-2019-0708:3389",
+   "EX:H13>H08:CVE-2019-0708:3389",
+   "EX:H26>H07:CVE-2017-0144:445",
+   "EX:H26>H08:CVE-2019-0708:3389",
+   "EX:H27>H07:CVE-2017-0144:445",
+   "EX:H27>H08:CVE-2019-0708:3389"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M06": {
+  "name": "Patch Struts on H17",
+  "cost": 5000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H01>H17:CVE-2017-5638:8080",
+   "EX:H07>H17:CVE-2017-5638:8080",
+   "EX:H08>H17:CVE-2017-5638:8080",
+   "EX:H09>H17:CVE-2017-5638:8080",
+   "EX:H10>H17:CVE-2017-5638:8080",
+   "EX:H11>H17:CVE-2017-5638:8080",
+   "EX:H12>H17:CVE-2017-5638:8080"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M07": {
+  "name": "Patch Zerologon and enforce secure channel on H13",
+  "cost": 3000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H03>H13:CVE-2020-1472:445",
+   "EX:H07>H13:CVE-2020-1472:445",
+   "EX:H08>H13:CVE-2020-1472:445",
+   "EX:H09>H13:CVE-2020-1472:445",
+   "EX:H10>H13:CVE-2020-1472:445",
+   "EX:H11>H13:CVE-2020-1472:445",
+   "EX:H12>H13:CVE-2020-1472:445"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M08": {
+  "name": "Patch Linux local privilege escalations (polkit, sudo) fleet-wide",
+  "cost": 8000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "LP:H09:CVE-2021-4034",
+   "LP:H11:CVE-2021-3156",
+   "LP:H21:CVE-2021-4034",
+   "LP:H25:CVE-2021-3156"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M09": {
+  "name": "Upgrade MySQL and kernel on H20",
+  "cost": 15000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H01>H20:CVE-2012-2122:3306",
+   "EX:H17>H20:CVE-2012-2122:3306",
+   "EX:H26>H20:CVE-2012-2122:3306",
+   "EX:H27>H20:CVE-2012-2122:3306",
+   "LP:H20:CVE-2016-5195"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M10": {
+  "name": "Block direct DMZ to DB flow (H01 to H20), route via application tier",
+  "cost": 12000,
+  "type": "block_flow",
+  "disabled_edge_ids": [
+   "EX:H01>H20:CVE-2012-2122:3306"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M11": {
+  "name": "Segment corp-lan from server-lan (allow only AD and file services)",
+  "cost": 30000,
+  "type": "block_flow",
+  "disabled_edge_ids": [
+   "EX:H07>H15:CVE-2022-26134:8090",
+   "EX:H07>H16:CVE-2021-22205:443",
+   "EX:H07>H17:CVE-2017-5638:8080",
+   "EX:H08>H15:CVE-2022-26134:8090",
+   "EX:H08>H16:CVE-2021-22205:443",
+   "EX:H08>H17:CVE-2017-5638:8080",
+   "EX:H09>H15:CVE-2022-26134:8090",
+   "EX:H09>H16:CVE-2021-22205:443",
+   "EX:H09>H17:CVE-2017-5638:8080",
+   "EX:H10>H15:CVE-2022-26134:8090",
+   "EX:H10>H16:CVE-2021-22205:443",
+   "EX:H10>H17:CVE-2017-5638:8080",
+   "EX:H11>H15:CVE-2022-26134:8090",
+   "EX:H11>H16:CVE-2021-22205:443",
+   "EX:H11>H17:CVE-2017-5638:8080",
+   "EX:H12>H15:CVE-2022-26134:8090",
+   "EX:H12>H16:CVE-2021-22205:443",
+   "EX:H12>H17:CVE-2017-5638:8080"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M12": {
+  "name": "Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",
+  "cost": 10000,
+  "type": "remove_trust",
+  "disabled_edge_ids": [
+   "TR:T6",
+   "TR:T9"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M13": {
+  "name": "Restrict VPN pool: block H04 to corp-lan except required ports",
+  "cost": 7000,
+  "type": "block_flow",
+  "disabled_edge_ids": [
+   "EX:H04>H07:CVE-2017-0144:445",
+   "EX:H04>H08:CVE-2019-0708:3389",
+   "EX:H04>H10:CVE-2021-34527:445"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M14": {
+  "name": "Deploy EDR on all servers (halves exploit success: x2 mean time to attack)",
+  "cost": 45000,
+  "type": "scale_time",
+  "disabled_edge_ids": [],
+  "time_factor": 2.0,
+  "note": ""
+ },
+ "M15": {
+  "name": "Patch Grafana and Confluence",
+  "cost": 4000,
+  "type": "patch",
+  "disabled_edge_ids": [
+   "EX:H06>H15:CVE-2022-26134:8090",
+   "EX:H07>H15:CVE-2022-26134:8090",
+   "EX:H08>H15:CVE-2022-26134:8090",
+   "EX:H09>H15:CVE-2022-26134:8090",
+   "EX:H10>H15:CVE-2022-26134:8090",
+   "EX:H11>H15:CVE-2022-26134:8090",
+   "EX:H12>H15:CVE-2022-26134:8090"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M16": {
+  "name": "Rotate default printer password",
+  "cost": 200,
+  "type": "fix_misconfig",
+  "disabled_edge_ids": [],
+  "time_factor": 1.0,
+  "note": "no edge of the reference graph is affected (target not on an enumerated step)"
+ },
+ "M17": {
+  "name": "Disable SSH password login and enable lockout on H26",
+  "cost": 500,
+  "type": "fix_misconfig",
+  "disabled_edge_ids": [
+   "MC:H07>H26:MC2:22",
+   "MC:H08>H26:MC2:22",
+   "MC:H09>H26:MC2:22",
+   "MC:H10>H26:MC2:22",
+   "MC:H11>H26:MC2:22",
+   "MC:H12>H26:MC2:22"
+  ],
+  "time_factor": 1.0,
+  "note": ""
+ },
+ "M18": {
+  "name": "Full network IDS (detection only, no effect on path feasibility)",
+  "cost": 60000,
+  "type": "detect_only",
+  "disabled_edge_ids": [],
+  "time_factor": 1.0,
+  "note": "detection only: no effect on path feasibility or duration"
+ }
+}

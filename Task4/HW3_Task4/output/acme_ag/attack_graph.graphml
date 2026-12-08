@@ -1,0 +1,365 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d0" for="edge" attr.name="hours" attr.type="double"/>
+<graph edgedefault="directed"><node id="H01:user"/>
+<node id="H17:user"/>
+<node id="H20:user"/>
+<node id="H03:root"/>
+<node id="H03:user"/>
+<node id="H13:root"/>
+<node id="H04:root"/>
+<node id="H04:user"/>
+<node id="H07:root"/>
+<node id="H08:root"/>
+<node id="H10:root"/>
+<node id="H06:user"/>
+<node id="H15:user"/>
+<node id="H07:user"/>
+<node id="H14:root"/>
+<node id="H16:user"/>
+<node id="H26:user"/>
+<node id="H08:user"/>
+<node id="H09:root"/>
+<node id="H09:user"/>
+<node id="H10:user"/>
+<node id="H11:root"/>
+<node id="H11:user"/>
+<node id="H12:user"/>
+<node id="H26:root"/>
+<node id="H13:user"/>
+<node id="H14:user"/>
+<node id="H18:root"/>
+<node id="H18:user"/>
+<node id="H21:user"/>
+<node id="H20:root"/>
+<node id="H21:root"/>
+<node id="H23:user"/>
+<node id="H24:user"/>
+<node id="H25:root"/>
+<node id="H25:user"/>
+<node id="H27:user"/>
+<node id="INTERNET"/>
+<edge source="H01:user" target="H17:user" id="EX:H01&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H01:user" target="H20:user" id="EX:H01&gt;H20:CVE-2012-2122:3306">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H17:user" target="H20:user" id="EX:H17&gt;H20:CVE-2012-2122:3306">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H17:user" target="H20:user" id="TR:T9">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H20:user" target="H20:root" id="LP:H20:CVE-2016-5195">
+  <data key="d0">29.662756598240463</data>
+</edge>
+<edge source="H03:root" target="H03:user" id="SUB:H03">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H03:user" target="H13:root" id="EX:H03&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H13:root" target="H14:root" id="TR:T7">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H13:root" target="H26:root" id="TR:T8">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H13:root" target="H13:user" id="SUB:H13">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H04:root" target="H04:user" id="SUB:H04">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H04:user" target="H07:root" id="EX:H04&gt;H07:CVE-2017-0144:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H04:user" target="H08:root" id="EX:H04&gt;H08:CVE-2019-0708:3389">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H04:user" target="H10:root" id="EX:H04&gt;H10:CVE-2021-34527:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H07:root" target="H07:user" id="SUB:H07">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H08:root" target="H08:user" id="SUB:H08">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H10:root" target="H10:user" id="SUB:H10">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H06:user" target="H15:user" id="EX:H06&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H01:user" id="EX:H07&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H03:root" id="EX:H07&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H04:root" id="EX:H07&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H13:root" id="EX:H07&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H14:root" id="EX:H07&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H15:user" id="EX:H07&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H16:user" id="EX:H07&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H17:user" id="EX:H07&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H07:user" target="H26:user" id="MC:H07&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H14:root" target="H14:user" id="SUB:H14">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H26:user" target="H07:root" id="EX:H26&gt;H07:CVE-2017-0144:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H26:user" target="H08:root" id="EX:H26&gt;H08:CVE-2019-0708:3389">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H26:user" target="H10:root" id="EX:H26&gt;H10:CVE-2021-34527:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H26:user" target="H16:user" id="EX:H26&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H26:user" target="H20:user" id="EX:H26&gt;H20:CVE-2012-2122:3306">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H26:user" target="H20:user" id="TR:T2">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H26:user" target="H18:user" id="TR:T1">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H08:user" target="H01:user" id="EX:H08&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H03:root" id="EX:H08&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H04:root" id="EX:H08&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H13:root" id="EX:H08&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H14:root" id="EX:H08&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H15:user" id="EX:H08&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H16:user" id="EX:H08&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H17:user" id="EX:H08&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H08:user" target="H26:user" id="MC:H08&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H09:root" target="H09:user" id="SUB:H09">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H09:user" target="H01:user" id="EX:H09&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H03:root" id="EX:H09&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H04:root" id="EX:H09&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H13:root" id="EX:H09&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H14:root" id="EX:H09&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H15:user" id="EX:H09&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H16:user" id="EX:H09&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H17:user" id="EX:H09&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H09:user" target="H26:user" id="MC:H09&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H09:user" target="H09:root" id="LP:H09:CVE-2021-4034">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H10:user" target="H01:user" id="EX:H10&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H03:root" id="EX:H10&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H04:root" id="EX:H10&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H13:root" id="EX:H10&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H14:root" id="EX:H10&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H15:user" id="EX:H10&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H16:user" id="EX:H10&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H17:user" id="EX:H10&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H10:user" target="H26:user" id="MC:H10&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H10:user" target="H10:root" id="LP:H10:CVE-2021-34527">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H11:root" target="H13:root" id="TR:T6">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H11:root" target="H11:user" id="SUB:H11">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H11:user" target="H01:user" id="EX:H11&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H03:root" id="EX:H11&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H04:root" id="EX:H11&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H13:root" id="EX:H11&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H14:root" id="EX:H11&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H15:user" id="EX:H11&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H16:user" id="EX:H11&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H17:user" id="EX:H11&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H11:user" target="H26:user" id="MC:H11&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H11:user" target="H11:root" id="LP:H11:CVE-2021-3156">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H12:user" target="H01:user" id="EX:H12&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H03:root" id="EX:H12&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H04:root" id="EX:H12&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H13:root" id="EX:H12&gt;H13:CVE-2020-1472:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H14:root" id="EX:H12&gt;H14:CVE-2017-7494:445">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H15:user" id="EX:H12&gt;H15:CVE-2022-26134:8090">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H16:user" id="EX:H12&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H17:user" id="EX:H12&gt;H17:CVE-2017-5638:8080">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H12:user" target="H26:user" id="MC:H12&gt;H26:MC2:22">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="H26:root" target="H26:user" id="SUB:H26">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H13:user" target="H08:root" id="EX:H13&gt;H08:CVE-2019-0708:3389">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H18:root" target="H18:user" id="SUB:H18">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H18:user" target="H18:root" id="LP:H18:CVE-2022-0847">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H18:user" target="H21:user" id="TR:T3">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H21:user" target="H21:root" id="LP:H21:CVE-2021-4034">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H20:root" target="H20:user" id="SUB:H20">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H21:root" target="H21:user" id="SUB:H21">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H23:user" target="H16:user" id="EX:H23&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H24:user" target="H16:user" id="EX:H24&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H25:root" target="H25:user" id="SUB:H25">
+  <data key="d0">0.0</data>
+</edge>
+<edge source="H25:user" target="H16:user" id="EX:H25&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H25:user" target="H16:user" id="TR:T5">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H25:user" target="H25:root" id="LP:H25:CVE-2021-3156">
+  <data key="d0">16.95014662756598</data>
+</edge>
+<edge source="H27:user" target="H07:root" id="EX:H27&gt;H07:CVE-2017-0144:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H27:user" target="H08:root" id="EX:H27&gt;H08:CVE-2019-0708:3389">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H27:user" target="H10:root" id="EX:H27&gt;H10:CVE-2021-34527:445">
+  <data key="d0">10.967741935483872</data>
+</edge>
+<edge source="H27:user" target="H16:user" id="EX:H27&gt;H16:CVE-2021-22205:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="H27:user" target="H20:user" id="EX:H27&gt;H20:CVE-2012-2122:3306">
+  <data key="d0">14.000000000000002</data>
+</edge>
+<edge source="INTERNET" target="H01:user" id="EX:INTERNET&gt;H01:CVE-2021-41773:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="INTERNET" target="H03:root" id="EX:INTERNET&gt;H03:CVE-2021-26855:443">
+  <data key="d0">8.0</data>
+</edge>
+<edge source="INTERNET" target="H04:root" id="EX:INTERNET&gt;H04:CVE-2019-11510:443">
+  <data key="d0">8.0</data>
+</edge>
+</graph></graphml>

@@ -1,0 +1,4 @@
+goal_id,property,impact,linked_total,supported,conditional,hypothetical,property_aligned_total,property_aligned_supported,property_aligned_conditional,property_aligned_hypothetical,supported_evidence_fraction,review_priority,risk_status
+G1,confidentiality,5,25,19,2,4,6,5,0,1,0.76,high_review_priority,not_estimated
+G2,integrity,5,20,13,7,0,2,2,0,0,0.65,high_review_priority,not_estimated
+G3,confidentiality,5,16,12,0,4,4,3,0,1,0.75,high_review_priority,not_estimated

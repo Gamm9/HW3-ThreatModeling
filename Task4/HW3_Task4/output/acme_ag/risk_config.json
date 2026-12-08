@@ -1,0 +1,22 @@
+{
+ "model": "ACME privilege attack graph (reference policy A2, A1 applied; effects from cve_kb.json)",
+ "horizons_hours": [
+  24.0,
+  720.0
+ ],
+ "cutoff": 37,
+ "max_paths_per_pair": 100000,
+ "policies": {
+  "with_conditional": "reference: conditional edges included (upper bound)",
+  "supported_only": "conditional edges disabled (lower bound)"
+ },
+ "method": "MTAO = sum of step means; L = 1 - exp(-H/MTAO); R = L x I; target risk = max over enumerated paths",
+ "T_REF_hours": 8.0,
+ "E_MAX": 3.8870427750000003,
+ "trust": "channel",
+ "cve_without_vector_time": "nvd_v2",
+ "cve_without_vector_hours": 14.000000000000002,
+ "dormant_trusts": [
+  "T4"
+ ]
+}

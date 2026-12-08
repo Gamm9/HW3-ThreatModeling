@@ -1,0 +1,32 @@
+[
+  {
+    "id": "e1",
+    "source": "A",
+    "target": "C",
+    "hours": 12
+  },
+  {
+    "id": "e2",
+    "source": "A",
+    "target": "C",
+    "hours": 36
+  },
+  {
+    "id": "e3",
+    "source": "B",
+    "target": "C",
+    "hours": 24
+  },
+  {
+    "id": "e4",
+    "source": "C",
+    "target": "D",
+    "hours": 48
+  },
+  {
+    "id": "e5",
+    "source": "C",
+    "target": "E",
+    "hours": 72
+  }
+]

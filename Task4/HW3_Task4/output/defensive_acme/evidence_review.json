@@ -1,0 +1,139 @@
+{
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 applied)",
+  "input_audit_passed": 14,
+  "threat_status_counts": {
+    "supported": 74,
+    "conditional": 33,
+    "hypothetical": 22
+  },
+  "goals": [
+    {
+      "goal_id": "G1",
+      "property": "confidentiality",
+      "impact": 5,
+      "linked_total": 25,
+      "supported": 19,
+      "conditional": 2,
+      "hypothetical": 4,
+      "property_aligned_total": 6,
+      "property_aligned_supported": 5,
+      "property_aligned_conditional": 0,
+      "property_aligned_hypothetical": 1,
+      "supported_evidence_fraction": 0.76,
+      "review_priority": "high_review_priority",
+      "risk_status": "not_estimated"
+    },
+    {
+      "goal_id": "G2",
+      "property": "integrity",
+      "impact": 5,
+      "linked_total": 20,
+      "supported": 13,
+      "conditional": 7,
+      "hypothetical": 0,
+      "property_aligned_total": 2,
+      "property_aligned_supported": 2,
+      "property_aligned_conditional": 0,
+      "property_aligned_hypothetical": 0,
+      "supported_evidence_fraction": 0.65,
+      "review_priority": "high_review_priority",
+      "risk_status": "not_estimated"
+    },
+    {
+      "goal_id": "G3",
+      "property": "confidentiality",
+      "impact": 5,
+      "linked_total": 16,
+      "supported": 12,
+      "conditional": 0,
+      "hypothetical": 4,
+      "property_aligned_total": 4,
+      "property_aligned_supported": 3,
+      "property_aligned_conditional": 0,
+      "property_aligned_hypothetical": 1,
+      "supported_evidence_fraction": 0.75,
+      "review_priority": "high_review_priority",
+      "risk_status": "not_estimated"
+    }
+  ],
+  "scenario_goal_bounds": [
+    {
+      "scenario_id": "S1",
+      "goal_id": "G1",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    },
+    {
+      "scenario_id": "S2",
+      "goal_id": "G1",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    },
+    {
+      "scenario_id": "S1",
+      "goal_id": "G2",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    },
+    {
+      "scenario_id": "S2",
+      "goal_id": "G2",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    },
+    {
+      "scenario_id": "S1",
+      "goal_id": "G3",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    },
+    {
+      "scenario_id": "S2",
+      "goal_id": "G3",
+      "impact": 5,
+      "path_count": null,
+      "MTAO": null,
+      "likelihood": null,
+      "target_risk": null,
+      "mathematical_risk_lower": 0,
+      "mathematical_risk_upper": 5,
+      "status": "not_estimated"
+    }
+  ],
+  "missing_cvss": [
+    "CVE-2012-2122"
+  ],
+  "method": "Group supplied STRIDE goal tags; counts of unique threat IDs; exact property match subset; qualitative review priority. No path inference or likelihood estimate.",
+  "priority_rule": "High review priority if impact >= 4 and at least one linked, property-aligned supported threat; otherwise manual review. Proposed rubric, not a professor rule.",
+  "caution": "Counts are evidence inventory, not risk, probability or independent events. Multi-goal tags may overlap. Mathematical bounds are not confidence intervals and are not estimates."
+}

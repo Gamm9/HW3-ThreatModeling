@@ -1,0 +1,32 @@
+{
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 applied)",
+  "checks": {
+    "source_hash": true,
+    "model_versions": true,
+    "host_ids": true,
+    "host_criticality": true,
+    "mapping_associations": true,
+    "enriched_coverage": true,
+    "official_goals": true,
+    "scenario_ids": true,
+    "exposed_services_exist": true,
+    "exposure_consistency": true,
+    "threat_count": true,
+    "mapping_threat_references": true,
+    "baseline_policy": true,
+    "declared_counts": true
+  },
+  "passed": 14,
+  "total": 14,
+  "counts": {
+    "hosts": 27,
+    "mapping_rows": 215,
+    "weakness_associations": 26,
+    "exposed_service_pairs": 155,
+    "threats": 129
+  },
+  "missing_cvss": [
+    "CVE-2012-2122"
+  ],
+  "scope": "Input consistency only; not a validation of attack feasibility or empirical risk."
+}

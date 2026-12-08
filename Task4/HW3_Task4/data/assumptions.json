@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "applies_to": {
+    "file": "network.json",
+    "metadata_version": "1.0",
+    "sha256": "036fef52bd4c3698ee6466313aabeb67df8dca6472b805845f1ed5ffec190ca7"
+  },
+  "author": "Stefano (Task 1). Status: proposed to the group, to be confirmed by Rebecca (AG) and Elena (MITIGATE).",
+  "note": "The original data/network.json is never modified. LOADER applies this overlay in memory and records every change in output/system_model.json (model_changes). Run LOADER with --strict to disable the inferred services (A1).",
+
+  "policy": {
+    "id": "A2",
+    "default_action": "deny",
+    "intra_zone": "deny",
+    "rule_semantics": "allow rules are unidirectional: they permit connection initiation from src to dst only",
+    "stateful_replies": "replies to a permitted connection are implicitly allowed and are not modelled as reachability",
+    "deny_rules": "if a deny rule is present it overrides any allow rule for the same (src, dst, port)",
+    "rationale": "network.json is an allow-list (all 28 rules are 'allow'). It contains an explicit intra-zone rule (server-lan * -> server-lan H19 : 5044), which would be redundant if intra-zone traffic were implicitly open, so zones are treated as filtered segments. The course guidance asks not to infer reachability without an access model. The opposite choice (flat zones) is computed as a sensitivity variant with --intra-zone allow."
+  },
+
+  "external_entities": {
+    "id": "A3",
+    "zone": "internet",
+    "pseudo_host": "INTERNET",
+    "rationale": "ext-customer, ext-partner and ext-employee appear only in data_flows. They are modelled as external entities located in the untrusted internet zone. The internet zone has no hosts, so firewall rules with internet '*' are represented by one pseudo-node INTERNET."
+  },
+
+  "local_services": {
+    "id": "A4",
+    "rule": "a service with port 0 is local to its host (polkit, sudo, kernel): it is never network-reachable and its CVEs are local privilege escalations"
+  },
+
+  "trust_requires_default": {
+    "id": "A5",
+    "value": "user on source",
+    "rationale": "T1-T5 have no 'requires' field. Reading an SSH key, a runner token or a deploy key stored in the service account's home needs at least the privilege of that account, i.e. user."
+  },
+
+  "flow_direction": {
+    "id": "A6",
+    "rule": "src -> dst of a data flow is the connection-initiation direction, consistent with the firewall rules. For F5-F7 (H18 -> DB hosts, SSH, db-backup) the backup server pulls the dumps and stores them in its own data store db-backups."
+  },
+
+  "firewall_rule_ids": {
+    "id": "A7",
+    "rule": "firewall rules have no id in network.json: they are numbered FW01-FW28 in file order"
+  },
+
+  "interpretation_tables": {
+    "id": "A8",
+    "protocol_service": {"HTTPS": "https", "HTTP": "http", "MySQL": "mysql", "PostgreSQL": "postgres", "SSH": "ssh", "FTP": "ftp"},
+    "protocol_default_port": {"HTTPS": 443, "HTTP": 80, "MySQL": 3306, "PostgreSQL": 5432, "SSH": 22, "FTP": 21},
+    "trust_channel_services": {
+      "ssh-key": ["ssh"],
+      "backup-agent-credentials": ["ssh"],
+      "runner-token": ["https"],
+      "ci-deploy-key": [],
+      "cached-domain-admin-credentials": ["smb", "ldap"],
+      "domain-admin": ["smb", "ssh", "rdp"],
+      "db-credentials-in-config": ["mysql", "postgres"]
+    },
+    "rationale": "Used to check whether a declared flow or trust relation has a network channel. ci-deploy-key has no channel because H17 exposes no deployment service (only Struts on 8080)."
+  },
+
+  "application_forwarding": {
+    "id": "A9",
+    "rule": "application-layer forwarding (reverse proxy H06 -> H15:8090, web shop H01 -> H17:8080) is not network reachability. STRIDE treats Internet-originated requests relayed by a front end as a hypothesis written in the threat condition, not as a firewall permission."
+  },
+
+  "dfd_granularity": {
+    "id": "A10",
+    "rule": "one DFD process per host (its services are attributes), one data store per (host, data asset), one external entity per ext-* endpoint, one trust boundary per zone"
+  },
+
+  "inferred_services": [
+    {
+      "id": "A1-H20",
+      "host": "H20",
+      "name": "ssh",
+      "product": "OpenSSH (inferred)",
+      "version": "unknown",
+      "port": 22,
+      "evidence": ["F5", "T2", "FW18", "FW25"],
+      "rationale": "F5 (H18 -> H20, SSH, db-backup) and T2 (ssh-key H26 -> H20) both require an SSH daemon on H20, and FW18 (H18 -> db-zone:22) and FW25 (mgmt -> db-zone:22) explicitly open port 22. Only the services list omits it."
+    },
+    {
+      "id": "A1-H21",
+      "host": "H21",
+      "name": "ssh",
+      "product": "OpenSSH (inferred)",
+      "version": "unknown",
+      "port": 22,
+      "evidence": ["F6", "T3", "FW18", "FW25"],
+      "rationale": "F6 (H18 -> H21, SSH, db-backup) and T3 (backup-agent-credentials H18 -> H21) require SSH on H21; FW18 and FW25 open port 22 to db-zone."
+    },
+    {
+      "id": "A1-H22",
+      "host": "H22",
+      "name": "ssh",
+      "product": "OpenSSH (inferred)",
+      "version": "unknown",
+      "port": 22,
+      "evidence": ["F7", "FW18", "FW25"],
+      "rationale": "F7 (H18 -> H22, SSH, db-backup) requires SSH on H22; FW18 and FW25 open port 22 to db-zone. No vulnerability is attached to the inferred service."
+    }
+  ]
+}

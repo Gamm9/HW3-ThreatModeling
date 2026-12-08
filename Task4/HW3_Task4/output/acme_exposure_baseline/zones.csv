@@ -1,0 +1,7 @@
+zone,hosts,exposed_service_pairs,share_percent
+corp-lan,6,13,8.39
+db-zone,3,18,11.61
+dev-lan,3,2,1.29
+dmz,6,44,28.39
+mgmt,2,13,8.39
+server-lan,7,65,41.94

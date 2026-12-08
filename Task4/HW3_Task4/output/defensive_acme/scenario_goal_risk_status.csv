@@ -1,0 +1,7 @@
+scenario_id,goal_id,impact,path_count,MTAO,likelihood,target_risk,mathematical_risk_lower,mathematical_risk_upper,status
+S1,G1,5,,,,,0,5,not_estimated
+S2,G1,5,,,,,0,5,not_estimated
+S1,G2,5,,,,,0,5,not_estimated
+S2,G2,5,,,,,0,5,not_estimated
+S1,G3,5,,,,,0,5,not_estimated
+S2,G3,5,,,,,0,5,not_estimated

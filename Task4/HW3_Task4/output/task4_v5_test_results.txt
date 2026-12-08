@@ -1,0 +1,5 @@
+Version 5.1 test log (authoring environment, Linux, Python 3.12.3).
+pytest could not be installed offline; the suite was run with an offline pytest-compatible runner (fixture, approx, raises, parametrize).
+Rerun on the Mac with: python3 -m pytest -q   (expected: 42 passed)
+
+42 passed, 0 failed in 0.29s

@@ -1,0 +1,53 @@
+{
+  "model_version": "network.json v1.0 + assumptions v1.0 (A1 applied)",
+  "zones": [
+    {
+      "zone": "corp-lan",
+      "hosts": 6,
+      "exposed_service_pairs": 13,
+      "share_percent": 8.39
+    },
+    {
+      "zone": "db-zone",
+      "hosts": 3,
+      "exposed_service_pairs": 18,
+      "share_percent": 11.61
+    },
+    {
+      "zone": "dev-lan",
+      "hosts": 3,
+      "exposed_service_pairs": 2,
+      "share_percent": 1.29
+    },
+    {
+      "zone": "dmz",
+      "hosts": 6,
+      "exposed_service_pairs": 44,
+      "share_percent": 28.39
+    },
+    {
+      "zone": "mgmt",
+      "hosts": 2,
+      "exposed_service_pairs": 13,
+      "share_percent": 8.39
+    },
+    {
+      "zone": "server-lan",
+      "hosts": 7,
+      "exposed_service_pairs": 65,
+      "share_percent": 41.94
+    }
+  ],
+  "totals": {
+    "hosts": 27,
+    "exposed_service_pairs": 155,
+    "threats": 129
+  },
+  "evidence_status": {
+    "hypothetical": 22,
+    "supported": 74,
+    "conditional": 33
+  },
+  "compromise_risk": null,
+  "metric_scope": "Aggregate defensive exposure and evidence counts; not attack paths, likelihood or risk."
+}

@@ -1,0 +1,843 @@
+{
+  "CVE-2021-41773": {
+    "type": "cve",
+    "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions. The fix in Apache HTTP Server 2.4.50 was found to be incomplete, see CVE-2021-42013.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-22": [
+        "security@apache.org (Secondary)",
+        "nvd@nist.gov (Primary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/164418/Apache-HTTP-Server-2.4.49-Path-Traversal.html",
+      "http://packetstormsecurity.com/files/164629/Apache-2.4.49-2.4.50-Traversal-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/164941/Apache-HTTP-Server-2.4.50-Remote-Code-Execution.html",
+      "http://www.openwall.com/lists/oss-security/2021/10/05/2",
+      "http://www.openwall.com/lists/oss-security/2021/10/07/1",
+      "http://www.openwall.com/lists/oss-security/2021/10/07/6",
+      "http://www.openwall.com/lists/oss-security/2021/10/08/1",
+      "http://www.openwall.com/lists/oss-security/2021/10/08/2",
+      "http://www.openwall.com/lists/oss-security/2021/10/08/3"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1190",
+    "hosts": [
+      {
+        "host_id": "H01",
+        "service": "https"
+      }
+    ]
+  },
+  "CVE-2021-26855": {
+    "type": "cve",
+    "description": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-918": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26855",
+      "http://packetstormsecurity.com/files/161846/Microsoft-Exchange-2019-SSRF-Arbitrary-File-Write.html",
+      "http://packetstormsecurity.com/files/161938/Microsoft-Exchange-ProxyLogon-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/162610/Microsoft-Exchange-2019-Unauthenticated-Email-Download.html",
+      "http://packetstormsecurity.com/files/162736/Microsoft-Exchange-ProxyLogon-Collector.html",
+      "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-26855",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-26855"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1190",
+    "hosts": [
+      {
+        "host_id": "H03",
+        "service": "https"
+      }
+    ]
+  },
+  "CVE-2019-11510": {
+    "type": "cve",
+    "description": "In Pulse Secure Pulse Connect Secure (PCS) 8.2 before 8.2R12.1, 8.3 before 8.3R7.1, and 9.0 before 9.0R3.4, an unauthenticated remote attacker can send a specially crafted URI to perform an arbitrary file reading vulnerability .",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-22": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/154176/Pulse-Secure-SSL-VPN-8.1R15.1-8.2-8.3-9.0-Arbitrary-File-Disclosure.html",
+      "http://packetstormsecurity.com/files/154231/Pulse-Secure-SSL-VPN-File-Disclosure-NSE.html",
+      "http://www.securityfocus.com/bid/108073",
+      "https://badpackets.net/over-14500-pulse-secure-vpn-endpoints-vulnerable-to-cve-2019-11510/",
+      "https://devco.re/blog/2019/09/02/attacking-ssl-vpn-part-3-the-golden-Pulse-Secure-ssl-vpn-rce-chain-with-Twitter-as-case-study/",
+      "https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf",
+      "https://kb.pulsesecure.net/?atype=sa",
+      "https://kb.pulsesecure.net/articles/Pulse_Security_Advisories/SA44101/",
+      "https://lists.apache.org/thread.html/ff5fa1837b6bd1b24d18a42faa75e165a4573dbe2d434910c15fd08a%40%3Cuser.guacamole.apache.org%3E",
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2019-0010"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1190",
+    "hosts": [
+      {
+        "host_id": "H04",
+        "service": "https"
+      }
+    ]
+  },
+  "CVE-2011-2523": {
+    "type": "cve",
+    "description": "vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-78": [
+        "nvd@nist.gov (Primary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/162145/vsftpd-2.3.4-Backdoor-Command-Execution.html",
+      "https://access.redhat.com/security/cve/cve-2011-2523",
+      "https://packetstormsecurity.com/files/102745/VSFTPD-2.3.4-Backdoor-Command-Execution.html",
+      "https://security-tracker.debian.org/tracker/CVE-2011-2523",
+      "https://vigilance.fr/vulnerability/vsftpd-backdoor-in-version-2-3-4-10805",
+      "https://www.openwall.com/lists/oss-security/2011/07/11/5",
+      "http://packetstormsecurity.com/files/162145/vsftpd-2.3.4-Backdoor-Command-Execution.html",
+      "https://access.redhat.com/security/cve/cve-2011-2523",
+      "https://packetstormsecurity.com/files/102745/VSFTPD-2.3.4-Backdoor-Command-Execution.html",
+      "https://security-tracker.debian.org/tracker/CVE-2011-2523"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1190",
+    "hosts": [
+      {
+        "host_id": "H05",
+        "service": "ftp"
+      }
+    ]
+  },
+  "CVE-2017-0144": {
+    "type": "cve",
+    "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka \"Windows SMB Remote Code Execution Vulnerability.\" This vulnerability is different from those described in CVE-2017-0143, CVE-2017-0145, CVE-2017-0146, and CVE-2017-0148.",
+    "cvss_score": 8.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {},
+    "non_specific_cwe": [
+      "NVD-CWE-noinfo"
+    ],
+    "references": [
+      "http://packetstormsecurity.com/files/154690/DOUBLEPULSAR-Payload-Execution-Neutralization.html",
+      "http://packetstormsecurity.com/files/156196/SMB-DOUBLEPULSAR-Remote-Code-Execution.html",
+      "http://www.securityfocus.com/bid/96704",
+      "http://www.securitytracker.com/id/1037991",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-701903.pdf",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-966341.pdf",
+      "https://ics-cert.us-cert.gov/advisories/ICSMA-18-058-02",
+      "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2017-0144",
+      "https://www.exploit-db.com/exploits/41891/",
+      "https://www.exploit-db.com/exploits/41987/"
+    ],
+    "status": "unmapped",
+    "status_reason": "NVD gives no specific CWE (NVD-CWE-noinfo)",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H07",
+        "service": "smb"
+      }
+    ]
+  },
+  "CVE-2019-0708": {
+    "type": "cve",
+    "description": "A remote code execution vulnerability exists in Remote Desktop Services formerly known as Terminal Services when an unauthenticated attacker connects to the target system using RDP and sends specially crafted requests, aka 'Remote Desktop Services Remote Code Execution Vulnerability'.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-416": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/153133/Microsoft-Windows-Remote-Desktop-BlueKeep-Denial-Of-Service.html",
+      "http://packetstormsecurity.com/files/153627/Microsoft-Windows-RDP-BlueKeep-Denial-Of-Service.html",
+      "http://packetstormsecurity.com/files/154579/BlueKeep-RDP-Remote-Windows-Kernel-Use-After-Free.html",
+      "http://packetstormsecurity.com/files/155389/Microsoft-Windows-7-x86-BlueKeep-RDP-Use-After-Free.html",
+      "http://packetstormsecurity.com/files/162960/Microsoft-RDP-Remote-Code-Execution.html",
+      "http://www.huawei.com/en/psirt/security-advisories/huawei-sa-20190529-01-windows-en",
+      "http://www.huawei.com/en/psirt/security-notices/huawei-sn-20190515-01-windows-en",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-166360.pdf",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-406175.pdf",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-433987.pdf"
+    ],
+    "status": "unmapped",
+    "status_reason": "no CAPEC pattern references CWE-416",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H08",
+        "service": "rdp"
+      }
+    ]
+  },
+  "CVE-2021-4034": {
+    "type": "cve",
+    "description": "A local privilege escalation vulnerability was found on polkit's pkexec utility. The pkexec application is a setuid tool designed to allow unprivileged users to run commands as privileged users according predefined policies. The current version of pkexec doesn't handle the calling parameters count correctly and ends trying to execute environment variables as commands. An attacker can leverage this by crafting environment variables in such a way it'll induce pkexec to execute arbitrary code. When successfully executed the attack can cause a local privilege escalation given unprivileged users administrative rights on the target machine.",
+    "cvss_score": 7.8,
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-787": [
+        "secalert@redhat.com (Secondary)",
+        "nvd@nist.gov (Primary)"
+      ],
+      "CWE-125": [
+        "nvd@nist.gov (Primary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/166196/Polkit-pkexec-Local-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/166200/Polkit-pkexec-Privilege-Escalation.html",
+      "https://access.redhat.com/security/vulnerabilities/RHSB-2022-001",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2025869",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-330556.pdf",
+      "https://gitlab.freedesktop.org/polkit/polkit/-/commit/a2bf5c9c83b6ae46cbd5c779d3055bff81ded683",
+      "https://www.oracle.com/security-alerts/cpuapr2022.html",
+      "https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt",
+      "https://www.secpod.com/blog/local-privilege-escalation-vulnerability-in-major-linux-distributions-cve-2021-4034/",
+      "https://www.starwindsoftware.com/security/sw-20220818-0001/"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1068",
+    "hosts": [
+      {
+        "host_id": "H09",
+        "service": "polkit"
+      },
+      {
+        "host_id": "H21",
+        "service": "polkit"
+      }
+    ]
+  },
+  "CVE-2021-34527": {
+    "type": "cve",
+    "description": "A remote code execution vulnerability exists when the Windows Print Spooler service improperly performs privileged file operations. An attacker who successfully exploited this vulnerability could run arbitrary code with SYSTEM privileges. An attacker could then install programs; view, change, or delete data; or create new accounts with full user rights.\nUPDATE July 7, 2021: The security update for Windows Server 2012, Windows Server 2016 and Windows 10, Version 1607 have been released. Please see the Security Updates table for the applicable update for your system. We recommend that you install these updates immediately. If you are unable to install these updates, see the FAQ and Workaround sections in this CVE for information on how to help protect your system from this vulnerability.\nIn addition to installing the updates, in order to secure your system, you must confirm that the following registry settings are set to 0 (zero) or are not defined (Note: These registry keys do not exist by default, and therefore are already at the secure setting.), also that your Group Policy setting are correct (see FAQ):\n\nHKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Printers\\PointAndPrint\nNoWarningNoElevationOnInstall = 0 (DWORD) or not defined (default setting)\nUpdatePromptSettings = 0 (DWORD) or not defined (default setting)\n\nHaving NoWarningNoElevationOnInstall set to 1 makes your system vulnerable by design.\nUPDATE July 6, 2021: Microsoft has completed the investigation and has released security updates to address this vulnerability. Please see the Security Updates table for the applicable update for your system. We recommend that you install these updates immediately. If you are unable to install these updates, see the FAQ and Workaround sections in this CVE for information on how to help protect your system from this vulnerability. See also KB5005010: Restricting installation of new printer drivers after applying the July 6, 2021 updates.\nNote that the security updates released on and after July 6, 2021 contain protections for CVE-2021-1675 and the additional remote code execution exploit in the Windows Print Spooler service known as \u201cPrintNightmare\u201d, documented in CVE-2021-34527.",
+    "cvss_score": 8.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {},
+    "non_specific_cwe": [
+      "NVD-CWE-noinfo"
+    ],
+    "references": [
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527",
+      "http://packetstormsecurity.com/files/167261/Print-Spooler-Remote-DLL-Injection.html",
+      "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2021-34527",
+      "https://www.kb.cert.org/vuls/id/383432",
+      "https://www.vicarius.io/vsociety/posts/cve-2021-34527-printnightmare-detection-script",
+      "https://www.vicarius.io/vsociety/posts/cve-2021-34527-printnightmare-mitigation-script",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-34527"
+    ],
+    "status": "unmapped",
+    "status_reason": "NVD gives no specific CWE (NVD-CWE-noinfo)",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H10",
+        "service": "spooler"
+      }
+    ]
+  },
+  "CVE-2021-3156": {
+    "type": "cve",
+    "description": "Sudo before 1.9.5p2 contains an off-by-one error that can result in a heap-based buffer overflow, which allows privilege escalation to root via \"sudoedit -s\" and a command-line argument that ends with a single backslash character.",
+    "cvss_score": 7.8,
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-193": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/161160/Sudo-Heap-Based-Buffer-Overflow.html",
+      "http://packetstormsecurity.com/files/161230/Sudo-Buffer-Overflow-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/161270/Sudo-1.9.5p1-Buffer-Overflow-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/161293/Sudo-1.8.31p2-1.9.5p1-Buffer-Overflow.html",
+      "http://packetstormsecurity.com/files/176932/glibc-syslog-Heap-Based-Buffer-Overflow.html",
+      "http://seclists.org/fulldisclosure/2021/Feb/42",
+      "http://seclists.org/fulldisclosure/2021/Jan/79",
+      "http://seclists.org/fulldisclosure/2024/Feb/3",
+      "http://www.openwall.com/lists/oss-security/2021/01/26/3",
+      "http://www.openwall.com/lists/oss-security/2021/01/27/1"
+    ],
+    "status": "unmapped",
+    "status_reason": "no CAPEC pattern references CWE-193",
+    "explicit_techniques": [],
+    "inferred_technique": "T1068",
+    "hosts": [
+      {
+        "host_id": "H11",
+        "service": "sudo"
+      },
+      {
+        "host_id": "H25",
+        "service": "sudo"
+      }
+    ]
+  },
+  "MC1": {
+    "type": "misconfiguration",
+    "description": "Default administrator credentials on web UI",
+    "grants": "user",
+    "hosts": [
+      {
+        "host_id": "H12",
+        "service": "http"
+      }
+    ],
+    "capec": "CAPEC-70",
+    "techniques": [
+      "T1078.001"
+    ],
+    "status": "alternative"
+  },
+  "CVE-2020-1472": {
+    "type": "cve",
+    "description": "An elevation of privilege vulnerability exists when an attacker establishes a vulnerable Netlogon secure channel connection to a domain controller, using the Netlogon Remote Protocol (MS-NRPC). An attacker who successfully exploited the vulnerability could run a specially crafted application on a device on the network.\nTo exploit the vulnerability, an unauthenticated attacker would be required to use MS-NRPC to connect to a domain controller to obtain domain administrator access.\nMicrosoft is addressing the vulnerability in a phased two-part rollout. These updates address the vulnerability by modifying how Netlogon handles the usage of Netlogon secure channels.\nFor guidelines on how to manage the changes required for this vulnerability and more information on the phased rollout, see  How to manage the changes in Netlogon secure channel connections associated with CVE-2020-1472 (updated September 28, 2020).\nWhen the second phase of Windows updates become available in Q1 2021, customers will be notified via a revision to this security vulnerability. If you wish to be notified when these updates are released, we recommend that you register for the security notifications mailer to be alerted of content changes to this advisory. See Microsoft Technical Security Notifications.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cwes": {},
+    "non_specific_cwe": [
+      "NVD-CWE-noinfo"
+    ],
+    "references": [
+      "http://lists.opensuse.org/opensuse-security-announce/2020-09/msg00080.html",
+      "http://lists.opensuse.org/opensuse-security-announce/2020-09/msg00086.html",
+      "http://packetstormsecurity.com/files/159190/Zerologon-Proof-Of-Concept.html",
+      "http://packetstormsecurity.com/files/160127/Zerologon-Netlogon-Privilege-Escalation.html",
+      "http://www.openwall.com/lists/oss-security/2020/09/17/2",
+      "https://lists.debian.org/debian-lts-announce/2020/11/msg00041.html",
+      "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/H4OTFBL6YDVFH2TBJFJIE4FMHPJEEJK3/",
+      "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ST6X3A2XXYMGD4INR26DQ4FP4QSM753B/",
+      "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/TAPQQZZAT4TG3XVRTAFV2Y3S7OAHFBUP/",
+      "https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2020-1472"
+    ],
+    "status": "unmapped",
+    "status_reason": "NVD gives no specific CWE (NVD-CWE-noinfo)",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H13",
+        "service": "netlogon"
+      }
+    ]
+  },
+  "CVE-2017-7494": {
+    "type": "cve",
+    "description": "Samba since version 3.5.0 and before 4.6.4, 4.5.10 and 4.4.14 is vulnerable to remote code execution vulnerability, allowing a malicious client to upload a shared library to a writable share, and then cause the server to load and execute it.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-94": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://www.debian.org/security/2017/dsa-3860",
+      "http://www.securityfocus.com/bid/98636",
+      "http://www.securitytracker.com/id/1038552",
+      "https://access.redhat.com/errata/RHSA-2017:1270",
+      "https://access.redhat.com/errata/RHSA-2017:1271",
+      "https://access.redhat.com/errata/RHSA-2017:1272",
+      "https://access.redhat.com/errata/RHSA-2017:1273",
+      "https://access.redhat.com/errata/RHSA-2017:1390",
+      "https://download.schneider-electric.com/files?p_enDocType=Technical+leaflet&p_File_Name=SEVD-2018-095-01+Security+Notification+Umotion+V1.1.pdf&p_Doc_Ref=SEVD-2018-095-01",
+      "https://h20566.www2.hpe.com/hpsc/doc/public/display?docLocale=en_US&docId=emr_na-hpesbns03755en_us"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1027.006",
+      "T1027.009",
+      "T1564.009"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H14",
+        "service": "smb"
+      }
+    ]
+  },
+  "CVE-2022-26134": {
+    "type": "cve",
+    "description": "In affected versions of Confluence Server and Data Center, an OGNL injection vulnerability exists that would allow an unauthenticated attacker to execute arbitrary code on a Confluence Server or Data Center instance. The affected versions are from 1.3.0 before 7.4.17, from 7.13.0 before 7.13.7, from 7.14.0 before 7.14.3, from 7.15.0 before 7.15.2, from 7.16.0 before 7.16.4, from 7.17.0 before 7.17.4, and from 7.18.0 before 7.18.1.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-917": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/167430/Confluence-OGNL-Injection-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/167431/Through-The-Wire-CVE-2022-26134-Confluence-Proof-Of-Concept.html",
+      "http://packetstormsecurity.com/files/167432/Confluence-OGNL-Injection-Proof-Of-Concept.html",
+      "http://packetstormsecurity.com/files/167449/Atlassian-Confluence-Namespace-OGNL-Injection.html",
+      "https://confluence.atlassian.com/doc/confluence-security-advisory-2022-06-02-1130377146.html",
+      "https://jira.atlassian.com/browse/CONFSERVER-79016",
+      "http://packetstormsecurity.com/files/167430/Confluence-OGNL-Injection-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/167431/Through-The-Wire-CVE-2022-26134-Confluence-Proof-Of-Concept.html",
+      "http://packetstormsecurity.com/files/167432/Confluence-OGNL-Injection-Proof-Of-Concept.html",
+      "http://packetstormsecurity.com/files/167449/Atlassian-Confluence-Namespace-OGNL-Injection.html"
+    ],
+    "status": "unmapped",
+    "status_reason": "no CAPEC pattern references CWE-917",
+    "explicit_techniques": [],
+    "inferred_technique": "T1190",
+    "hosts": [
+      {
+        "host_id": "H15",
+        "service": "http"
+      }
+    ]
+  },
+  "CVE-2021-22205": {
+    "type": "cve",
+    "description": "An issue has been discovered in GitLab CE/EE affecting all versions starting from 11.9. GitLab was not properly validating image files that were passed to a file parser which resulted in a remote command execution.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-94": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/164768/GitLab-Unauthenticated-Remote-ExifTool-Command-Injection.html",
+      "http://packetstormsecurity.com/files/164994/GitLab-13.10.2-Remote-Code-Execution.html",
+      "https://gitlab.com/gitlab-org/cves/-/blob/master/2021/CVE-2021-22205.json",
+      "https://gitlab.com/gitlab-org/gitlab/-/issues/327121",
+      "https://hackerone.com/reports/1154542",
+      "http://packetstormsecurity.com/files/164768/GitLab-Unauthenticated-Remote-ExifTool-Command-Injection.html",
+      "http://packetstormsecurity.com/files/164994/GitLab-13.10.2-Remote-Code-Execution.html",
+      "https://gitlab.com/gitlab-org/cves/-/blob/master/2021/CVE-2021-22205.json",
+      "https://gitlab.com/gitlab-org/gitlab/-/issues/327121",
+      "https://hackerone.com/reports/1154542"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1027.006",
+      "T1027.009",
+      "T1564.009"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H16",
+        "service": "https"
+      }
+    ]
+  },
+  "CVE-2017-5638": {
+    "type": "cve",
+    "description": "The Jakarta Multipart parser in Apache Struts 2 2.3.x before 2.3.32 and 2.5.x before 2.5.10.1 has incorrect exception handling and error-message generation during file-upload attempts, which allows remote attackers to execute arbitrary commands via a crafted Content-Type, Content-Disposition, or Content-Length HTTP header, as exploited in the wild in March 2017 with a Content-Type header containing a #cmd= string.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-755": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://blog.talosintelligence.com/2017/03/apache-0-day-exploited.html",
+      "http://blog.trendmicro.com/trendlabs-security-intelligence/cve-2017-5638-apache-struts-vulnerability-remote-code-execution/",
+      "http://www.arubanetworks.com/assets/alert/ARUBA-PSA-2017-002.txt",
+      "http://www.eweek.com/security/apache-struts-vulnerability-under-attack.html",
+      "http://www.oracle.com/technetwork/security-advisory/cpujul2017-3236622.html",
+      "http://www.securityfocus.com/bid/96729",
+      "http://www.securitytracker.com/id/1037973",
+      "https://arstechnica.com/security/2017/03/critical-vulnerability-under-massive-attack-imperils-high-impact-sites/",
+      "https://cwiki.apache.org/confluence/display/WW/S2-045",
+      "https://cwiki.apache.org/confluence/display/WW/S2-046"
+    ],
+    "status": "unmapped",
+    "status_reason": "no CAPEC pattern references CWE-755",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H17",
+        "service": "http"
+      }
+    ]
+  },
+  "CVE-2022-0847": {
+    "type": "cve",
+    "description": "A flaw was found in the way the \"flags\" member of the new pipe buffer structure was lacking proper initialization in copy_page_to_iter_pipe and push_pipe functions in the Linux kernel and could thus contain stale values. An unprivileged local user could use this flaw to write to pages in the page cache backed by read only files and as such escalate their privileges on the system.",
+    "cvss_score": 7.8,
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-665": [
+        "secalert@redhat.com (Secondary)",
+        "nvd@nist.gov (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/166229/Dirty-Pipe-Linux-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/166230/Dirty-Pipe-SUID-Binary-Hijack-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/166258/Dirty-Pipe-Local-Privilege-Escalation.html",
+      "http://packetstormsecurity.com/files/176534/Linux-4.20-KTLS-Read-Only-Write.html",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=2060795",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-222547.pdf",
+      "https://dirtypipe.cm4all.com/",
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2022-0015",
+      "https://security.netapp.com/advisory/ntap-20220325-0005/",
+      "https://www.suse.com/support/kb/doc/?id=000020603"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1068",
+    "hosts": [
+      {
+        "host_id": "H18",
+        "service": "kernel"
+      }
+    ]
+  },
+  "CVE-2021-44228": {
+    "type": "cve",
+    "description": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.15.0, this behavior has been disabled by default. From version 2.16.0 (along with 2.12.2, 2.12.3, and 2.3.1), this functionality has been completely removed. Note that this vulnerability is specific to log4j-core and does not affect log4net, log4cxx, or other Apache Logging Services projects.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-20": [
+        "security@apache.org (Secondary)"
+      ],
+      "CWE-400": [
+        "security@apache.org (Secondary)"
+      ],
+      "CWE-502": [
+        "security@apache.org (Secondary)"
+      ],
+      "CWE-917": [
+        "nvd@nist.gov (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/165225/Apache-Log4j2-2.14.1-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/165260/VMware-Security-Advisory-2021-0028.html",
+      "http://packetstormsecurity.com/files/165261/Apache-Log4j2-2.14.1-Information-Disclosure.html",
+      "http://packetstormsecurity.com/files/165270/Apache-Log4j2-2.14.1-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/165281/Log4j2-Log4Shell-Regexes.html",
+      "http://packetstormsecurity.com/files/165282/Log4j-Payload-Generator.html",
+      "http://packetstormsecurity.com/files/165306/L4sh-Log4j-Remote-Code-Execution.html",
+      "http://packetstormsecurity.com/files/165307/Log4j-Remote-Code-Execution-Word-Bypassing.html",
+      "http://packetstormsecurity.com/files/165311/log4j-scan-Extensive-Scanner.html",
+      "http://packetstormsecurity.com/files/165371/VMware-Security-Advisory-2021-0028.4.html"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1027",
+      "T1036.001",
+      "T1499",
+      "T1539",
+      "T1553.002",
+      "T1574.006",
+      "T1574.007",
+      "T1690"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H19",
+        "service": "logstash"
+      }
+    ]
+  },
+  "CVE-2012-2122": {
+    "type": "cve",
+    "description": "sql/password.c in Oracle MySQL 5.1.x before 5.1.63, 5.5.x before 5.5.24, and 5.6.x before 5.6.6, and MariaDB 5.1.x before 5.1.62, 5.2.x before 5.2.12, 5.3.x before 5.3.6, and 5.5.x before 5.5.23, when running in certain environments with certain implementations of the memcmp function, allows remote attackers to bypass authentication by repeatedly authenticating with the same incorrect password, which eventually causes a token comparison to succeed due to an improperly-checked return value.",
+    "cvss_score": null,
+    "cvss_vector": null,
+    "cwes": {
+      "CWE-287": [
+        "nvd@nist.gov (Primary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://bugs.mysql.com/bug.php?id=64884",
+      "http://kb.askmonty.org/en/mariadb-5162-release-notes/",
+      "http://lists.opensuse.org/opensuse-security-announce/2012-08/msg00007.html",
+      "http://seclists.org/oss-sec/2012/q2/493",
+      "http://secunia.com/advisories/49417",
+      "http://secunia.com/advisories/53372",
+      "http://security.gentoo.org/glsa/glsa-201308-06.xml",
+      "http://securitytracker.com/id?1027143",
+      "http://www.exploit-db.com/exploits/19092",
+      "http://www.securityfocus.com/bid/53911"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1040",
+      "T1134",
+      "T1185",
+      "T1505.003",
+      "T1548",
+      "T1550.001",
+      "T1557",
+      "T1563"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H20",
+        "service": "mysql"
+      }
+    ]
+  },
+  "CVE-2016-5195": {
+    "type": "cve",
+    "description": "Race condition in mm/gup.c in the Linux kernel 2.x through 4.x before 4.8.3 allows local users to gain privileges by leveraging incorrect handling of a copy-on-write (COW) feature to write to a read-only memory mapping, as exploited in the wild in October 2016, aka \"Dirty COW.\"",
+    "cvss_score": 7.0,
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-362": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://fortiguard.com/advisory/FG-IR-16-063",
+      "http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=19be0eaffa3ac7d8eb6784ad9bdbc7d67ed8e619",
+      "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10770",
+      "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10774",
+      "http://kb.juniper.net/InfoCenter/index?page=content&id=JSA10807",
+      "http://lists.opensuse.org/opensuse-security-announce/2016-10/msg00034.html",
+      "http://lists.opensuse.org/opensuse-security-announce/2016-10/msg00035.html",
+      "http://lists.opensuse.org/opensuse-security-announce/2016-10/msg00036.html",
+      "http://lists.opensuse.org/opensuse-security-announce/2016-10/msg00038.html",
+      "http://lists.opensuse.org/opensuse-security-announce/2016-10/msg00039.html"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1068",
+    "hosts": [
+      {
+        "host_id": "H20",
+        "service": "kernel"
+      }
+    ]
+  },
+  "CVE-2022-22965": {
+    "type": "cve",
+    "description": "A Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding. The specific exploit requires the application to run on Tomcat as a WAR deployment. If the application is deployed as a Spring Boot executable jar, i.e. the default, it is not vulnerable to the exploit. However, the nature of the vulnerability is more general, and there may be other ways to exploit it.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-94": [
+        "security@vmware.com (Secondary)",
+        "nvd@nist.gov (Primary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/166713/Spring4Shell-Code-Execution.html",
+      "http://packetstormsecurity.com/files/167011/Spring4Shell-Spring-Framework-Class-Property-Remote-Code-Execution.html",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-254054.pdf",
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2022-0005",
+      "https://tanzu.vmware.com/security/cve-2022-22965",
+      "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-java-spring-rce-Zx9GUc67",
+      "https://www.oracle.com/security-alerts/cpuapr2022.html",
+      "https://www.oracle.com/security-alerts/cpujul2022.html",
+      "http://packetstormsecurity.com/files/166713/Spring4Shell-Code-Execution.html",
+      "http://packetstormsecurity.com/files/167011/Spring4Shell-Spring-Framework-Class-Property-Remote-Code-Execution.html"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1027.006",
+      "T1027.009",
+      "T1564.009"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H23",
+        "service": "http"
+      }
+    ]
+  },
+  "CVE-2018-7600": {
+    "type": "cve",
+    "description": "Drupal before 7.58, 8.x before 8.3.9, 8.4.x before 8.4.6, and 8.5.x before 8.5.1 allows remote attackers to execute arbitrary code because of an issue affecting multiple subsystems with default or common module configurations.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwes": {
+      "CWE-20": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://www.securityfocus.com/bid/103534",
+      "http://www.securitytracker.com/id/1040598",
+      "https://badpackets.net/over-100000-drupal-websites-vulnerable-to-drupalgeddon-2-cve-2018-7600/",
+      "https://blog.appsecco.com/remote-code-execution-with-drupal-core-sa-core-2018-002-95e6ecc0c714",
+      "https://github.com/a2u/CVE-2018-7600",
+      "https://github.com/g0rx/CVE-2018-7600-Drupal-RCE",
+      "https://greysec.net/showthread.php?tid=2912&pid=10561",
+      "https://groups.drupal.org/security/faq-2018-002",
+      "https://lists.debian.org/debian-lts-announce/2018/03/msg00028.html",
+      "https://research.checkpoint.com/uncovering-drupalgeddon-2/"
+    ],
+    "status": "complete",
+    "status_reason": "",
+    "explicit_techniques": [
+      "T1027",
+      "T1036.001",
+      "T1539",
+      "T1553.002",
+      "T1574.006",
+      "T1574.007",
+      "T1690"
+    ],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H24",
+        "service": "http"
+      }
+    ]
+  },
+  "CVE-2018-15473": {
+    "type": "cve",
+    "description": "OpenSSH through 7.7 is prone to a user enumeration vulnerability due to not delaying bailout for an invalid authenticating user until after the packet containing the request has been fully parsed, related to auth2-gss.c, auth2-hostbased.c, and auth2-pubkey.c.",
+    "cvss_score": 5.3,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "cwes": {
+      "CWE-362": [
+        "nvd@nist.gov (Primary)",
+        "134c704f-9b21-4f2e-91b3-4a467353bcc0 (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://www.openwall.com/lists/oss-security/2018/08/15/5",
+      "http://www.securityfocus.com/bid/105140",
+      "http://www.securitytracker.com/id/1041487",
+      "https://access.redhat.com/errata/RHSA-2019:0711",
+      "https://access.redhat.com/errata/RHSA-2019:2143",
+      "https://bugs.debian.org/906236",
+      "https://cert-portal.siemens.com/productcert/pdf/ssa-412672.pdf",
+      "https://github.com/openbsd/src/commit/779974d35b4859c07bc3cb8a12c74b43b0a7d1e0",
+      "https://lists.debian.org/debian-lts-announce/2018/08/msg00022.html",
+      "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2018-0011"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1087",
+    "hosts": [
+      {
+        "host_id": "H26",
+        "service": "ssh"
+      }
+    ]
+  },
+  "MC2": {
+    "type": "misconfiguration",
+    "description": "SSH password authentication enabled, no lockout",
+    "grants": "user",
+    "hosts": [
+      {
+        "host_id": "H26",
+        "service": "ssh"
+      }
+    ],
+    "capec": "CAPEC-49",
+    "techniques": [
+      "T1110.001"
+    ],
+    "status": "alternative"
+  },
+  "CVE-2021-43798": {
+    "type": "cve",
+    "description": "Grafana is an open-source platform for monitoring and observability. Grafana versions 8.0.0-beta1 through 8.3.0 (except for patched versions) iss vulnerable to directory traversal, allowing access to local files. The vulnerable URL path is: `<grafana_host_url>/public/plugins//`, where is the plugin ID for any installed plugin. At no time has Grafana Cloud been vulnerable. Users are advised to upgrade to patched versions 8.0.7, 8.1.8, 8.2.7, or 8.3.1. The GitHub Security Advisory contains more information about vulnerable URL paths, mitigation, and the disclosure timeline.",
+    "cvss_score": 7.5,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "cwes": {
+      "CWE-22": [
+        "security-advisories@github.com (Secondary)"
+      ]
+    },
+    "non_specific_cwe": [],
+    "references": [
+      "http://packetstormsecurity.com/files/165198/Grafana-Arbitrary-File-Reading.html",
+      "http://packetstormsecurity.com/files/165221/Grafana-8.3.0-Directory-Traversal-Arbitrary-File-Read.html",
+      "http://www.openwall.com/lists/oss-security/2021/12/09/2",
+      "http://www.openwall.com/lists/oss-security/2021/12/10/4",
+      "https://github.com/grafana/grafana/commit/c798c0e958d15d9cc7f27c72113d572fa58545ce",
+      "https://github.com/grafana/grafana/security/advisories/GHSA-8pjx-jj86-j47p",
+      "https://grafana.com/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/",
+      "https://security.netapp.com/advisory/ntap-20211229-0004/",
+      "http://packetstormsecurity.com/files/165198/Grafana-Arbitrary-File-Reading.html",
+      "http://packetstormsecurity.com/files/165221/Grafana-8.3.0-Directory-Traversal-Arbitrary-File-Read.html"
+    ],
+    "status": "partial",
+    "status_reason": "CAPEC reached, but no linked pattern has an ATT&CK cross-reference",
+    "explicit_techniques": [],
+    "inferred_technique": "T1210",
+    "hosts": [
+      {
+        "host_id": "H27",
+        "service": "http"
+      }
+    ]
+  }
+}

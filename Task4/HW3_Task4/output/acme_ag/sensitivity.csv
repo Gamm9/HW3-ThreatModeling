@@ -1,0 +1,133 @@
+variant,horizon_h,scenario_id,goal_id,status,path_count,truncated,min_MTAO_h,target_risk
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S1,G1,reachable,292,False,51.6628,1.857915
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S1,G2,reachable,19,False,16.0,3.884349
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S1,G3,reachable,17,False,48.9032,1.939211
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S2,G1,reachable,185,False,48.6305,1.947624
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S2,G2,reachable,18,False,8.0,4.751065
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",24.0,S2,G3,reachable,15,False,35.9355,2.435985
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S1,G1,reachable,292,False,51.6628,4.999996
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S1,G2,reachable,19,False,16.0,5.0
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S1,G3,reachable,17,False,48.9032,4.999998
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S2,G1,reachable,185,False,48.6305,4.999998
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S2,G2,reachable,18,False,8.0,5.0
+"reference (T_REF 8 h, CVE-2012-2122 from NVD v2 AC:H, T7/T8 usable, T4 dormant)",720.0,S2,G3,reachable,15,False,35.9355,5.0
+T_REF = 4 h,24.0,S1,G1,reachable,292,False,25.8314,3.02546
+T_REF = 4 h,24.0,S1,G2,reachable,19,False,8.0,4.751065
+T_REF = 4 h,24.0,S1,G3,reachable,17,False,24.4516,3.126314
+T_REF = 4 h,24.0,S2,G1,reachable,185,False,24.3152,3.1366
+T_REF = 4 h,24.0,S2,G2,reachable,18,False,4.0,4.987606
+T_REF = 4 h,24.0,S2,G3,reachable,15,False,17.9677,3.685165
+T_REF = 4 h,720.0,S1,G1,reachable,292,False,25.8314,5.0
+T_REF = 4 h,720.0,S1,G2,reachable,19,False,8.0,5.0
+T_REF = 4 h,720.0,S1,G3,reachable,17,False,24.4516,5.0
+T_REF = 4 h,720.0,S2,G1,reachable,185,False,24.3152,5.0
+T_REF = 4 h,720.0,S2,G2,reachable,18,False,4.0,5.0
+T_REF = 4 h,720.0,S2,G3,reachable,15,False,17.9677,5.0
+T_REF = 16 h,24.0,S1,G1,reachable,292,False,103.3255,1.036362
+T_REF = 16 h,24.0,S1,G2,reachable,19,False,32.0,2.638167
+T_REF = 16 h,24.0,S1,G3,reachable,17,False,97.8065,1.087974
+T_REF = 16 h,24.0,S2,G1,reachable,185,False,97.261,1.093354
+T_REF = 16 h,24.0,S2,G2,reachable,18,False,16.0,3.884349
+T_REF = 16 h,24.0,S2,G3,reachable,15,False,71.871,1.419487
+T_REF = 16 h,720.0,S1,G1,reachable,292,False,103.3255,4.995294
+T_REF = 16 h,720.0,S1,G2,reachable,19,False,32.0,5.0
+T_REF = 16 h,720.0,S1,G3,reachable,17,False,97.8065,4.996824
+T_REF = 16 h,720.0,S2,G1,reachable,185,False,97.261,4.996952
+T_REF = 16 h,720.0,S2,G2,reachable,18,False,16.0,5.0
+T_REF = 16 h,720.0,S2,G3,reachable,15,False,71.871,4.999777
+T_REF = 24 h,24.0,S1,G1,reachable,292,False,154.9883,0.717284
+T_REF = 24 h,24.0,S1,G2,reachable,19,False,48.0,1.967347
+T_REF = 24 h,24.0,S1,G3,reachable,17,False,146.7097,0.754543
+T_REF = 24 h,24.0,S2,G1,reachable,185,False,145.8915,0.758436
+T_REF = 24 h,24.0,S2,G2,reachable,18,False,24.0,3.160603
+T_REF = 24 h,24.0,S2,G3,reachable,15,False,107.8065,0.99791
+T_REF = 24 h,720.0,S1,G1,reachable,292,False,154.9883,4.951977
+T_REF = 24 h,720.0,S1,G2,reachable,19,False,48.0,4.999998
+T_REF = 24 h,720.0,S1,G3,reachable,17,False,146.7097,4.963051
+T_REF = 24 h,720.0,S2,G1,reachable,185,False,145.8915,4.964054
+T_REF = 24 h,720.0,S2,G2,reachable,18,False,24.0,5.0
+T_REF = 24 h,720.0,S2,G3,reachable,15,False,107.8065,4.993713
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S1,G1,reachable,292,False,45.6628,2.043975
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S1,G2,reachable,19,False,16.0,3.884349
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S1,G3,reachable,17,False,48.9032,1.939211
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S2,G1,reachable,185,False,45.6628,2.043975
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S2,G2,reachable,18,False,8.0,4.751065
+CVE-2012-2122 step time = median of other steps (earlier assumption),24.0,S2,G3,reachable,15,False,35.9355,2.435985
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S1,G1,reachable,292,False,45.6628,4.999999
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S1,G2,reachable,19,False,16.0,5.0
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S1,G3,reachable,17,False,48.9032,4.999998
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S2,G1,reachable,185,False,45.6628,4.999999
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S2,G2,reachable,18,False,8.0,5.0
+CVE-2012-2122 step time = median of other steps (earlier assumption),720.0,S2,G3,reachable,15,False,35.9355,5.0
+CVE-2012-2122 step as fast as the fastest step,24.0,S1,G1,reachable,292,False,45.6628,2.043975
+CVE-2012-2122 step as fast as the fastest step,24.0,S1,G2,reachable,19,False,16.0,3.884349
+CVE-2012-2122 step as fast as the fastest step,24.0,S1,G3,reachable,17,False,48.9032,1.939211
+CVE-2012-2122 step as fast as the fastest step,24.0,S2,G1,reachable,185,False,45.6628,2.043975
+CVE-2012-2122 step as fast as the fastest step,24.0,S2,G2,reachable,18,False,8.0,4.751065
+CVE-2012-2122 step as fast as the fastest step,24.0,S2,G3,reachable,15,False,35.9355,2.435985
+CVE-2012-2122 step as fast as the fastest step,720.0,S1,G1,reachable,292,False,45.6628,4.999999
+CVE-2012-2122 step as fast as the fastest step,720.0,S1,G2,reachable,19,False,16.0,5.0
+CVE-2012-2122 step as fast as the fastest step,720.0,S1,G3,reachable,17,False,48.9032,4.999998
+CVE-2012-2122 step as fast as the fastest step,720.0,S2,G1,reachable,185,False,45.6628,4.999999
+CVE-2012-2122 step as fast as the fastest step,720.0,S2,G2,reachable,18,False,8.0,5.0
+CVE-2012-2122 step as fast as the fastest step,720.0,S2,G3,reachable,15,False,35.9355,5.0
+CVE-2012-2122 step as slow as the slowest step,24.0,S1,G1,reachable,292,False,51.6628,1.857915
+CVE-2012-2122 step as slow as the slowest step,24.0,S1,G2,reachable,19,False,16.0,3.884349
+CVE-2012-2122 step as slow as the slowest step,24.0,S1,G3,reachable,17,False,48.9032,1.939211
+CVE-2012-2122 step as slow as the slowest step,24.0,S2,G1,reachable,185,False,48.6305,1.947624
+CVE-2012-2122 step as slow as the slowest step,24.0,S2,G2,reachable,18,False,8.0,4.751065
+CVE-2012-2122 step as slow as the slowest step,24.0,S2,G3,reachable,15,False,35.9355,2.435985
+CVE-2012-2122 step as slow as the slowest step,720.0,S1,G1,reachable,292,False,51.6628,4.999996
+CVE-2012-2122 step as slow as the slowest step,720.0,S1,G2,reachable,19,False,16.0,5.0
+CVE-2012-2122 step as slow as the slowest step,720.0,S1,G3,reachable,17,False,48.9032,4.999998
+CVE-2012-2122 step as slow as the slowest step,720.0,S2,G1,reachable,185,False,48.6305,4.999998
+CVE-2012-2122 step as slow as the slowest step,720.0,S2,G2,reachable,18,False,8.0,5.0
+CVE-2012-2122 step as slow as the slowest step,720.0,S2,G3,reachable,15,False,35.9355,5.0
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S1,G1,reachable,428,False,51.6628,1.857915
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S1,G2,reachable,19,False,16.0,3.884349
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S1,G3,reachable,17,False,48.9032,1.939211
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S2,G1,reachable,277,False,48.6305,1.947624
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S2,G2,reachable,18,False,8.0,4.751065
+"all 9 declared trust relations (adds T4, which has no channel)",24.0,S2,G3,reachable,15,False,35.9355,2.435985
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S1,G1,reachable,428,False,51.6628,4.999996
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S1,G2,reachable,19,False,16.0,5.0
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S1,G3,reachable,17,False,48.9032,4.999998
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S2,G1,reachable,277,False,48.6305,4.999998
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S2,G2,reachable,18,False,8.0,5.0
+"all 9 declared trust relations (adds T4, which has no channel)",720.0,S2,G3,reachable,15,False,35.9355,5.0
+T7 and T8 not usable (direct firewall path only),24.0,S1,G1,reachable,173,False,51.6628,1.857915
+T7 and T8 not usable (direct firewall path only),24.0,S1,G2,reachable,19,False,16.0,3.884349
+T7 and T8 not usable (direct firewall path only),24.0,S1,G3,reachable,10,False,51.9355,1.85024
+T7 and T8 not usable (direct firewall path only),24.0,S2,G1,reachable,113,False,48.6305,1.947624
+T7 and T8 not usable (direct firewall path only),24.0,S2,G2,reachable,18,False,8.0,4.751065
+T7 and T8 not usable (direct firewall path only),24.0,S2,G3,reachable,9,False,35.9355,2.435985
+T7 and T8 not usable (direct firewall path only),720.0,S1,G1,reachable,173,False,51.6628,4.999996
+T7 and T8 not usable (direct firewall path only),720.0,S1,G2,reachable,19,False,16.0,5.0
+T7 and T8 not usable (direct firewall path only),720.0,S1,G3,reachable,10,False,51.9355,4.999995
+T7 and T8 not usable (direct firewall path only),720.0,S2,G1,reachable,113,False,48.6305,4.999998
+T7 and T8 not usable (direct firewall path only),720.0,S2,G2,reachable,18,False,8.0,5.0
+T7 and T8 not usable (direct firewall path only),720.0,S2,G3,reachable,9,False,35.9355,5.0
+supported only: conditional edges removed,24.0,S1,G1,unreachable,0,False,,
+supported only: conditional edges removed,24.0,S1,G2,unreachable,0,False,,
+supported only: conditional edges removed,24.0,S1,G3,unreachable,0,False,,
+supported only: conditional edges removed,24.0,S2,G1,reachable,22,False,48.6305,1.947624
+supported only: conditional edges removed,24.0,S2,G2,reachable,3,False,8.0,4.751065
+supported only: conditional edges removed,24.0,S2,G3,reachable,3,False,35.9355,2.435985
+supported only: conditional edges removed,720.0,S1,G1,unreachable,0,False,,
+supported only: conditional edges removed,720.0,S1,G2,unreachable,0,False,,
+supported only: conditional edges removed,720.0,S1,G3,unreachable,0,False,,
+supported only: conditional edges removed,720.0,S2,G1,reachable,22,False,48.6305,4.999998
+supported only: conditional edges removed,720.0,S2,G2,reachable,3,False,8.0,5.0
+supported only: conditional edges removed,720.0,S2,G3,reachable,3,False,35.9355,5.0
+structure only: every step 24 h,24.0,S1,G1,reachable,292,False,72.0,1.417343
+structure only: every step 24 h,24.0,S1,G2,reachable,19,False,48.0,1.967347
+structure only: every step 24 h,24.0,S1,G3,reachable,17,False,120.0,0.906346
+structure only: every step 24 h,24.0,S2,G1,reachable,185,False,72.0,1.417343
+structure only: every step 24 h,24.0,S2,G2,reachable,18,False,24.0,3.160603
+structure only: every step 24 h,24.0,S2,G3,reachable,15,False,72.0,1.417343
+structure only: every step 24 h,720.0,S1,G1,reachable,292,False,72.0,4.999773
+structure only: every step 24 h,720.0,S1,G2,reachable,19,False,48.0,4.999998
+structure only: every step 24 h,720.0,S1,G3,reachable,17,False,120.0,4.987606
+structure only: every step 24 h,720.0,S2,G1,reachable,185,False,72.0,4.999773
+structure only: every step 24 h,720.0,S2,G2,reachable,18,False,24.0,5.0
+structure only: every step 24 h,720.0,S2,G3,reachable,15,False,72.0,4.999773

@@ -1,0 +1,6 @@
+host_id,weakness_id,capec_id,technique_id,tactic,stride_manual_review,rationale,source,method
+H19,CVE-2021-44228,CAPEC-227,T1499,impact,D,The technique explicitly degrades or blocks service availability.,https://attack.mitre.org/techniques/T1499/,analyst supplement from cached ATT&CK Enterprise v20.1
+H20,CVE-2012-2122,CAPEC-114,T1548,privilege-escalation,E,The technique circumvents elevation controls to obtain higher-level permissions.,https://attack.mitre.org/techniques/T1548/,analyst supplement from cached ATT&CK Enterprise v20.1
+H20,CVE-2012-2122,CAPEC-115,T1548,privilege-escalation,E,The technique circumvents elevation controls to obtain higher-level permissions.,https://attack.mitre.org/techniques/T1548/,analyst supplement from cached ATT&CK Enterprise v20.1
+H20,CVE-2012-2122,CAPEC-633,T1134,stealth,S;E,The technique changes a security identity/context and can bypass access controls or obtain higher privileges.,https://attack.mitre.org/techniques/T1134/,analyst supplement from cached ATT&CK Enterprise v20.1
+H20,CVE-2012-2122,CAPEC-633,T1134,privilege-escalation,S;E,The technique changes a security identity/context and can bypass access controls or obtain higher privileges.,https://attack.mitre.org/techniques/T1134/,analyst supplement from cached ATT&CK Enterprise v20.1

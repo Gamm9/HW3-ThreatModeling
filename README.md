@@ -22,17 +22,12 @@ The main objectives are:
 
 The project was divided among four members to ensure individual contributions and responsibilities.
 
-| Group Member |	Assigned Tasks |	Main Responsibilities |
-
+| Group Member | Assigned Tasks | Main Responsibilities |
 | :--- | :---: | ---: |
-
-| Member 1 |	Task 1 and Task 2 |	System Model and STRIDE Threat Elicitation |
-
-| Member 2 |	Task 3 |	Mapping to Attack Libraries |
-
-| Member 3 |	Task 4 |	Attack Graph Generation and Risk Analysis |
-
-|Member 4|	Task 5 |	Mitigation Selection and Residual Risk Analysis |
+| Member 1 | Task 1 and Task 2 | System Model and STRIDE Threat Elicitation |
+| Member 2 | Task 3 | Mapping to Attack Libraries |
+| Member 3 | Task 4 | Attack Graph Generation and Risk Analysis |
+| Member 4 | Task 5 | Mitigation Selection and Residual Risk Analysis |
 
 Each member was responsible for the implementation, testing and outputs of their assigned tasks
 

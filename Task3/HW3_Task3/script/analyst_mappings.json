@@ -1,0 +1,126 @@
+{
+  "cves": {
+    "CVE-2021-41773": {
+      "technique": "T1190",
+      "stride": "TIE",
+      "rationale": "Service reachable from the internet; path traversal in Apache 2.4.49 allows file disclosure and, with CGI enabled, code execution."
+    },
+    "CVE-2021-26855": {
+      "technique": "T1190",
+      "stride": "SI",
+      "rationale": "Service reachable from the internet; Exchange SSRF lets the attacker send requests that are treated as the server's own and access mailbox data."
+    },
+    "CVE-2019-11510": {
+      "technique": "T1190",
+      "stride": "I",
+      "rationale": "Service reachable from the internet; unauthenticated arbitrary file read on the VPN gateway, which stores VPN credentials."
+    },
+    "CVE-2011-2523": {
+      "technique": "T1190",
+      "stride": "TE",
+      "rationale": "Service reachable from the internet; backdoored vsftpd opens a command shell."
+    },
+    "CVE-2022-26134": {
+      "technique": "T1190",
+      "stride": "TE",
+      "rationale": "Wiki published through the reverse proxy (H06 to H15); OGNL injection gives remote code execution."
+    },
+    "CVE-2017-0144": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; SMBv1 flaw gives remote code execution."
+    },
+    "CVE-2019-0708": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; RDP flaw gives remote code execution."
+    },
+    "CVE-2021-34527": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Print Spooler flaw allows code execution with SYSTEM privileges."
+    },
+    "CVE-2020-1472": {
+      "technique": "T1210",
+      "stride": "STE",
+      "rationale": "Internal service reached over the network; Netlogon flaw lets the attacker impersonate a machine account and take over the domain controller."
+    },
+    "CVE-2017-7494": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Samba loads an attacker-supplied library from a writable share."
+    },
+    "CVE-2021-22205": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; GitLab image-parsing flaw gives remote code execution."
+    },
+    "CVE-2017-5638": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Struts multipart parser flaw gives remote code execution."
+    },
+    "CVE-2021-44228": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Log4j JNDI lookup on logged data gives remote code execution."
+    },
+    "CVE-2012-2122": {
+      "technique": "T1210",
+      "stride": "SIE",
+      "rationale": "Internal service reached over the network; MySQL authentication bypass lets the attacker log in without the valid password."
+    },
+    "CVE-2022-22965": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Spring data binding flaw gives remote code execution."
+    },
+    "CVE-2018-7600": {
+      "technique": "T1210",
+      "stride": "TE",
+      "rationale": "Internal service reached over the network; Drupal input handling flaw gives remote code execution."
+    },
+    "CVE-2021-43798": {
+      "technique": "T1210",
+      "stride": "I",
+      "rationale": "Internal service reached over the network; Grafana path traversal discloses local files."
+    },
+    "CVE-2018-15473": {
+      "technique": "T1087",
+      "stride": "I",
+      "rationale": "OpenSSH reveals whether a user name exists, supporting account discovery before password attacks."
+    },
+    "CVE-2021-4034": {
+      "technique": "T1068",
+      "stride": "E",
+      "rationale": "Local polkit flaw raises an unprivileged user to root."
+    },
+    "CVE-2021-3156": {
+      "technique": "T1068",
+      "stride": "E",
+      "rationale": "Local sudo heap overflow raises an unprivileged user to root."
+    },
+    "CVE-2022-0847": {
+      "technique": "T1068",
+      "stride": "TE",
+      "rationale": "Local kernel flaw overwrites read-only files and leads to root."
+    },
+    "CVE-2016-5195": {
+      "technique": "T1068",
+      "stride": "TE",
+      "rationale": "Local kernel race condition writes to read-only memory and leads to root."
+    }
+  },
+  "misconfigurations": {
+    "MC1": {
+      "capec": "CAPEC-70",
+      "stride": "SE",
+      "rationale": "Default administrator credentials: the attacker authenticates as a legitimate account and obtains the access it grants."
+    },
+    "MC2": {
+      "capec": "CAPEC-49",
+      "stride": "SE",
+      "rationale": "SSH password login without lockout permits unlimited password guessing; success impersonates a user on the jump host."
+    }
+  }
+}

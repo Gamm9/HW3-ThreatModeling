@@ -1,0 +1,157 @@
+{
+  "attack": {
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json",
+    "retrieved": "2026-12-03",
+    "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+    "version": "20.1"
+  },
+  "capec": {
+    "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json",
+    "retrieved": "2026-12-03",
+    "sha256": "ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69",
+    "version": [
+      "3.9"
+    ]
+  },
+  "cwe": {
+    "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
+    "retrieved": "2026-12-03",
+    "sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+    "version": "5.0",
+    "date": "2026-10-28"
+  },
+  "nvd": {
+    "CVE-2011-2523": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2011/CVE-2011-25xx/CVE-2011-2523.json",
+      "retrieved": "2026-12-03",
+      "sha256": "2e18ecb7fee627190ea45f1ecd87dbac595fbfcc885b6ddb6117a8f4b3050467",
+      "lastModified": "2026-06-16T23:31:30.717"
+    },
+    "CVE-2012-2122": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2012/CVE-2012-21xx/CVE-2012-2122.json",
+      "retrieved": "2026-12-03",
+      "sha256": "5134a1cf95b0038ad8c552471bdfb21b160c6aed87f8f1b3b7b239338c18d3de",
+      "lastModified": "2026-06-16T23:41:02.110"
+    },
+    "CVE-2016-5195": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2016/CVE-2016-51xx/CVE-2016-5195.json",
+      "retrieved": "2026-12-03",
+      "sha256": "0f5ee39d81d1111147f6bb7ad6ff7c7bc7dbbb3dcda4a71ec36b30e332b66c0f",
+      "lastModified": "2026-06-17T00:48:56.647"
+    },
+    "CVE-2017-0144": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2017/CVE-2017-01xx/CVE-2017-0144.json",
+      "retrieved": "2026-12-03",
+      "sha256": "49290a199a144954c8f32adf5041b92567313f4b98ba5754da7f73957e3b3306",
+      "lastModified": "2026-08-14T05:16:53.770"
+    },
+    "CVE-2017-5638": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2017/CVE-2017-56xx/CVE-2017-5638.json",
+      "retrieved": "2026-12-03",
+      "sha256": "4346a01e5813b04b2467e8b3cd020762fea354c30c541a6128da4b40a785de4b",
+      "lastModified": "2026-06-17T01:20:54.013"
+    },
+    "CVE-2017-7494": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2017/CVE-2017-74xx/CVE-2017-7494.json",
+      "retrieved": "2026-12-03",
+      "sha256": "ab0096bae3cb9372c2f248deafec06ddca7edd7e8c53f1b5d1b7a56a17d5b694",
+      "lastModified": "2026-06-17T01:24:27.813"
+    },
+    "CVE-2018-15473": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2018/CVE-2018-154xx/CVE-2018-15473.json",
+      "retrieved": "2026-12-03",
+      "sha256": "68f7d63ba94d349ee850d3aa41687af1c37b9e1b9820a3438d5a485d394f94b4",
+      "lastModified": "2026-06-17T01:42:35.090"
+    },
+    "CVE-2018-7600": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2018/CVE-2018-76xx/CVE-2018-7600.json",
+      "retrieved": "2026-12-03",
+      "sha256": "1149b0598ab31e2ce0be6419116fad8ba38d44d2f57651eda63a43ca543fa3b0",
+      "lastModified": "2026-06-17T02:03:25.850"
+    },
+    "CVE-2019-0708": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2019/CVE-2019-07xx/CVE-2019-0708.json",
+      "retrieved": "2026-12-03",
+      "sha256": "edefd78900a2c6205db97f1bdf44f504f86e1eed297cce10c4a1e1e147b100bc",
+      "lastModified": "2026-06-17T02:08:44.017"
+    },
+    "CVE-2019-11510": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2019/CVE-2019-115xx/CVE-2019-11510.json",
+      "retrieved": "2026-12-03",
+      "sha256": "e91b62bfe09ca5d12006a16f971f554ea4e2d3c99d1ff03c322dd098b4e0aea3",
+      "lastModified": "2026-06-17T02:13:04.277"
+    },
+    "CVE-2020-1472": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2020/CVE-2020-14xx/CVE-2020-1472.json",
+      "retrieved": "2026-12-03",
+      "sha256": "8cb240f656a0d95ced9aaa4cabf9f7259a91dfa57204312c1aa0b3d0b35fd969",
+      "lastModified": "2026-06-17T03:01:29.760"
+    },
+    "CVE-2021-22205": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-222xx/CVE-2021-22205.json",
+      "retrieved": "2026-12-03",
+      "sha256": "2e8e3e101827623a4220cce5cfd7172c7410156dfca5ca467f9577820f4d37f3",
+      "lastModified": "2026-08-06T05:16:35.427"
+    },
+    "CVE-2021-26855": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-268xx/CVE-2021-26855.json",
+      "retrieved": "2026-12-03",
+      "sha256": "a588fcdeee7f64fc121e993608fbd49449025dc72f9ff5a388ff9b6e533db36f",
+      "lastModified": "2026-08-19T19:22:24.100"
+    },
+    "CVE-2021-3156": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-31xx/CVE-2021-3156.json",
+      "retrieved": "2026-12-03",
+      "sha256": "74fb90bbec3273ea299469f4799603bc51e97af064fc56f1989238da82f46f9c",
+      "lastModified": "2026-06-17T04:04:45.830"
+    },
+    "CVE-2021-34527": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-345xx/CVE-2021-34527.json",
+      "retrieved": "2026-12-03",
+      "sha256": "d0cf66a20458bd0ed616bc86640e7fa521f229ced616b87c473e062ffb7a9e06",
+      "lastModified": "2026-08-10T20:15:22.807"
+    },
+    "CVE-2021-4034": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-40xx/CVE-2021-4034.json",
+      "retrieved": "2026-12-03",
+      "sha256": "d441817a939b978da462ec33f81655c49a02fa99c6e8d2232bfdf8cb270eceec",
+      "lastModified": "2026-08-15T04:17:57.927"
+    },
+    "CVE-2021-41773": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-417xx/CVE-2021-41773.json",
+      "retrieved": "2026-12-03",
+      "sha256": "5b117786805fcd9ebd4eaac400bbf202c5ba0ae42574876e4bf1a65b8dd821ea",
+      "lastModified": "2026-06-17T04:08:53.933"
+    },
+    "CVE-2021-43798": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-437xx/CVE-2021-43798.json",
+      "retrieved": "2026-12-03",
+      "sha256": "ca30661647d399136099d3d7fd1f617a321cec14e74fa55d1adc810655ed5f04",
+      "lastModified": "2026-06-17T04:11:27.540"
+    },
+    "CVE-2021-44228": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2021/CVE-2021-442xx/CVE-2021-44228.json",
+      "retrieved": "2026-12-03",
+      "sha256": "2a416f6e9942ef776d9b040b3ff19cd5b86cd3d66b2e88d17072fe5e0ba8f665",
+      "lastModified": "2026-08-11T19:33:44.513"
+    },
+    "CVE-2022-0847": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2022/CVE-2022-08xx/CVE-2022-0847.json",
+      "retrieved": "2026-12-03",
+      "sha256": "002e11795d890361ef9692aed66c03e03401a4401a19fc6ba12df5b624dce922",
+      "lastModified": "2026-06-17T04:21:21.750"
+    },
+    "CVE-2022-22965": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2022/CVE-2022-229xx/CVE-2022-22965.json",
+      "retrieved": "2026-12-03",
+      "sha256": "d3b9e01148437de029fde8511f21dc346d8328f30e1f86fcc2eb3e545dc448d1",
+      "lastModified": "2026-06-17T04:29:15.610"
+    },
+    "CVE-2022-26134": {
+      "url": "https://raw.githubusercontent.com/fkie-cad/nvd-json-data-feeds/main/CVE-2022/CVE-2022-261xx/CVE-2022-26134.json",
+      "retrieved": "2026-12-03",
+      "sha256": "6a40317d3426ae8ce4d2f477d1b4915f8bed27752b2726c621e348a3eeb0bf4a",
+      "lastModified": "2026-06-17T04:34:44.940"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+metric,count,total,percentage,detail
+explicit complete chain,6,22,27.3,CVE-2012-2122 CVE-2017-7494 CVE-2018-7600 CVE-2021-22205 CVE-2021-44228 CVE-2022-22965
+explicit or inferred technique,22,22,100.0,CVE-2011-2523 CVE-2012-2122 CVE-2016-5195 CVE-2017-0144 CVE-2017-5638 CVE-2017-7494 CVE-2018-15473 CVE-2018-7600 CVE-2019-0708 CVE-2019-11510 CVE-2020-1472 CVE-2021-22205 CVE-2021-26855 CVE-2021-3156 CVE-2021-34527 CVE-2021-4034 CVE-2021-41773 CVE-2021-43798 CVE-2021-44228 CVE-2022-0847 CVE-2022-22965 CVE-2022-26134
+partial: CVE-2011-2523,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+partial: CVE-2016-5195,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+unmapped: CVE-2017-0144,1,22,,NVD gives no specific CWE (NVD-CWE-noinfo)
+unmapped: CVE-2017-5638,1,22,,no CAPEC pattern references CWE-755
+partial: CVE-2018-15473,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+unmapped: CVE-2019-0708,1,22,,no CAPEC pattern references CWE-416
+partial: CVE-2019-11510,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+unmapped: CVE-2020-1472,1,22,,NVD gives no specific CWE (NVD-CWE-noinfo)
+partial: CVE-2021-26855,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+unmapped: CVE-2021-3156,1,22,,no CAPEC pattern references CWE-193
+unmapped: CVE-2021-34527,1,22,,NVD gives no specific CWE (NVD-CWE-noinfo)
+partial: CVE-2021-4034,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+partial: CVE-2021-41773,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+partial: CVE-2021-43798,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+partial: CVE-2022-0847,1,22,,"CAPEC reached, but no linked pattern has an ATT&CK cross-reference"
+unmapped: CVE-2022-26134,1,22,,no CAPEC pattern references CWE-917
